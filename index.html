@@ -181,6 +181,11 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px}
 .res b{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--accent-ink)}
 .res span{font-size:13.5px;color:var(--ink-2)}
 .wrapup{margin:18px 0 0;font-size:15px;color:var(--ink-2)}
+.te dl{margin:10px 0 0;font-size:14px}
+.te dt{font-family:var(--mono);font-size:11.5px;color:var(--accent-ink);margin-top:10px}
+.te dd{margin:2px 0 0;color:var(--ink-2);line-height:1.6}
+.principles.p4{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.principles.p4{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -189,7 +194,7 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px}
     <div class="brand"><span id="pname">B/L Standardization</span><small class="ko">프로젝트 포트폴리오</small><small class="en">Project portfolio</small></div>
     <nav class="links" aria-label="sections">
       <a href="#what"><span class="ko">수행 내용</span><span class="en">What I built</span></a>
-      <a href="#learned"><span class="ko">배운 점</span><span class="en">Learned</span></a>
+      <a href="#learned"><span class="ko">시행착오</span><span class="en">Trial &amp; error</span></a>
       <a href="#principles"><span class="ko">중요하게 본 것</span><span class="en">What mattered</span></a>
       <a href="#info"><span class="ko">문서</span><span class="en">Docs</span></a>
     </nav>
@@ -257,19 +262,31 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px}
 <!-- ============ LEARNED ============ -->
 <section id="learned">
   <div class="wrap">
-    <p class="eyebrow">02 · What I learned</p>
-    <h2 class="ko">배운 점</h2>
-    <h2 class="en">What I learned</h2>
+    <p class="eyebrow">02 · Trial and error</p>
+    <h2 class="ko">시행착오와 배운 점</h2>
+    <h2 class="en">Trial and error</h2>
     <div class="principles" style="margin-top:22px">
-      <div class="card pr"><span class="k">01</span><h3 class="ko">높은 수치일수록 재확인</h3><h3 class="en">Distrust high numbers</h3>
-        <p class="ko">93~99%로 측정된 추정 방식을 실제 대상(일반어 품명 B/L)으로 재측정한 결과 64~86%로 하락하여 폐기함.</p>
-        <p class="en">An estimate that scored 93–99% fell to 64–86% when re-measured on the real target (generic-description B/Ls), so it was dropped.</p></div>
-      <div class="card pr"><span class="k">02</span><h3 class="ko">정확도는 기준선과 함께</h3><h3 class="en">Accuracy needs a baseline</h3>
-        <p class="ko">회사 사전 정확도 90.8%를 '전부 같은 코드로 일괄 부여'(83.9%)와 같은 표본에서 비교하여 실제 개선폭(6.9%p)을 확인함.</p>
-        <p class="en">The company dictionary's 90.8% was compared on the same sample with a blanket single-code guess (83.9%) to show the real gain (6.9 pts).</p></div>
-      <div class="card pr"><span class="k">03</span><h3 class="ko">원본 데이터를 그대로 믿지 않음</h3><h3 class="en">Never trust the raw field</h3>
-        <p class="ko">원본 HS 칸의 85.8%가 형식상 유효했으나, 원본 코드를 그대로 채택한 표본 40건 중 6자리까지 일치한 것은 2건뿐이었음.</p>
-        <p class="en">85.8% of raw HS codes were well-formed, yet in a sample of 40 where the raw code was adopted, only 2 matched to six digits.</p></div>
+      <div class="card pr te"><span class="k">01 · <span class="ko">화장품 검증</span><span class="en">Cosmetics validation</span></span><h3 class="ko">높게 나온 지표가 분별력이 없었음</h3><h3 class="en">A high score that meant nothing</h3>
+        <dl class="ko"><dt>이슈</dt><dd>수출자 이력 추정 정확도가 93~99%로 측정됨. 측정 표본이 실제 대상(일반어 품명 B/L)이 아닌 품명이 구체적인 B/L이었음</dd>
+        <dt>조치</dt><dd>실제 대상으로 재측정. 64~86%로 하락했고 일부 설정은 '전부 330499' 기준선(75.2%)보다 낮아 폐기함</dd>
+        <dt>결과</dt><dd>이후 모든 검증은 실제 대상과 동일한 성격의 표본 + 기준선 비교로만 수행함</dd></dl>
+        <dl class="en"><dt>Issue</dt><dd>The shipper-history estimate scored 93–99%, but it was measured on specific-description B/Ls, not the real target (generic descriptions)</dd>
+        <dt>Fix</dt><dd>Re-measured on the real target: 64–86%, some settings below the 'always 330499' baseline (75.2%), so it was dropped</dd>
+        <dt>Result</dt><dd>Every later check uses target-like samples and a baseline</dd></dl></div>
+      <div class="card pr te"><span class="k">02 · <span class="ko">상장사 매칭</span><span class="en">Listed-firm matching</span></span><h3 class="ko">같은 회사가 연도마다 다른 회사로 연결됨</h3><h3 class="en">One firm, different links each year</h3>
+        <dl class="ko"><dt>이슈</dt><dd>연도별로 개별 실행하여 이름 288개가 연도마다 다른 회사에 연결되고 연결 누락 0.78% 발생. 원인은 연도마다 후보·기준표가 따로 생성되는 구조</dd>
+        <dt>조치</dt><dd>5개년 후보로 기준표를 1회 구축하고, 여러 연도에서 확인된 연결은 고정함</dd>
+        <dt>결과</dt><dd>연결 충돌 이름 288 → 8개, 연결 누락 0.78% → 0.09%</dd></dl>
+        <dl class="en"><dt>Issue</dt><dd>Separate yearly runs linked 288 names to different firms in different years, with 0.78% missing links, because each year built its own candidates and reference</dd>
+        <dt>Fix</dt><dd>Built one reference from all five years' candidates and fixed links confirmed across years</dd>
+        <dt>Result</dt><dd>Conflicting names 288 → 8; missing links 0.78% → 0.09%</dd></dl></div>
+      <div class="card pr te"><span class="k">03 · <span class="ko">키트 재현성</span><span class="en">Kit reproducibility</span></span><h3 class="ko">같은 파일을 재실행하면 결과가 달라짐</h3><h3 class="en">Same file, different output on rerun</h3>
+        <dl class="ko"><dt>이슈</dt><dd>동일 원본 재실행 시 결과가 일부 상이함 (화장품 키트 9건 차이). 원인은 점수가 같은 후보를 고를 때 행 순서에 따라 선택이 바뀌는 곳 (통합 키트 3곳, 화장품 키트 1곳)</dd>
+        <dt>조치</dt><dd>정렬 기준을 고정함</dd>
+        <dt>결과</dt><dd>통합 키트 사본 2개의 결과 파일 92개 모두 일치, 화장품 키트 58,491건 모두 일치</dd></dl>
+        <dl class="en"><dt>Issue</dt><dd>Rerunning the same input changed some results (9 differences in the cosmetics kit), because tie-breaking depended on row order (3 places in the integrated kit, 1 in the cosmetics kit)</dd>
+        <dt>Fix</dt><dd>Fixed the sort order</dd>
+        <dt>Result</dt><dd>All 92 output files match across two integrated-kit copies; all 58,491 cosmetics results match</dd></dl></div>
     </div>
   </div>
 </section>
@@ -280,16 +297,19 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px}
     <p class="eyebrow">03 · What mattered</p>
     <h2 class="ko">중요하게 본 것</h2>
     <h2 class="en">What mattered</h2>
-    <div class="principles" style="margin-top:22px">
-      <div class="card pr"><span class="k">01</span><h3 class="ko">근거 문서와 일자 기록</h3><h3 class="en">Every rule has a dated source</h3>
+    <div class="principles p4" style="margin-top:22px">
+      <div class="card pr"><span class="k">01</span><h3 class="ko">원본 데이터를 그대로 믿지 않음</h3><h3 class="en">Never trust the raw field</h3>
+        <p class="ko">원본 HS 칸의 85.8%가 형식상 유효했으나, 원본 코드를 그대로 채택한 표본 40건 중 6자리까지 일치한 것은 2건뿐이었음. 원본은 출발값으로만 사용하고 근거와 대조해 재판정함.</p>
+        <p class="en">85.8% of raw HS codes were well-formed, yet in a sample of 40 where the raw code was adopted, only 2 matched to six digits. The raw value is only a starting point, re-judged against evidence.</p></div>
+      <div class="card pr"><span class="k">02</span><h3 class="ko">근거 문서와 일자 기록</h3><h3 class="en">Every rule has a dated source</h3>
         <p class="ko">분류 규칙마다 근거 결정문의 번호·일자·효력과 후속 문서에 의한 변경 여부를 기록함 (기준표 58차 개정).</p>
         <p class="en">Each rule records its ruling's number, date, status and any later override (58 revisions of the reference table).</p></div>
-      <div class="card pr"><span class="k">02</span><h3 class="ko">하드코딩 배제, 사전 기반 처리</h3><h3 class="en">Dictionaries, not hand fixes</h3>
+      <div class="card pr"><span class="k">03</span><h3 class="ko">하드코딩 배제, 사전 기반 처리</h3><h3 class="en">Dictionaries, not hand fixes</h3>
         <p class="ko">특정 B/L을 수작업으로 수정하지 않고, 일반 규칙과 근거 건수를 갖춘 사전으로 처리함.</p>
         <p class="en">No B/L is patched by hand; everything goes through general rules and dictionaries with evidence counts.</p></div>
-      <div class="card pr"><span class="k">03</span><h3 class="ko">LLM은 사전 구축에만 사용</h3><h3 class="en">LLM for building, not running</h3>
-        <p class="ko">LLM 판정은 사전에 산출하여 사전·캐시로 고정하고, 실행 시에는 호출하지 않음. 재실행 결과가 동일하고 실행 비용이 없음.</p>
-        <p class="en">LLM judgments were computed once and frozen into dictionaries and a cache; runs make no LLM calls, so results repeat exactly at no cost.</p></div>
+      <div class="card pr"><span class="k">04</span><h3 class="ko">LLM은 사전 구축에만 사용</h3><h3 class="en">LLM for building, not running</h3>
+        <p class="ko">LLM 판정은 사전에 산출하여 사전·캐시로 고정하고, 실행 시에는 호출하지 않음. 실행 비용이 발생하지 않음.</p>
+        <p class="en">LLM judgments were computed once and frozen into dictionaries and a cache; runs make no LLM calls and cost nothing.</p></div>
     </div>
   </div>
 </section>
