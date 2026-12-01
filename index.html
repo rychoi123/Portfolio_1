@@ -1328,26 +1328,27 @@ output/
 <ul>
 <li>v1 (2026-12-01): 작업 코드를 키트로 정리. 줄 단위 추출(메모리 절약), 한 B/L 대표 수출자 선택을 결정적으로 고정, summary·validate 도구 추가</li>
 </ul></div><div class="en"><h1>Cosmetics HS6 Detail Kit (v1, 2026-12-01)</h1>
+<p><em>File and folder names in the kits are in Korean; they are shown here in English translation.</em></p>
 <h2>1. Purpose</h2>
 <ul>
 <li>Assigns HS 6-digit codes to cosmetics B/Ls among U.S. import B/Ls (commercial data, shipped from Korea)</li>
-<li>The existing <code>BL표준화_통합키트</code> (integrated kit) standardizes only B/Ls linked to listed companies → covers only about 32% of cosmetics B/Ls (2024)</li>
+<li>The existing <code>BL_standardization_kit</code> (integrated kit) standardizes only B/Ls linked to listed companies → covers only about 32% of cosmetics B/Ls (2024)</li>
 <li>This kit covers all Korea-origin cosmetics B/Ls, listed or not</li>
 <li>Every HS6 assignment carries an evidence level (A–G) → confirmed calls and estimates can be told apart</li>
 </ul>
 <h2>2. Relationship to the integrated kit</h2>
 <ul>
 <li>A separate kit; it does not modify the integrated kit's code (the 2026-12-01 determinism fixes were the integrated kit's own work; <code>prod_clean.py</code>, which this kit uses, was not changed then)</li>
-<li>Unzip it in the same parent folder as the integrated kit (it uses the path <code>../BL표준화_통합키트/hs/code</code>)</li>
+<li>Unzip it in the same parent folder as the integrated kit (it uses the path <code>../BL_standardization_kit/hs/code</code>)</li>
 <li>What it takes from the integrated kit</li>
-<li>The description-cleaning function <code>BL표준화_통합키트/hs/code/prod_clean.py</code> (path set by <code>prod_clean_dir</code> in <code>kit_config.json</code>)</li>
-<li>The integrated kit's result <code>표준화본_품목</code> (standardized items): used as a "weak estimate" HS6 only for B/Ls with no dictionary clue (used automatically when present, see section 5)</li>
+<li>The description-cleaning function <code>BL_standardization_kit/hs/code/prod_clean.py</code> (path set by <code>prod_clean_dir</code> in <code>kit_config.json</code>)</li>
+<li>The integrated kit's result <code>standardized_items</code> (standardized items): used as a "weak estimate" HS6 only for B/Ls with no dictionary clue (used automatically when present, see section 5)</li>
 <li>The cleaning vocabulary is frozen to 2024 (<code>dict/kvocab_2024.pkl</code>) → descriptions are cleaned the same way regardless of year</li>
 </ul>
 <h2>3. Folder layout</h2>
 <ul>
 <li><code>code/</code></li>
-<li><code>run_auto.py</code>: automatic run called by <code>실행.bat</code> (detects format and years, orders years, writes the summary)</li>
+<li><code>run_auto.py</code>: automatic run called by <code>run.bat</code> (detects format and years, orders years, writes the summary)</li>
 <li><code>run.py</code>: one-year run (extract → clean and aggregate → classify → assemble)</li>
 <li><code>summary.py</code>: summary xlsx + export of next year's company dictionary (data-based)</li>
 <li><code>validate.py</code>: validation tools (random sampling, forward-in-time check of the company dictionary, SKIN CARE estimate check)</li>
@@ -1356,8 +1357,8 @@ output/
 <li><code>shipper_norm.py</code>: shipper-name normalization (case, symbols, CO LTD-type suffixes removed, &amp; / AND unified)</li>
 <li><code>comp_dict.py</code>: company dictionary (8 firms checked against external sources)</li>
 <li><code>dict/</code></li>
-<li><code>화장품_HS6_기준표_v1.xlsx</code>: HS6 standard by type, U.S. CBP rulings, source documents (dates, status), boundary rules, operating decisions, change log</li>
-<li><code>회사사전_v1.xlsx</code>: externally sourced company dictionary + data-based company list + rules</li>
+<li><code>cosmetics_HS6_reference_v1.xlsx</code>: HS6 standard by type, U.S. CBP rulings, source documents (dates, status), boundary rules, operating decisions, change log</li>
+<li><code>company_dictionary_v1.xlsx</code>: externally sourced company dictionary + data-based company list + rules</li>
 <li><code>company_auto_2021_2025.csv</code>: copy of the data-based company dictionary (2021–2025 evidence)</li>
 <li>The xlsx and csv above are reference documents. The code does not read them → editing them does not change results. The actual rules are in <code>code/cos_rules.py</code> and <code>comp_dict.py</code>; the data-based company dictionary is rebuilt from <code>work/cls_*</code> on every run</li>
 <li><code>kvocab_2024.pkl</code>: description-cleaning vocabulary</li>
@@ -1366,30 +1367,30 @@ output/
 </ul>
 <h2>4. Requirements</h2>
 <ul>
-<li>Python 3.10 or later (<code>polars</code> and <code>openpyxl</code> are installed automatically by <code>실행.bat</code> on first run)</li>
-<li><code>BL표준화_통합키트</code> in the same parent folder (for prod_clean). If missing, <code>실행.bat</code> shows a notice and stops</li>
+<li>Python 3.10 or later (<code>polars</code> and <code>openpyxl</code> are installed automatically by <code>run.bat</code> on first run)</li>
+<li><code>BL_standardization_kit</code> in the same parent folder (for prod_clean). If missing, <code>run.bat</code> shows a notice and stops</li>
 <li>Two raw CSV formats (detected automatically from the header row; stops if neither matches)</li>
 <li>Yearly files (e.g., <code>USA_Imports_2025_ALL.csv</code>, 38 columns, year read from the <code>year</code> column)</li>
 <li>2021–2023 combined file (<code>combined_68_columns(2021-2023).csv</code>, 68 columns; counts the arrival-date years of Korea-origin rows and runs each year with at least 1,000 rows)</li>
 </ul>
 <h2>5. How to run</h2>
 <ul>
-<li><strong>Drag the raw file onto <code>실행.bat</code></strong> (several at once is fine; double-click opens a file picker)</li>
+<li><strong>Drag the raw file onto <code>run.bat</code></strong> (several at once is fine; double-click opens a file picker)</li>
 <li>Detect format and years → run years in ascending order (extract → clean and aggregate → classify → assemble) → summary and next year's company dictionary, all automatic</li>
 <li>Why ascending: the data-based company dictionary uses only results from earlier years (<code>work/cls_&lt;year&gt;.parquet</code>)</li>
 <li>If the same raw file (path, size, modified time) was already extracted, extraction is skipped (<code>work/raw_&lt;year&gt;.src.json</code>)</li>
 <li>Stops if the same year appears in two files</li>
 <li>If an earlier year is rerun without the later years, a [notice] at the end says so (the later years' company dictionary would not reflect it)</li>
 <li>The integrated-kit fallback (D weak estimate) is automatic</li>
-<li>Used when exactly one file matches the <code>kit_result</code> path in <code>kit_config.json</code> (<code>../BL표준화_통합키트/final/표준화_결과_*&lt;year&gt;*/표준화본_품목.parquet</code>) for that year</li>
+<li>Used when exactly one file matches the <code>kit_result</code> path in <code>kit_config.json</code> (<code>../BL_standardization_kit/final/standardization_results_*&lt;year&gt;*/standardized_items.parquet</code>) for that year</li>
 <li>If none or several match, only this fallback is skipped (shown on screen). The integrated kit's distribution zip has no final folder, so run the integrated kit on that year's raw file first to use it</li>
 <li>The fallback is applied only to B/Ls no description rule caught, and is not used as company-dictionary evidence</li>
 <li>New year (e.g., 2026): just drag the 2026 raw file (the 2021–2025 classifications in <code>work/</code> are used automatically as company-dictionary evidence)</li>
-<li>Running by hand: in the code folder, <code>python run.py &lt;year&gt; "&lt;raw&gt;" &lt;yearly|combined&gt; [--kit &lt;standardized items&gt;] [--skip-extract]</code>, then <code>python summary.py</code> (see <code>실행예시.bat</code>)</li>
+<li>Running by hand: in the code folder, <code>python run.py &lt;year&gt; "&lt;raw&gt;" &lt;yearly|combined&gt; [--kit &lt;standardized items&gt;] [--skip-extract]</code>, then <code>python summary.py</code> (see <code>run_examples.bat</code>)</li>
 <li>Run time (reference, on the working VM): about 2 minutes to extract a 12 GB file, about 2 minutes per year to clean, classify and assemble, a few minutes to count years in the combined file</li>
 <li>The integrated kit's standardized items (2021–2025) used for the section 10 results were produced before the integrated kit's determinism fix (2026-12-01). Rebuilt after the fix, some rows that picked a tied candidate may differ (the effect on cosmetics results has not been rechecked)</li>
 </ul>
-<h2>6. Result columns (<code>output/화장품_HS6_결과_&lt;year&gt;.csv</code>)</h2>
+<h2>6. Result columns (<code>output/cosmetics_HS6_results_&lt;year&gt;.csv</code>)</h2>
 <ul>
 <li><code>year</code>: year / <code>bl</code>: source <code>Bill of Lading</code></li>
 <li><code>tier</code>: evidence level (section 7)</li>
@@ -1416,7 +1417,7 @@ output/
 <li><strong>Y Totals only</strong>: generic description and shipper name and address withheld → used for total volume only, excluded from HS6 analysis</li>
 <li><strong>X Excluded</strong>: not cosmetics (containers, raw materials, food, alcohol, devices, medical devices, etc.)</li>
 </ul>
-<h2>8. Key operating decisions (details and dates in the reference table's 안내 and 근거문서 sheets)</h2>
+<h2>8. Key operating decisions (details and dates in the reference table's 'Guide' and 'Source documents' sheets)</h2>
 <ul>
 <li>Mask packs: unified to 330499 regardless of material (2026-11-25)</li>
 <li>Wet wipes: ① code written by the shipper in the description (3307.90/3401.11/3401.19) ② soap or detergent wording → 340111 ③ fragrance or refreshing wording → 330790 ④ water-only → hold (5603 candidate) ⑤ other personal wipes → 340111 (HQ H303126, 2020) ⑥ pet, cleaning and sterilizing wipes excluded ⑦ only 'WET TISSUE' → hold (2026-11-26)</li>
@@ -1555,8 +1556,8 @@ output/
 <ol>
 <li>Back up <code>cos_rules.py</code>, then edit</li>
 <li>Pull every B/L whose call changed, by year, and review them by eye (check for over-exclusion and false hits)</li>
-<li>If a source document was used, record its number, date, content and override check in the reference table's 근거문서 sheet</li>
-<li>For operating decisions, record them with the date in the reference table's 안내 sheet and add a change-log revision</li>
+<li>If a source document was used, record its number, date, content and override check in the reference table's 'Source documents' sheet</li>
+<li>For operating decisions, record them with the date in the reference table's 'Guide' sheet and add a change-log revision</li>
 <li>Re-measure accuracy on a year not yet used (the next year)</li>
 </ol>
 <h2>13. Change log</h2>
@@ -1664,6 +1665,7 @@ output/
 - 범위: 한국 출발·HS 33류 위주. 미국 CBP 결정문·수출자 신고 코드 근거로 HS6 판정하고 근거 등급(A~G)을 붙임. 자세한 것은 그 키트의 README.md
 </pre></div><div class="en"><pre class="plain">B/L Standardization Integrated Kit — Manual
 ==================================
+(File and folder names in the kit are in Korean; they are shown here in English translation.)
 
 You need: one raw B/L file (e.g., USA_Imports_2024_ALL.csv)
 What it does: company-name standardization → link to listed companies (tickers) → extract listed-group B/Ls → link to domestic brokerage symbols
@@ -1671,15 +1673,15 @@ What it does: company-name standardization → link to listed companies (tickers
 No coding required.
 
 1. Run
-   - Drag the raw B/L file onto &quot;실행.bat&quot; (or double-click 실행.bat and pick the file)
-   - The console prints stages [1/5] to [5/5] with times. Do not close the window until &quot;전체 완료&quot; (all done) appears
+   - Drag the raw B/L file onto &quot;run.bat&quot; (or double-click run.bat and pick the file)
+   - The console prints stages [1/5] to [5/5] with times. Do not close the window until &quot;all done&quot; appears
    - One year (about 19.5 million rows) can take several hours; five years take several times longer. A PC with 16 GB of memory or more is recommended
 
 2. Results (in this folder&#x27;s final folder)
-   - 표준화본_&lt;file name&gt;.parquet / .csv : listed-company linkage result (B/L × listed company)
-   - 매칭통계_&lt;file name&gt;.xlsx : linkage statistics
-   - 표준화_결과_&lt;file name&gt;\ : product HS standardization results (standardized items, listed companies, combined; monthly xlsx)
-   - 표준화_결과_&lt;file name&gt;\회사단위\ : per-company product mix, changes and comparison with core business
+   - standardized_&lt;file name&gt;.parquet / .csv : listed-company linkage result (B/L × listed company)
+   - match_stats_&lt;file name&gt;.xlsx : linkage statistics
+   - standardization_results_&lt;file name&gt;\ : product HS standardization results (standardized items, listed companies, combined; monthly xlsx)
+   - standardization_results_&lt;file name&gt;\per_company\ : per-company product mix, changes and comparison with core business
 
 Folder contents (do not delete or rename)
    - *.py : listed-company linkage code
@@ -1695,12 +1697,12 @@ Notes
 
 [Running several years together] (added 2026-11)
 - Feeding several years at once builds the listed-company reference once and applies it identically to every year (run separately, the same name can attach to different companies in different years)
-- Run: python run_all.py file1 file2 ...  (years whose stage 1 is done can be skipped with --reuse-names) / for 2021–2025 use 다년_재실행.bat
+- Run: python run_all.py file1 file2 ...  (years whose stage 1 is done can be skipped with --reuse-names) / for 2021–2025 use multi_year_rerun.bat
 - Order: stage 1 (per year) → stage 2 (once, on all years&#x27; candidates) → multi-year fixed links (make_fixed_links.py) → stage 2 again (with fixed links) → stages 3–5 (per year)
 - Multi-year fixed-link rules
   · Gap fill: if a name linked to the same company in two or more years drops to ③, ⑤ or ⑥ (insufficient evidence) in another year, fill it with that company (④ no listing evidence is not filled)
   · Majority fix: a name that splits between companies across years is fixed only if the top company has 60% or more, two or more years, and a word overlap with the B/L name at least 0.2 higher
-  · The rest are left in master/다년_연결표_검토.xlsx → once a person rules on them in manual_aliases.xlsx, that ruling takes priority from the next run
+  · The rest are left in master/multi_year_links_review.xlsx → once a person rules on them in manual_aliases.xlsx, that ruling takes priority from the next run
 - panel_id column added to the standardized file: the same company gets the same panel_id even when different years resolve to different listed IDs (LEI, SEC, FIGI, DART)
 - Bug fixed: when matching parent IDs in the subsidiary table, companies sharing only a ticker on different markets were merged as one (e.g., a U.S.-listed firm and a firm with the same ticker on another country&#x27;s exchange)
 
@@ -1708,7 +1710,7 @@ Notes
 [Census comparison scope flags] (added 2026-11-17)
 - Purpose: compare our B/L volumes with U.S. Census containerized vessel import statistics on the same scope. Results of stages 1–5 do not change
 - Run: python census_scope.py &lt;raw B/L file&gt; [&lt;file2&gt; ...]
-- Results: final/비교범위_&lt;name&gt;.parquet (flag columns per B/L row), final/비교범위_집계_&lt;name&gt;.csv (weight by month, unloading port, country and flag)
+- Results: final/comparison_scope_&lt;name&gt;.parquet (flag columns per B/L row), final/comparison_scope_summary_&lt;name&gt;.csv (weight by month, unloading port, country and flag)
 - Flag columns (no rows are deleted)
   · sc_container : has a container number (non-container carriers leave the container field empty, e.g., &#x27;NC&#x27;)
   · sc_transit   : consignee address or name in Canada or Mexico → treated as transit through the U.S. (Census excludes transit)
@@ -1722,7 +1724,7 @@ Notes
   · Country field: matches the loading port&#x27;s country for 68% of weight. Transshipped cargo is mostly recorded under the origin (e.g., 86% of Chinese-shipper cargo loaded in Busan is CN)
   · Some Korean cargo loaded at Ulsan, Pyeongtaek and Masan is mis-coded as &#x27;KP, KOREA, DEMOCRATIC PEOPLES REPUBLIC OF&#x27; (North Korea) → include KP when totaling Korea (1.4–1.7 million t a year, mostly non-container)
   · Weight field: assumed not to include the container&#x27;s own weight (3.4% of single-container B/Ls are under 2 t)
-- Thresholds are set in census_scope in kit_config.json (changes are recorded in _변경기록)
+- Thresholds are set in census_scope in kit_config.json (changes are recorded in _change_log)
 
 
 [Census scope and country correction revised] (2026-11-18)
@@ -1734,7 +1736,7 @@ Notes
   · Country-correction column c2_fix added: KP→KR / CN mis-codes from 2025-03 → loading port&#x27;s country / codes absent from Census or blanks → loading port&#x27;s country. Reason in c2_fix_why
   · Months are by actual arrival (Actual Arrival Date). Census also uses arrival month, so yearly comparisons must group by this month
 - Dictionaries: 4 CSVs in census_dict/. Built from 2021–2024 B/L weights (a dictionary, not hardcoding). Must be rebuilt when the data years change
-- Change log: census_dict/Census비교_변경로그.csv (total-volume ratio, country TVD and port TVD at each step from the raw data, with countries that improved or worsened)
+- Change log: census_dict/census_comparison_change_log.csv (total-volume ratio, country TVD and port TVD at each step from the raw data, with countries that improved or worsened)
 - Current results (2021–2025, vs. Census containerized vessel): totals 1.015 / 0.966 / 1.021 / 0.948 / 1.031 (max 5.2%), country TVD 0.120 / 0.121 / 0.111 / 0.101 / 0.122, port TVD 0.048–0.057
 - The country target (TVD 0.05) is not met. More than half the error is spread across small countries outside Census&#x27;s top 20
 - 400,000-row sample check: the difference between the kit&#x27;s result and an independent calculation is 11 t of in-scope weight (0.0002%), caused by differences in reading broken lines
@@ -1752,11 +1754,11 @@ Notes
 
 
 [Relationship to the cosmetics HS6 detail kit] (2026-12-01)
-- Cosmetics (HS 3303–3307 plus the soap and wet-wipe boundary) are distributed as a separate kit, &quot;화장품_HS_키트&quot; (화장품_HS_키트.zip)
+- Cosmetics (HS 3303–3307 plus the soap and wet-wipe boundary) are distributed as a separate kit, &quot;cosmetics_HS_kit&quot; (cosmetics_HS_kit.zip)
 - Two points of connection with this kit
   · Product-text cleaning (prod_clean) uses this kit&#x27;s hs\code as is (path set in the cosmetics kit&#x27;s kit_config.json)
-  · B/Ls that no cosmetics rule catches use this kit&#x27;s final\표준화_결과_&lt;that year&gt;\표준화본_품목.parquet value as weak evidence (grade D) (automatic when present, skipped otherwise)
-- Run: drag the raw file onto 화장품_HS_키트\실행.bat (unzipped in the same parent folder as this kit). To use the fallback, run this kit first
+  · B/Ls that no cosmetics rule catches use this kit&#x27;s final\standardization_results_&lt;that year&gt;\standardized_items.parquet value as weak evidence (grade D) (automatic when present, skipped otherwise)
+- Run: drag the raw file onto cosmetics_HS_kit\run.bat (unzipped in the same parent folder as this kit). To use the fallback, run this kit first
 - Scope: Korea-origin, mainly HS chapter 33. HS6 is decided from U.S. CBP rulings and shipper-declared codes, with an evidence grade (A–G). See that kit&#x27;s README.md for details
 </pre></div></div>
       </details>
