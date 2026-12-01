@@ -3,233 +3,616 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B/L 표준화 · 스토리</title>
-<meta name="description" content="미국 수입 B/L 표준화 시스템과 화장품 HS6 사례 연구 포트폴리오">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>B/L 표준화 시스템 포트폴리오</title>
+<meta name="description" content="미국 수입 B/L 원본을 회사·상장사·HS6 단위 데이터로 변환하는 표준화 시스템과 화장품 HS6 사례 연구">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>:root{--bg:#f7f6f2;--surface:#fff;--surface-2:#efeee8;--line:#e2e0d8;--line-strong:#cbc8bd;--ink:#1c1c1a;--ink-2:#57564f;--ink-3:#8a887f;--accent:#2457c5;--accent-soft:#e5ecfa;--accent-ink:#1d4aa8;--grey-1:#b8b6ad;--grey-2:#d5d3cb;--grey-3:#e8e6df;--on-accent:#fff;--radius:12px;--sans:"Noto Sans KR",system-ui,sans-serif;--mono:"JetBrains Mono",monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1b1b1b;--surface-2:#242424;--line:#2f2f2f;--line-strong:#404040;--ink:#ededea;--ink-2:#aaa9a3;--ink-3:#7c7b76;--accent:#6f9bf2;--accent-soft:#1c2943;--accent-ink:#9cbcf6;--grey-1:#5d5c58;--grey-2:#454441;--grey-3:#333230;--on-accent:#0d1626}}
+<style>
+:root{
+  --bg:#fbfbf9; --surface:#ffffff; --surface-2:#f3f3ef; --line:#e3e2dc; --line-strong:#cfcdc5;
+  --ink:#1b1c1e; --ink-2:#55575c; --ink-3:#86888d;
+  --accent:#2563c9; --accent-soft:#e6eefb; --accent-ink:#1d4fa3;
+  --grey-1:#b9b8b1; --grey-2:#d6d5cf; --grey-3:#e9e8e3;
+  --good:#2f7d4f; --warn:#a4671a; --on-accent:#ffffff;
+  --shadow:0 1px 2px rgba(20,20,20,.04),0 4px 16px rgba(20,20,20,.04);
+  --radius:10px; --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121315; --surface:#1a1b1e; --surface-2:#222327; --line:#2e3034; --line-strong:#3c3e43;
+    --ink:#ececea; --ink-2:#a9abb0; --ink-3:#7c7f85;
+    --accent:#6c9cf0; --accent-soft:#1d2a44; --accent-ink:#9dbdf6;
+    --grey-1:#5e6066; --grey-2:#45474c; --grey-3:#34363a;
+    --good:#6cc08f; --warn:#d9a35a; --on-accent:#0d1626;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121315; --surface:#1a1b1e; --surface-2:#222327; --line:#2e3034; --line-strong:#3c3e43;
+  --ink:#ececea; --ink-2:#a9abb0; --ink-3:#7c7f85;
+  --accent:#6c9cf0; --accent-soft:#1d2a44; --accent-ink:#9dbdf6;
+  --grey-1:#5e6066; --grey-2:#45474c; --grey-3:#34363a;
+  --good:#6cc08f; --warn:#d9a35a; --on-accent:#0d1626; --shadow:none;
+}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 html[data-lang="ko"] .en, html[data-lang="en"] .ko{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 a{color:var(--accent-ink)}
-.small{font-size:14px}.muted{color:var(--ink-2)}
-.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 10px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}
+.brand small{font-weight:400;color:var(--ink-3);margin-left:8px}
+nav.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.links a{color:var(--ink-2);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+nav.links a:hover{background:var(--surface-2);color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line-strong);border-radius:7px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font-size:13px;padding:4px 10px;color:var(--ink-2)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--accent-ink);text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.22;margin:0 0 18px;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,31px);line-height:1.3;margin:0 0 14px;letter-spacing:-.015em}
+h3{font-size:19px;margin:0 0 8px;line-height:1.4}
+.lead{font-size:18px;color:var(--ink-2);max-width:760px;margin:0 0 8px}
+p{margin:0 0 12px}
+.muted{color:var(--ink-2)} .small{font-size:14px}
+.hero{padding:84px 0 64px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 34px;font-size:14px;color:var(--ink-2)}
+.meta-row b{color:var(--ink);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.kpi .v{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kpi .v small{font-size:16px;font-weight:500;color:var(--ink-2);margin-left:2px}
+.kpi .l{font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card h3{font-size:17px}
+.card p,.card li{font-size:15px;color:var(--ink-2)}
+.card ul{margin:6px 0 0;padding-left:18px}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;margin:0 4px 4px 0}
+.issue{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start}
+.issue .n{font-family:var(--mono);font-size:13px;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:2px 8px;margin-top:3px}
+/* pipeline */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 14px;counter-reset:s}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 14px}
+.step .k{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.step b{display:block;font-size:15px;margin:4px 0 6px;line-height:1.4}
+.step span.d{font-size:13px;color:var(--ink-2);line-height:1.55;display:block}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;border-top:2px solid var(--line-strong);border-right:2px solid var(--line-strong);transform:translateY(-50%) rotate(45deg);background:transparent}
+.side-mods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod{border:1px dashed var(--line-strong);border-radius:var(--radius);padding:14px 16px;background:var(--surface-2)}
+.mod.hl{border:1.5px solid var(--accent);background:var(--accent-soft)}
+.mod b{font-size:15px}
+.mod span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--ink-2);margin-bottom:6px}
+.io code{font-family:var(--mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+/* module detail */
+.modrow{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.modrow:first-of-type{border-top:0}
+.modrow .num{font-family:var(--mono);font-size:13px;color:var(--accent-ink)}
+.modrow h3{margin-top:4px}
+.modrow h4{font-size:16px;margin:26px 0 8px}
+.modrow > div:last-child > h4:first-of-type{margin-top:0}
+td.mono{font-family:var(--mono);font-size:13.5px} td.warn{color:#b4452b}
+.segwrap{margin:16px 0 4px}.segt{font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.sbar{display:flex;height:26px;border-radius:6px;overflow:hidden;font-size:12px;font-family:var(--mono)}
+.sbar span{display:flex;align-items:center;justify-content:center;min-width:18px}
+.s1{background:var(--accent);color:#fff}.s2{background:var(--grey-1,#b8bcc6)}.s3{background:#d9826b;color:#fff}.s4{background:var(--grey-3,#e8e9ee)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-3);margin-top:6px}.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.modrow .facts .fact{min-width:0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.fact{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--surface);min-width:150px}
+.fact .v{font-size:20px;font-weight:700}
+.fact .l{font-size:12.5px;color:var(--ink-2)}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 12px;margin:18px 0}
 .chart svg{width:100%;height:auto;display:block}
 .chart .scroll{overflow-x:auto}
-.chart h4{margin:0 0 2px;font-size:15.5px;line-height:1.45}
-.chart .sub{font-size:12.5px;color:var(--ink-2);margin:0 0 6px}
-.chart .cap{font-size:12px;color:var(--ink-3);margin:6px 0 0}
-@media (max-width:640px){.chart .scroll svg{min-width:600px}.chart{padding:14px 12px 8px}}
-.langsw{display:inline-flex;border:1px solid var(--line-strong);border-radius:7px;overflow:hidden;flex:none}
-.langsw button{all:unset;cursor:pointer;font-size:13px;padding:4px 10px;color:var(--ink-2)}
-.langsw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-details.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0;overflow:hidden}
-details.doc summary{cursor:pointer;padding:15px 18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
-details.doc summary::-webkit-details-marker{display:none}
-details.doc summary::after{content:"+";color:var(--ink-3);font-size:18px}
-details.doc[open] summary::after{content:"–"}
-details.doc summary .s{display:block;font-size:12.5px;color:var(--ink-3);font-weight:400}
-.docbody{border-top:1px solid var(--line);padding:6px 24px 24px;font-size:14.5px}
-.docbody h1{font-size:21px;margin:20px 0 8px}.docbody h2{font-size:18px;margin:26px 0 8px;padding-top:10px;border-top:1px solid var(--line)}.docbody h3{font-size:15.5px}
-.docbody ul,.docbody ol{padding-left:22px}
-.docbody table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;display:block;overflow-x:auto}
-.docbody th,.docbody td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-.docbody th{background:var(--surface-2)}
-.docbody code{font-size:12.5px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
-.docbody pre.plain{white-space:pre-wrap;font-family:var(--sans);font-size:14px;line-height:1.75}
-@media (max-width:520px){.docbody{padding:4px 14px 18px}}
-
-.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;mix-blend-mode:normal}
-.bar .nm{font-weight:700;font-size:14px}
-.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:30;width:0}
-.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;position:relative}
-.cover .kick{font-family:var(--mono);font-size:13px;color:var(--accent-ink);margin-bottom:22px}
-.cover h1{font-size:clamp(34px,6vw,76px);line-height:1.12;letter-spacing:-.03em;margin:0;max-width:15em}
-.cover h1 em{font-style:normal;color:var(--accent)}
-.cover p{font-size:clamp(16px,1.6vw,20px);color:var(--ink-2);max-width:38em;margin:26px 0 0}
-.cover p.meta{font-size:14px;color:var(--ink-3);margin-top:18px;max-width:none}
-.cue{position:absolute;bottom:34px;left:8vw;font-size:13px;color:var(--ink-3);display:flex;gap:10px;align-items:center}
-.cue::before{content:"";width:1px;height:38px;background:var(--ink-3);animation:cue 1.8s infinite}
-@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
-.chapter{padding:0 8vw}
-.chap-title{padding:16vh 0 6vh;max-width:900px}
-.chap-title .no{font-family:var(--mono);font-size:13px;color:var(--accent-ink)}
-.chap-title h2{font-size:clamp(28px,4vw,48px);letter-spacing:-.02em;line-height:1.2;margin:8px 0 0}
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6vw}
-.steps{padding-bottom:20vh}
-.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;}
-.step .k::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line-strong);margin-right:8px;vertical-align:1px;transition:background .3s}
-.step.on .k{color:var(--accent-ink)}.step.on .k::before{background:var(--accent)}
-.step .k{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
-.step h3{font-size:clamp(21px,2.2vw,28px);line-height:1.35;margin:8px 0 12px;letter-spacing:-.01em}
-.step p{font-size:16.5px;color:var(--ink-2);margin:0 0 10px;max-width:30em}
-.step .big{font-size:clamp(40px,5vw,64px);font-weight:700;letter-spacing:-.03em;color:var(--accent);line-height:1}
-.stage{position:sticky;top:0;height:100vh;display:flex;align-items:center}
-.vis{position:absolute;inset:auto 0;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none}
-.vis.on{opacity:1;transform:none;pointer-events:auto}
-.stage-in{position:relative;width:100%;height:560px;display:flex;align-items:center}
-.inline-vis{display:none;min-width:0}
-.step > *{min-width:0}
-.steps{min-width:0}
-.rec{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;line-height:1.9}
-.rec .r{display:grid;grid-template-columns:150px 1fr;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0}
-.rec .r:last-child{border:0}
-.rec .f{color:var(--ink-3)}
-.rec .bad{background:#f6dcd6;color:#7a2717;padding:0 4px;border-radius:3px}
-@media (prefers-color-scheme:dark){.rec .bad{background:#4a2018;color:#f3b5a5}}
-.rec .note{font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:8px}
-.pipe{display:flex;flex-direction:column;gap:10px}
-.pipe div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;gap:14px;align-items:baseline}
-.pipe div b{font-family:var(--mono);color:var(--accent-ink);font-size:13px;min-width:54px}
-.pipe div span{font-size:15px}
-.pipe div.x{border-style:dashed;background:var(--surface-2)}
-.quote-wall{padding:14vh 8vw;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
-.quote-wall h2{grid-column:1/-1;font-size:clamp(26px,3.4vw,42px);margin:0 0 2vh;letter-spacing:-.02em}
-.q .n{font-family:var(--mono);font-size:44px;color:var(--accent);line-height:1;font-weight:500}
-.q h3{font-size:19px;margin:12px 0 8px}
-.q p{color:var(--ink-2);font-size:15.5px;margin:0}
-.end{padding:14vh 8vw 10vh;border-top:1px solid var(--line)}
-.end h2{font-size:clamp(26px,3.4vw,42px);margin:0 0 10px;letter-spacing:-.02em}
-.end .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;margin-top:4vh}
-.kit{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin-bottom:22px}
-.kit h3{margin:0 0 6px;font-size:18px}.kit p{margin:0;color:var(--ink-2);font-size:15px}
-.vcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;width:100%;min-width:0}
-.vt{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:10px}
-.vnote,.step .vnote,.step .vcard p{font-size:12px;color:var(--ink-3);margin:10px 0 0;line-height:1.55}
-.tbw{overflow-x:auto;max-width:100%}
-table.tb{width:100%;border-collapse:collapse;font-size:12.5px}
-table.tb th,table.tb td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;line-height:1.45}
-table.tb th{color:var(--ink-3);font-weight:500;font-size:11.5px}
-table.tb td:first-child{min-width:72px}
-table.tb td.num{text-align:right;font-family:var(--mono);white-space:nowrap}
-td.mono{font-family:var(--mono)} td.bad{color:#b4452b}
-.mini{margin-top:14px}.mt{font-size:12px;color:var(--ink-2);margin-bottom:6px}
-.seg{display:flex;height:26px;border-radius:6px;overflow:hidden;font-size:11.5px;font-family:var(--mono)}
-.seg span{display:flex;align-items:center;justify-content:center;min-width:18px}
-.s1{background:var(--accent);color:var(--on-accent)}.s2{background:var(--grey-1)}.s3{background:#d9826b;color:#fff}.s4{background:var(--grey-3)}
-.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--ink-3);margin-top:6px}.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
-.hbar{display:flex;flex-direction:column;gap:10px}
-.hbar div{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:13px}
-.hbar b{display:block;height:18px;background:var(--accent);border-radius:3px}
-.hbar .x b{background:var(--grey-2)}
-.hbar em{font-style:normal;font-family:var(--mono);font-size:12.5px;text-align:right}
-.stage-in{height:620px}
-footer{padding:30px 8vw 50px;color:var(--ink-3);font-size:13px}
+.modrow > div,.grid2 > *,.deliv > *{min-width:0}
+@media (max-width:640px){.chart .scroll svg{min-width:620px}.chart{padding:16px 14px 10px}}
+.chart .cap{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.chart h4{margin:0 0 2px;font-size:16px}
+.chart .sub{font-size:13px;color:var(--ink-2);margin:0 0 6px}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0}
+table.t th,table.t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:13px;color:var(--ink-2);font-weight:500;background:var(--surface-2)}
+table.t td:first-child,table.t th:first-child{min-width:130px}
+table.t td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.tbl table.t{margin:0}
+.tbl table.t tr:last-child td{border-bottom:0}
+.tiers{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tier{font-size:13px;border-radius:6px;padding:3px 9px;border:1px solid var(--line)}
+.tier.y{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.tier.n{background:var(--surface-2);color:var(--ink-2)}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pr .k{font-family:var(--mono);font-size:12px;color:var(--accent-ink)}
+.pr h3{font-size:16.5px;margin-top:4px}
+.callout{border-left:3px solid var(--accent);background:var(--surface);padding:16px 20px;border-radius:0 var(--radius) var(--radius) 0;margin:20px 0}
+.callout p{margin:0;font-size:15px}
+.deliv{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.deliv pre{font-family:var(--mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.6;margin:10px 0 0;color:var(--ink)}
+/* info / docs */
+.docs details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;overflow:hidden}
+.docs summary{cursor:pointer;padding:16px 20px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.docs summary::-webkit-details-marker{display:none}
+.docs summary::after{content:"+";font-family:var(--mono);color:var(--ink-3);font-size:18px}
+.docs details[open] summary::after{content:"–"}
+.docs summary .s{font-size:13px;color:var(--ink-3);font-weight:400;display:block}
+.docbody{border-top:1px solid var(--line);padding:8px 26px 26px;font-size:15px;max-height:none}
+.docbody h1{font-size:22px;margin:22px 0 10px}
+.docbody h2{font-size:19px;margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.docbody h3{font-size:16px;margin:18px 0 6px}
+.docbody ul,.docbody ol{padding-left:22px;margin:6px 0 12px}
+.docbody li{margin:2px 0}
+.docbody table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;display:block;overflow-x:auto}
+.docbody th,.docbody td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.docbody th{background:var(--surface-2);font-weight:500}
+.docbody code{font-family:var(--mono);font-size:12.5px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.docbody pre.plain{white-space:pre-wrap;font-family:var(--sans);font-size:14.5px;line-height:1.75;margin:14px 0 0}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px}
 @media (max-width:900px){
- .story{grid-template-columns:1fr}.stage{display:none}.inline-vis{display:block;margin-top:18px}
- .step{min-height:auto;padding:7vh 0}
- .quote-wall,.end .grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:1fr}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-9px;transform:translateX(-50%) rotate(135deg)}
+  .grid3,.principles{grid-template-columns:1fr}
+  .grid2,.deliv,.about,.side-mods{grid-template-columns:1fr}
+  .modrow{grid-template-columns:1fr;gap:8px}
+  nav.links{display:none}
 }
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  section{padding:52px 0}
+  .kpi .v{font-size:25px}
+  .docbody{padding:6px 16px 20px}
+  .brand small{display:none}
+}
+@media print{header.top{position:static}.docs details{break-inside:avoid}}
 </style>
 </head>
 <body>
-
-<div class="progress" id="prog"></div>
-<div class="bar"><span class="nm"><span class="ko">B/L 표준화</span><span class="en">B/L Standardization</span></span><div class="langsw" role="group" aria-label="language"><button type="button" data-set-lang="ko" aria-pressed="true">KO</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></div>
-<header class="cover">
-  <div class="kick">PROJECT · TRADE DATA</div>
-  <h1><span class="ko">미국 수입 B/L<br><em>표준화 시스템</em></span><span class="en">U.S. Import B/L<br><em>Standardization System</em></span></h1>
-  <p><span class="ko">자유 텍스트로 기재된 회사명과 품명을 상장사 및 HS 6단위에 연결하여, 5개년 수입 기록을 회사·품목 단위로 분석 가능하게 구축한 프로젝트</span><span class="en">A project that links free-text company names and product descriptions to listed firms and HS 6-digit codes, making five years of import records analyzable by company and product.</span></p>
-  <p class="meta"><span class="ko">기간</span><span class="en">Period</span> 2026.09–2026.12 · <span class="ko">데이터</span><span class="en">Data</span> <span class="ko">상용 미국 수입 B/L 5개년 (2021–2025)</span><span class="en">5 years of commercial U.S. import B/Ls (2021–2025)</span> · <span class="ko">도구</span><span class="en">Stack</span> Python · Polars</p>
-  <div class="cue"><span class="ko">스크롤</span><span class="en">Scroll</span></div>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span id="pname">B/L Standardization</span><small class="ko">프로젝트 포트폴리오</small><small class="en">Project portfolio</small></div>
+    <nav class="links" aria-label="sections">
+      <a href="#problem"><span class="ko">문제</span><span class="en">Problem</span></a>
+      <a href="#system"><span class="ko">시스템</span><span class="en">System</span></a>
+      <a href="#modules"><span class="ko">1·2 상장사·HS</span><span class="en">1–2 Firms & HS</span></a>
+      <a href="#case"><span class="ko">3 화장품</span><span class="en">3 Cosmetics</span></a>
+      <a href="#check"><span class="ko">4 물량 검증</span><span class="en">4 Volume check</span></a>
+      <a href="#deliverables"><span class="ko">마무리</span><span class="en">Wrap-up</span></a>
+            <a href="#info"><span class="ko">정보·전문</span><span class="en">Info &amp; docs</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="language">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
 </header>
-<section class="chapter">
-  <div class="chap-title"><span class="no">STORY</span><h2><span class="ko">문제 → 상장사 매칭 → HS 표준화 → 화장품 세분화 → 물량 검증</span><span class="en">Problem → listed-firm matching → HS → cosmetics → volume check</span></h2></div>
-  <div class="story">
-    <div class="steps"><div class="step" data-v="0"><span class="k">01 · <span class="ko">문제</span><span class="en">Problem</span></span><h3><span class="ko">B/L 원본의 데이터 품질 문제</span><span class="en">One B/L line holds every problem</span></h3><p><span class="ko">2025년 B/L 행의 47.7%는 수출자 이름이 공란이며, 회사명은 철자·법인 접미어에 따라 분산됨. 품명은 자유 서술이고 HS 칸은 4자리이거나 오기재된 경우가 많음. 컨테이너 1개에 1만 톤과 같은 중량 오류도 포함됨.</span><span class="en">In 2025, 47.7% of rows have no shipper name; company names split on spelling and legal suffixes. Descriptions are prose, the HS field is 4-digit or wrong, and weights like 10,000 t in one container slip in.</span></p><div class="inline-vis"><div class="rec">
-<div class="r"><span class="f">Shipper Name</span><span><span class="bad">(빈칸)</span></span></div>
-<div class="r"><span class="f">Consignee Name</span><span>ABC TRADING <span class="bad">INC.,</span> / ABC TRADNG <span class="bad">CO</span></span></div>
-<div class="r"><span class="f">Product Desc</span><span><span class="bad">MASKPACK</span> · <span class="bad">SKINKARE</span> SET · TONER</span></div>
-<div class="r"><span class="f">HS Code</span><span><span class="bad">3304</span> (4<span class="ko">단위</span><span class="en">-digit</span>)</span></div>
-<div class="r"><span class="f">Weight in KG</span><span><span class="bad">15,381,000</span> / 1 container</span></div>
-<div class="note"><span class="ko">설명용 예시 레코드임 (실제 B/L 아님). 열 이름은 원본과 동일함.</span><span class="en">Illustrative record made up for explanation (not a real B/L); column names match the source.</span></div>
-</div></div></div><div class="step" data-v="1"><span class="k">02-1 · <span class="ko">상장사 매칭 · 기준 목록</span><span class="en">Listed-firm matching · master</span></span><h3><span class="ko">상장사 기준 목록 구축</span><span class="en">First, whose volume is it? Build a listed-company master</span></h3><p><span class="ko">연결 대상이 되는 기준 목록을 우선 구축함. 상업적 이용이 가능한 공개 기업 데이터만 사용함: GLEIF 약 298만 법인(별칭·음역 포함)과 모회사 관계, DART 한국 상장사, SEC 미국 종목, OpenFIGI로 확인한 ISIN 15,106건. 약관상 비상업 열람만 허용되는 전 세계 상장사 목록은 검토 후 제외함.</span><span class="en">The first need was something to link to. Only commercially usable public data: ≈2.98M GLEIF entities (with other and transliterated names) and parent chains, DART Korean listings, SEC U.S. symbols, and 15,106 ISINs checked via OpenFIGI. A global listings site allowing personal viewing only was reviewed and left out.</span></p><div class="inline-vis"><div class="vcard"><div class="vt"><span class="ko">기준 목록 (2026-09-30 기준)</span><span class="en">Reference master (as of 2026-09-30)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">출처</span><span class="en">Source</span></th><th><span class="ko">규모</span><span class="en">Size</span></th><th><span class="ko">용도</span><span class="en">Use</span></th></tr>
-<tr><td>GLEIF</td><td><span class="ko">약 298만 법인 (다른 이름·음역 포함)</span><span class="en">≈2.98M entities incl. other and transliterated names</span></td><td><span class="ko">법인 이름 사전, 모회사 관계(직계 → 최상위)</span><span class="en">Entity-name dictionary; parent chains</span></td></tr>
-<tr><td>DART</td><td><span class="ko">종목코드 있는 회사 3,994곳 (현재 상장 2,756)</span><span class="en">3,994 firms with stock codes (2,756 currently listed)</span></td><td><span class="ko">한국 상장사 기준, 사업자·법인번호로 LEI와 연결</span><span class="en">Korean listings; linked to LEI by business/corporate numbers</span></td></tr>
-<tr><td>SEC</td><td><span class="ko">미국 종목 10,431개 (회사 8,006곳)</span><span class="en">10,431 U.S. symbols (8,006 firms)</span></td><td><span class="ko">미국 상장사·거래소 이름</span><span class="en">U.S. listings and exchange names</span></td></tr>
-<tr><td>OpenFIGI · Wikidata</td><td><span class="ko">ISIN 15,106건 조회 (캐시 저장)</span><span class="en">15,106 ISINs looked up (cached)</span></td><td><span class="ko">ISIN → 거래소 상장 보통주 확인</span><span class="en">ISIN → listed common stock on an exchange</span></td></tr></table></div></div></div></div><div class="step" data-v="2"><span class="k">02-2 · <span class="ko">상장사 매칭 · 이름 연결</span><span class="en">Listed-firm matching · names</span></span><h3><span class="ko">회사명 정규화 및 기준 목록 연결</span><span class="en">Collapse spelling variants to one key</span></h3><p><span class="ko">5단계 정규화(대소문자·공백 → HTML·악센트 → 기호 정리 및 분리 문자 결합 → 국가별 법인형태 제거 → 공백 제거) 후 기준 목록과 대조함. 후보가 복수이면 국가 정보로 선별하고, 포워더·통관·선사는 중개인으로 분류해 제외함. ID 근거가 없는 경우에만 '상장사 이름 규칙'을 적용함: 동일 개발 표본(5,352행)에서 여러 안을 비교해 '첫 단어 일치'(정밀도 77.2%)는 폐기하고 '전체 이름 시작 + 앞 두 단어 일치'(92.7%)를 채택함. 문자열 유사도 30여 종과 학습 모델도 비교했으나, 최종 키트는 규칙 기반으로만 구성함.</span><span class="en">Five normalization steps (case/space → HTML/accents → symbols, joined letters → legal forms → spaces), then matched to the master. Multiple candidates are narrowed by country; forwarders, brokers and carriers are excluded as intermediaries. A 'listed-name rule' is used only without ID evidence: on one 5,352-row development sample, 'first word only' (77.2% precision) was dropped and 'starts with full name + first two words' (92.7%) adopted. About 30 string-similarity methods and learned models were compared; the final kit uses rules only.</span></p><div class="inline-vis"><div class="vcard"><div class="vt"><span class="ko">이름 정규화 실제 출력 (키트 함수에 예시 이름을 넣은 결과)</span><span class="en">Actual normalizer output (example names run through the kit function)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">B/L에 적힌 이름</span><span class="en">Name on the B/L</span></th><th><span class="ko">③ 기호 정리</span><span class="en">③ Symbols</span></th><th><span class="ko">⑤ 최종 키</span><span class="en">⑤ Final key</span></th></tr>
-<tr><td>Abc Trading Co., Ltd.</td><td>ABC TRADING CO LTD</td><td class="mono">ABCTRADING</td></tr>
-<tr><td>ABC TRADING INC.,</td><td>ABC TRADING INC</td><td class="mono">ABCTRADING</td></tr>
-<tr><td>A B C TRADING CORP</td><td>ABC TRADING CORP</td><td class="mono">ABCTRADING</td></tr>
-<tr><td>ABC TRADNG CO</td><td>ABC TRADNG CO</td><td class="mono bad">ABCTRADNG</td></tr></table></div><p class="vnote"><span class="ko">상위 3개 이름은 동일 키로 통합됨. 오타(TRADNG)는 별도 키로 남음: 최종 키트가 퍼지 매칭을 사용하지 않기 때문이며, 재현율 제약 요인 중 하나임. 예시 이름은 설명용임.</span><span class="en">The first three collapse to one key; the typo (TRADNG) stays separate because the final kit uses no fuzzy matching — one reason recall is low. Names are illustrative.</span></p></div></div></div><div class="step" data-v="3"><span class="k">02-3 · <span class="ko">상장사 매칭 · 상장 판정</span><span class="en">Listed-firm matching · listing</span></span><h3><span class="ko">상장 여부는 ID 체인으로 연결될 때만 확정</span><span class="en">Listing is confirmed only through ID chains</span></h3><p><span class="ko">이름 일치만으로는 상장사로 판정하지 않음. DART 시장구분, 또는 LEI → ISIN → OpenFIGI 경로로 국가 거래소 보통주·예탁증서가 확인된 경우에만 '확정'으로 분류함. 비상장 해외 법인은 GLEIF 모회사 관계를 따라 상장 모회사 종목에 연결하며, 종목 선택 우선순위는 본국 보통주 > 해외 보통주 > 예탁증서임.</span><span class="en">A matching name is not enough. 'Confirmed' requires DART market class, or LEI → ISIN → OpenFIGI showing common stock or a DR on a national exchange. Unlisted foreign subsidiaries are followed up GLEIF parent chains to the listed parent; home-market common stock is preferred over foreign listings and DRs.</span></p><div class="inline-vis"><div class="vcard"><div class="vt"><span class="ko">상장 판정 근거 (2025)</span><span class="en">Listing evidence (2025)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">근거</span><span class="en">Evidence</span></th><th><span class="ko">방법</span><span class="en">How</span></th><th><span class="ko">2025 법인 수</span><span class="en">Entities (2025)</span></th></tr>
-<tr><td><span class="ko">확정 · DART</span><span class="en">Confirmed · DART</span></td><td><span class="ko">DART 시장구분 유가·코스닥·코넥스</span><span class="en">DART market class (KOSPI/KOSDAQ/KONEX)</span></td><td>1,165</td></tr>
-<tr><td><span class="ko">확정 · ISIN·GLEIF</span><span class="en">Confirmed · ISIN·GLEIF</span></td><td><span class="ko">LEI → ISIN → OpenFIGI 국가 거래소 보통주·예탁증서</span><span class="en">LEI → ISIN → OpenFIGI common stock or DR on a national exchange</span></td><td>2,204</td></tr>
-<tr><td><span class="ko">확정 · ISIN·Wikidata</span><span class="en">Confirmed · ISIN·Wikidata</span></td><td><span class="ko">동일 방식 + 종목명·법인명 일치 시에만 인정</span><span class="en">Same, only when security and entity names agree</span></td><td>151</td></tr>
-<tr><td><span class="ko">추정 (상장 집계 제외)</span><span class="en">Estimate (not counted as listed)</span></td><td><span class="ko">이름만 일치 (SEC·DART 목록)</span><span class="en">Name match only (SEC, DART lists)</span></td><td>320</td></tr>
-<tr><td><span class="ko">장외만 · 상장폐지</span><span class="en">OTC only · delisted</span></td><td><span class="ko">장외 시세만 존재하거나 DART 상장폐지</span><span class="en">OTC quotes only, or delisted per DART</span></td><td>686</td></tr></table></div><p class="vnote"><span class="ko">ID로 연결된 3개 항목만 상장으로 집계함. 이름만 일치하는 320개 법인은 추정으로 별도 관리함.</span><span class="en">Only the three ID-chain rows count as listed; 320 name-only matches stay as estimates.</span></p></div></div></div><div class="step" data-v="4"><span class="k">02-4 · <span class="ko">상장사 매칭 · 검증</span><span class="en">Listed-firm matching · validation</span></span><h3><span class="ko">정밀도 우선 설계, 재현율 한계 명시</span><span class="en">Precision first; the recall limit is stated as is</span></h3><p><span class="ko">규칙 조정은 개발 표본에서만 수행하고, 성능은 별도 확보한 무작위 표본으로만 측정함. 이름 규칙 추가 시 정밀도는 97.6% → 95.0%로 하락하고 재현율은 29.8% → 46.0%로 상승함. 미탐지 이름의 약 77%는 기준 목록에 없는 자회사·브랜드명이었음.</span><span class="en">Rules were tuned only on the development sample and scored only on held-out random samples. Adding the name rule traded precision 97.6% → 95.0% for recall 29.8% → 46.0%. About 77% of misses were subsidiary or brand names absent from the master.</span></p><div class="inline-vis"><div class="vcard"><div class="vt"><span class="ko">검증 (2024년 1월 무작위 1,000행 × 5)</span><span class="en">Validation (5 × 1,000 random rows, Jan 2024)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">설정</span><span class="en">Setting</span></th><th><span class="ko">정밀도</span><span class="en">Precision</span></th><th><span class="ko">재현율</span><span class="en">Recall</span></th></tr>
-<tr><td><span class="ko">번호 근거만</span><span class="en">ID evidence only</span></td><td class="num">97.6%</td><td class="num">29.8%</td></tr>
-<tr><td><span class="ko">+ 상장사 이름 규칙 (채택)</span><span class="en">+ listed-name rule (adopted)</span></td><td class="num">95.0%</td><td class="num">46.0%</td></tr></table></div><p class="vnote"><span class="ko">정답 기준: 이름 5,822개 1차 판정(Claude 지식 기반). 재현율은 최종 키트 기준으로 재측정하지 않았음.</span><span class="en">Key = first-pass labels of 5,822 names (Claude's knowledge). Recall not re-measured on the final kit.</span></p></div></div></div><div class="step" data-v="5"><span class="k">02-5 · <span class="ko">상장사 매칭 · 여러 해</span><span class="en">Listed-firm matching · multi-year</span></span><h3><span class="ko">5개년 단일 기준표 재판정</span><span class="en">All five years re-judged on one reference</span></h3><p><span class="ko">연도별로 개별 실행하면 동일 이름이 연도마다 다른 회사에 연결되는 문제가 발생함. 전 연도 후보로 기준표를 1회 구축하고, 2개 연도 이상 동일 회사로 연결된 이름은 누락 연도를 보완함. 연결이 갈린 이름은 1위 회사 비중 60% 이상 · 2개 연도 이상 · 단어 일치도 0.2 이상 우위 조건을 충족할 때만 고정하고, 나머지는 검토 대상으로 분리함.</span><span class="en">Separate yearly runs let one name drift between firms. The reference is built once from all years; names linked to the same firm in ≥2 years fill gap years; split names are fixed only when the top firm has ≥60% share, ≥2 years and ≥0.2 higher word overlap, the rest go to a review sheet.</span></p><p class='big'>9,953</p><p><span class="ko">2025년 B/L 회사명에 연결된 상장사 수. 전체 2,052만 행 중 14.1%가 상장 계열 당사자를 1곳 이상 포함하며, 이 중 2,768개사는 국내 증권사 종목과 연결됨.</span><span class="en">listed firms linked to 2025 B/L names; 14.1% of 20.5M rows involve a listed-group party, and 2,768 of the firms link to a domestic brokerage symbol.</span></p><div class="inline-vis"><div class="vcard"><div class="vt"><span class="ko">여러 해 일관성 (2021~2025)</span><span class="en">Multi-year consistency (2021–2025)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">항목</span><span class="en">Item</span></th><th><span class="ko">연도별 개별 실행</span><span class="en">Separate runs per year</span></th><th><span class="ko">단일 기준표로 재실행</span><span class="en">Re-run on one reference</span></th></tr>
-<tr><td><span class="ko">5개년 모두 등장한 회사의 B/L 비중</span><span class="en">B/L share of firms present all 5 years</span></td><td class="num">96.8%</td><td class="num">98.4%</td></tr>
-<tr><td><span class="ko">연결 누락 (2개 연도 이상 동일 회사로 연결되었으나 타 연도 미연결)</span><span class="en">Missing links (same firm in ≥2 years, unlinked elsewhere)</span></td><td class="num"><span class="ko">0.78% (3,408개 이름)</span><span class="en">0.78% (3,408 names)</span></td><td class="num"><span class="ko">0.09% (287개 이름)</span><span class="en">0.09% (287 names)</span></td></tr>
-<tr><td><span class="ko">연결 충돌 (연도별로 다른 회사에 연결)</span><span class="en">Conflicts (different firm by year)</span></td><td class="num"><span class="ko">288개 이름</span><span class="en">288 names</span></td><td class="num"><span class="ko">8개 이름</span><span class="en">8 names</span></td></tr></table></div></div></div></div><div class="step" data-v="6"><span class="k">03-1 · <span class="ko">HS 표준화 · 원본 HS</span><span class="en">HS standardization · raw HS</span></span><h3><span class="ko">전 품목 원본 HS 칸 점검</span><span class="en">Next: what do they trade? Start by auditing the raw HS field on every item</span></h3><p><span class="ko">상장 계열 B/L 전 품목 284만 행을 대상으로 함. 원본 HS 칸의 85.8%는 HS 2022 6자리로 형식상 유효하나, 수출자 기재값이므로 품명과 불일치하는 경우가 많음. 원본 6자리를 채택한 경로의 표본 40건 중 6자리 일치는 2건, 상위 단위만 일치는 24건이었음. 이에 원본값은 출발값으로만 사용하고 근거와 대조해 재판정함.</span><span class="en">All 2.84M listed-group item rows. 85.8% of raw HS fields are formally valid HS 2022 codes, but shippers fill them in and they often disagree with the description: where the raw six digits were adopted, only 2 of 40 sampled rows matched to six digits and 24 only at a higher level. So the raw value is only a starting point, re-judged against evidence.</span></p><div class="inline-vis"><div class="vcard"><div class="vt"><span class="ko">원본 HS 칸 상태 (2025 상장 계열 전 품목 2,844,946행)</span><span class="en">Raw HS field (all 2,844,946 listed-group item rows, 2025)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">원본 HS 칸</span><span class="en">Raw HS field</span></th><th><span class="ko">비중</span><span class="en">Share</span></th><th><span class="ko">처리</span><span class="en">Handling</span></th></tr>
-<tr><td><span class="ko">HS 2022 6자리로 유효</span><span class="en">Valid HS 2022 six digits</span></td><td class="num">85.8%</td><td><span class="ko">출발값으로 사용하되 근거와 대조</span><span class="en">Starting point, checked against evidence</span></td></tr>
-<tr><td><span class="ko">구버전 번호</span><span class="en">Older HS edition</span></td><td class="num">10.2%</td><td><span class="ko">변환표로 HS 2022에 매핑 (1:1 대응 시에만 6자리)</span><span class="en">Converted to HS 2022 (six digits only when 1:1)</span></td></tr>
-<tr><td><span class="ko">공란 · 무효 · 4자리만 기재</span><span class="en">Empty · invalid · 4-digit only</span></td><td class="num">4.0%</td><td><span class="ko">품명 근거로 신규 부여</span><span class="en">Assigned from the description</span></td></tr></table></div><div class="mini"><div class="mt"><span class="ko">원본 6자리 채택 경로 표본 40건 vs 품명 기반 독립 분류</span><span class="en">40 rows where raw six digits were adopted vs an independent classification</span></div><div class="seg"><span style="flex:2" class="s1">2</span><span style="flex:24" class="s2">24</span><span style="flex:11" class="s3">11</span><span style="flex:3" class="s4">3</span></div><div class="lg"><span><i class="s1"></i><span class="ko">6자리 일치</span><span class="en">6-digit match</span></span><span><i class="s2"></i><span class="ko">상위 단위만 일치</span><span class="en">higher level only</span></span><span><i class="s3"></i><span class="ko">불일치</span><span class="en">disagree</span></span><span><i class="s4"></i><span class="ko">판단 불가</span><span class="en">can't judge</span></span></div></div><p class="vnote"><span class="ko">1차 블라인드 비교(2026-10-29) 결과로, 정답이 아닌 참고 지표임.</span><span class="en">First blind comparison (2026-10-29); a reference, not ground truth.</span></p></div></div></div><div class="step" data-v="7"><span class="k">03-2 · <span class="ko">HS 표준화 · 판정 근거</span><span class="en">HS standardization · evidence</span></span><h3><span class="ko">화주 HS · 앵커 사전 · LLM 판정과의 대조</span><span class="en">Checked against shipper HS, an anchor dictionary and LLM judgments</span></h3><p><span class="ko">품목 표(B/L × HS칸 × 품명 기준 중복 제거)를 구성하고 품명을 정제한 뒤 근거를 수집함. 품명 내 화주 기재 HS는 다른 류(HS2)로 덮어쓰지 않음: 표본 점검 결과 해당 변경은 대부분 오류였음. 회사 정보를 활용한 LLM 2차 판정은 회사별 대표 행에만 적용하고, 회사의 기존 HS 이력에 따라 판정을 유지하거나 취소함. 실행 시에는 LLM을 호출하지 않고 캐시만 사용함.</span><span class="en">Build an item table (de-duplicated by B/L × HS field × description), clean descriptions, then gather evidence. Shipper-written HS is never overridden toward a different chapter — in samples such overrides were mostly wrong. A company-aware second LLM pass runs only on each firm's representative rows, and the firm's usual HS keeps or cancels a call. Runs make no live LLM calls; only the cache is used.</span></p><div class="inline-vis"><div class="vcard"><div class="vt"><span class="ko">판정 근거별 비중 (2025 품목 행)</span><span class="en">Evidence used (share of 2025 item rows)</span></div><div class="hbar">
-<div><span><span class="ko">앵커 사전</span><span class="en">Anchor dictionary</span></span><b style="width:48.2%"></b><em>48.2%</em></div>
-<div><span><span class="ko">화주 HS</span><span class="en">Shipper HS</span></span><b style="width:17.9%"></b><em>17.9%</em></div>
-<div><span><span class="ko">LLM 판정</span><span class="en">LLM judgments</span></span><b style="width:12.1%"></b><em>12.1%</em></div>
-<div class="x"><span><span class="ko">근거 없음</span><span class="en">No evidence</span></span><b style="width:21.9%"></b><em>21.9%</em></div></div><p class="vnote"><span class="ko">앵커: 라벨 행의 95% 이상이 단일 코드이고 서로 다른 설명이 10개 이상인 경우에만 등록함 (HS2 28,766 · HS4 22,672 · HS6 17,519개). LLM 판정은 사전 산출한 1차 5,000건 · 2차 137,500건을 재사용함.</span><span class="en">Anchors: registered only when ≥95% of labeled rows share one code across ≥10 distinct descriptions (28,766 HS2 · 22,672 HS4 · 17,519 HS6). LLM calls reuse 5,000 first-pass and 137,500 second-pass cached judgments.</span></p></div></div></div><div class="step" data-v="8"><span class="k">03-3 · <span class="ko">HS 표준화 · 등급과 결과</span><span class="en">HS standardization · grades</span></span><h3><span class="ko">판정 경로 기록 및 경로별 정밀도 등급</span><span class="en">Every call keeps its path and is graded by that path's precision</span></h3><p><span class="ko">등급은 품질 순위가 아닌 경로별 측정 정밀도임. A 95% 이상, B 90% 이상, 후보는 1차 블라인드 86~94% (경로 8종 표본 310건). 후보는 사람 확정 전 단계여서 A·B로 상향하지 않았을 뿐 유효 데이터로 사용함. 회사 이력 경로 2종은 1차 점검에서 낮게 측정되어 규칙을 수정했으며 재측정 예정임.</span><span class="en">Grades are per-path measured precision, not a quality rank: A ≥95%, B ≥90%, candidate 86–94% on a first blind check (310 items across eight paths). Candidates are usable, just not yet human-confirmed. Two company-history paths scored low on the first check; rules were changed and re-measurement is pending.</span></p><p class='big'>80.6%</p><p><span class="ko">품목 행 중 유효 HS 판정(A·B·후보) 비율. 자릿수 기준 6자리 57.1%, 4자리 67.8%, 2자리 80.6%.</span><span class="en">of item rows with a usable HS call (A, B, candidate). By depth: 57.1% to six digits, 67.8% to four, 80.6% to two.</span></p><div class="inline-vis"><div class="chart" id="m-hs"></div></div></div><div class="step" data-v="9"><span class="k">04 · <span class="ko">화장품 세분화</span><span class="en">Cosmetics HS6</span></span><h3><span class="ko">화장품 B/L 전체 HS 6단위 세분화</span><span class="en">Listed-firm B/Ls were not enough, so all cosmetics down to six digits</span></h3><p><span class="ko">직전 단계의 적용 범위는 화장품 B/L의 약 32%(2024)에 그쳤고, 'COSMETICS'와 같은 일반어 품명은 6단위까지 분류되지 않았음. 원본 HS 역시 신뢰도가 낮았음: 한국발·비상장 수하인 B/L 중 33류 + 화장품 단어 표본 39건 가운데 11건이 품명과 6자리 불일치. 이에 기준표(관세청 사례 170건 × CBP 결정문) → 품명 사전(제외 26·제품 44·보류 13) → 회사 사전(254개사)의 3단 구조를 구축하고, 결과마다 A~G 근거 수준을 부여함.</span><span class="en">The previous step covered only ~32% of cosmetics B/Ls (2024) and generic words like 'COSMETICS' could not reach six digits. The raw HS was no help either: in Korea-origin B/Ls with unlisted consignees, 11 of 39 sampled chapter-33 rows with a cosmetics word had six digits that disagreed with the description. So: reference table (170 Korea Customs cases × CBP rulings) → description dictionary (26 exclusion, 44 product, 13 hold rules) → company dictionary (254 firms). Each result carries an A–G evidence level.</span></p><p class='big'>82–84%</p><p><span class="ko">2023~2025 한국발 화장품 B/L 중 단일 HS6 부여 비율</span><span class="en">of Korean cosmetics B/Ls get a single HS6 (2023–2025)</span></p><div class="inline-vis"><div class="chart" id="m-tiers"></div></div></div><div class="step" data-v="10"><span class="k">05 · <span class="ko">화장품 검증</span><span class="en">Cosmetics validation</span></span><h3><span class="ko">미사용 연도 기준 검증, 기준선 병행 비교</span><span class="en">Measured on unseen years, always next to a baseline</span></h3><p><span class="ko">2024 규칙을 고정해 2025에 적용하고, 개발에 사용하지 않은 2023에 재적용함. 초기 측정에서 93~99%였던 추정 방식이 실제 대상(일반어 B/L) 기준 재측정 시 64~86%로 하락함을 확인함. 이후 모든 검증은 실제 대상과 동일한 성격의 표본으로만 수행함.</span><span class="en">Rules frozen on 2024 were applied to 2025, then to the untouched 2023. An estimate that first scored 93–99% fell to 64–86% when re-measured on the real target, so every later check uses samples like the target.</span></p><div class="inline-vis"><div class="chart" id="m-valid"></div></div></div><div class="step" data-v="11"><span class="k">06 · <span class="ko">물량 검증</span><span class="en">Volume check</span></span><h3><span class="ko">산출 물량과 공식 통계의 정합성 검증</span><span class="en">Finally: do the volumes match official statistics?</span></h3><p><span class="ko">컨테이너·중복·경유·FROB 표시와 국가 보정을 적용한 결과, 5개년 모두 Census 대비 ±5.2% 이내임. 국가 구성 차이(TVD 0.10~0.12)는 목표치 0.05에 미달하여 한계로 명시함.</span><span class="en">With container, duplicate, transit and FROB flags plus country correction, all five years land within ±5.2% of Census. Country-mix distance (TVD 0.10–0.12) misses the 0.05 target and is reported as such.</span></p><div class="inline-vis"><div class="chart" id="m-census"></div></div></div></div>
-    <div class="stage"><div class="stage-in"><div class="vis" data-v="0"><div class="rec">
-<div class="r"><span class="f">Shipper Name</span><span><span class="bad">(빈칸)</span></span></div>
-<div class="r"><span class="f">Consignee Name</span><span>ABC TRADING <span class="bad">INC.,</span> / ABC TRADNG <span class="bad">CO</span></span></div>
-<div class="r"><span class="f">Product Desc</span><span><span class="bad">MASKPACK</span> · <span class="bad">SKINKARE</span> SET · TONER</span></div>
-<div class="r"><span class="f">HS Code</span><span><span class="bad">3304</span> (4<span class="ko">단위</span><span class="en">-digit</span>)</span></div>
-<div class="r"><span class="f">Weight in KG</span><span><span class="bad">15,381,000</span> / 1 container</span></div>
-<div class="note"><span class="ko">설명용 예시 레코드임 (실제 B/L 아님). 열 이름은 원본과 동일함.</span><span class="en">Illustrative record made up for explanation (not a real B/L); column names match the source.</span></div>
-</div></div><div class="vis" data-v="1"><div class="vcard"><div class="vt"><span class="ko">기준 목록 (2026-09-30 기준)</span><span class="en">Reference master (as of 2026-09-30)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">출처</span><span class="en">Source</span></th><th><span class="ko">규모</span><span class="en">Size</span></th><th><span class="ko">용도</span><span class="en">Use</span></th></tr>
-<tr><td>GLEIF</td><td><span class="ko">약 298만 법인 (다른 이름·음역 포함)</span><span class="en">≈2.98M entities incl. other and transliterated names</span></td><td><span class="ko">법인 이름 사전, 모회사 관계(직계 → 최상위)</span><span class="en">Entity-name dictionary; parent chains</span></td></tr>
-<tr><td>DART</td><td><span class="ko">종목코드 있는 회사 3,994곳 (현재 상장 2,756)</span><span class="en">3,994 firms with stock codes (2,756 currently listed)</span></td><td><span class="ko">한국 상장사 기준, 사업자·법인번호로 LEI와 연결</span><span class="en">Korean listings; linked to LEI by business/corporate numbers</span></td></tr>
-<tr><td>SEC</td><td><span class="ko">미국 종목 10,431개 (회사 8,006곳)</span><span class="en">10,431 U.S. symbols (8,006 firms)</span></td><td><span class="ko">미국 상장사·거래소 이름</span><span class="en">U.S. listings and exchange names</span></td></tr>
-<tr><td>OpenFIGI · Wikidata</td><td><span class="ko">ISIN 15,106건 조회 (캐시 저장)</span><span class="en">15,106 ISINs looked up (cached)</span></td><td><span class="ko">ISIN → 거래소 상장 보통주 확인</span><span class="en">ISIN → listed common stock on an exchange</span></td></tr></table></div></div></div><div class="vis" data-v="2"><div class="vcard"><div class="vt"><span class="ko">이름 정규화 실제 출력 (키트 함수에 예시 이름을 넣은 결과)</span><span class="en">Actual normalizer output (example names run through the kit function)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">B/L에 적힌 이름</span><span class="en">Name on the B/L</span></th><th><span class="ko">③ 기호 정리</span><span class="en">③ Symbols</span></th><th><span class="ko">⑤ 최종 키</span><span class="en">⑤ Final key</span></th></tr>
-<tr><td>Abc Trading Co., Ltd.</td><td>ABC TRADING CO LTD</td><td class="mono">ABCTRADING</td></tr>
-<tr><td>ABC TRADING INC.,</td><td>ABC TRADING INC</td><td class="mono">ABCTRADING</td></tr>
-<tr><td>A B C TRADING CORP</td><td>ABC TRADING CORP</td><td class="mono">ABCTRADING</td></tr>
-<tr><td>ABC TRADNG CO</td><td>ABC TRADNG CO</td><td class="mono bad">ABCTRADNG</td></tr></table></div><p class="vnote"><span class="ko">상위 3개 이름은 동일 키로 통합됨. 오타(TRADNG)는 별도 키로 남음: 최종 키트가 퍼지 매칭을 사용하지 않기 때문이며, 재현율 제약 요인 중 하나임. 예시 이름은 설명용임.</span><span class="en">The first three collapse to one key; the typo (TRADNG) stays separate because the final kit uses no fuzzy matching — one reason recall is low. Names are illustrative.</span></p></div></div><div class="vis" data-v="3"><div class="vcard"><div class="vt"><span class="ko">상장 판정 근거 (2025)</span><span class="en">Listing evidence (2025)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">근거</span><span class="en">Evidence</span></th><th><span class="ko">방법</span><span class="en">How</span></th><th><span class="ko">2025 법인 수</span><span class="en">Entities (2025)</span></th></tr>
-<tr><td><span class="ko">확정 · DART</span><span class="en">Confirmed · DART</span></td><td><span class="ko">DART 시장구분 유가·코스닥·코넥스</span><span class="en">DART market class (KOSPI/KOSDAQ/KONEX)</span></td><td>1,165</td></tr>
-<tr><td><span class="ko">확정 · ISIN·GLEIF</span><span class="en">Confirmed · ISIN·GLEIF</span></td><td><span class="ko">LEI → ISIN → OpenFIGI 국가 거래소 보통주·예탁증서</span><span class="en">LEI → ISIN → OpenFIGI common stock or DR on a national exchange</span></td><td>2,204</td></tr>
-<tr><td><span class="ko">확정 · ISIN·Wikidata</span><span class="en">Confirmed · ISIN·Wikidata</span></td><td><span class="ko">동일 방식 + 종목명·법인명 일치 시에만 인정</span><span class="en">Same, only when security and entity names agree</span></td><td>151</td></tr>
-<tr><td><span class="ko">추정 (상장 집계 제외)</span><span class="en">Estimate (not counted as listed)</span></td><td><span class="ko">이름만 일치 (SEC·DART 목록)</span><span class="en">Name match only (SEC, DART lists)</span></td><td>320</td></tr>
-<tr><td><span class="ko">장외만 · 상장폐지</span><span class="en">OTC only · delisted</span></td><td><span class="ko">장외 시세만 존재하거나 DART 상장폐지</span><span class="en">OTC quotes only, or delisted per DART</span></td><td>686</td></tr></table></div><p class="vnote"><span class="ko">ID로 연결된 3개 항목만 상장으로 집계함. 이름만 일치하는 320개 법인은 추정으로 별도 관리함.</span><span class="en">Only the three ID-chain rows count as listed; 320 name-only matches stay as estimates.</span></p></div></div><div class="vis" data-v="4"><div class="vcard"><div class="vt"><span class="ko">검증 (2024년 1월 무작위 1,000행 × 5)</span><span class="en">Validation (5 × 1,000 random rows, Jan 2024)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">설정</span><span class="en">Setting</span></th><th><span class="ko">정밀도</span><span class="en">Precision</span></th><th><span class="ko">재현율</span><span class="en">Recall</span></th></tr>
-<tr><td><span class="ko">번호 근거만</span><span class="en">ID evidence only</span></td><td class="num">97.6%</td><td class="num">29.8%</td></tr>
-<tr><td><span class="ko">+ 상장사 이름 규칙 (채택)</span><span class="en">+ listed-name rule (adopted)</span></td><td class="num">95.0%</td><td class="num">46.0%</td></tr></table></div><p class="vnote"><span class="ko">정답 기준: 이름 5,822개 1차 판정(Claude 지식 기반). 재현율은 최종 키트 기준으로 재측정하지 않았음.</span><span class="en">Key = first-pass labels of 5,822 names (Claude's knowledge). Recall not re-measured on the final kit.</span></p></div></div><div class="vis" data-v="5"><div class="vcard"><div class="vt"><span class="ko">여러 해 일관성 (2021~2025)</span><span class="en">Multi-year consistency (2021–2025)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">항목</span><span class="en">Item</span></th><th><span class="ko">연도별 개별 실행</span><span class="en">Separate runs per year</span></th><th><span class="ko">단일 기준표로 재실행</span><span class="en">Re-run on one reference</span></th></tr>
-<tr><td><span class="ko">5개년 모두 등장한 회사의 B/L 비중</span><span class="en">B/L share of firms present all 5 years</span></td><td class="num">96.8%</td><td class="num">98.4%</td></tr>
-<tr><td><span class="ko">연결 누락 (2개 연도 이상 동일 회사로 연결되었으나 타 연도 미연결)</span><span class="en">Missing links (same firm in ≥2 years, unlinked elsewhere)</span></td><td class="num"><span class="ko">0.78% (3,408개 이름)</span><span class="en">0.78% (3,408 names)</span></td><td class="num"><span class="ko">0.09% (287개 이름)</span><span class="en">0.09% (287 names)</span></td></tr>
-<tr><td><span class="ko">연결 충돌 (연도별로 다른 회사에 연결)</span><span class="en">Conflicts (different firm by year)</span></td><td class="num"><span class="ko">288개 이름</span><span class="en">288 names</span></td><td class="num"><span class="ko">8개 이름</span><span class="en">8 names</span></td></tr></table></div></div></div><div class="vis" data-v="6"><div class="vcard"><div class="vt"><span class="ko">원본 HS 칸 상태 (2025 상장 계열 전 품목 2,844,946행)</span><span class="en">Raw HS field (all 2,844,946 listed-group item rows, 2025)</span></div><div class="tbw"><table class="tb"><tr><th><span class="ko">원본 HS 칸</span><span class="en">Raw HS field</span></th><th><span class="ko">비중</span><span class="en">Share</span></th><th><span class="ko">처리</span><span class="en">Handling</span></th></tr>
-<tr><td><span class="ko">HS 2022 6자리로 유효</span><span class="en">Valid HS 2022 six digits</span></td><td class="num">85.8%</td><td><span class="ko">출발값으로 사용하되 근거와 대조</span><span class="en">Starting point, checked against evidence</span></td></tr>
-<tr><td><span class="ko">구버전 번호</span><span class="en">Older HS edition</span></td><td class="num">10.2%</td><td><span class="ko">변환표로 HS 2022에 매핑 (1:1 대응 시에만 6자리)</span><span class="en">Converted to HS 2022 (six digits only when 1:1)</span></td></tr>
-<tr><td><span class="ko">공란 · 무효 · 4자리만 기재</span><span class="en">Empty · invalid · 4-digit only</span></td><td class="num">4.0%</td><td><span class="ko">품명 근거로 신규 부여</span><span class="en">Assigned from the description</span></td></tr></table></div><div class="mini"><div class="mt"><span class="ko">원본 6자리 채택 경로 표본 40건 vs 품명 기반 독립 분류</span><span class="en">40 rows where raw six digits were adopted vs an independent classification</span></div><div class="seg"><span style="flex:2" class="s1">2</span><span style="flex:24" class="s2">24</span><span style="flex:11" class="s3">11</span><span style="flex:3" class="s4">3</span></div><div class="lg"><span><i class="s1"></i><span class="ko">6자리 일치</span><span class="en">6-digit match</span></span><span><i class="s2"></i><span class="ko">상위 단위만 일치</span><span class="en">higher level only</span></span><span><i class="s3"></i><span class="ko">불일치</span><span class="en">disagree</span></span><span><i class="s4"></i><span class="ko">판단 불가</span><span class="en">can't judge</span></span></div></div><p class="vnote"><span class="ko">1차 블라인드 비교(2026-10-29) 결과로, 정답이 아닌 참고 지표임.</span><span class="en">First blind comparison (2026-10-29); a reference, not ground truth.</span></p></div></div><div class="vis" data-v="7"><div class="vcard"><div class="vt"><span class="ko">판정 근거별 비중 (2025 품목 행)</span><span class="en">Evidence used (share of 2025 item rows)</span></div><div class="hbar">
-<div><span><span class="ko">앵커 사전</span><span class="en">Anchor dictionary</span></span><b style="width:48.2%"></b><em>48.2%</em></div>
-<div><span><span class="ko">화주 HS</span><span class="en">Shipper HS</span></span><b style="width:17.9%"></b><em>17.9%</em></div>
-<div><span><span class="ko">LLM 판정</span><span class="en">LLM judgments</span></span><b style="width:12.1%"></b><em>12.1%</em></div>
-<div class="x"><span><span class="ko">근거 없음</span><span class="en">No evidence</span></span><b style="width:21.9%"></b><em>21.9%</em></div></div><p class="vnote"><span class="ko">앵커: 라벨 행의 95% 이상이 단일 코드이고 서로 다른 설명이 10개 이상인 경우에만 등록함 (HS2 28,766 · HS4 22,672 · HS6 17,519개). LLM 판정은 사전 산출한 1차 5,000건 · 2차 137,500건을 재사용함.</span><span class="en">Anchors: registered only when ≥95% of labeled rows share one code across ≥10 distinct descriptions (28,766 HS2 · 22,672 HS4 · 17,519 HS6). LLM calls reuse 5,000 first-pass and 137,500 second-pass cached judgments.</span></p></div></div><div class="vis" data-v="8"><div class="chart" id="s-hs"></div></div><div class="vis" data-v="9"><div class="chart" id="s-tiers"></div></div><div class="vis" data-v="10"><div class="chart" id="s-valid"></div></div><div class="vis" data-v="11"><div class="chart" id="s-census"></div></div></div></div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Trade data · Entity resolution · HS classification</p>
+    <h1 class="ko">미국 수입 B/L 표준화 시스템</h1>
+    <h1 class="en">U.S. Import B/L Standardization System</h1>
+    <p class="lead ko">수출자가 자유 텍스트로 기재한 회사명과 품명을 공개 기업 데이터 및 관세 분류 기준에 연결하여, 연 2천만 행 규모의 선하증권(B/L)을 분석 가능한 데이터로 전환함. 원본 파일 1개로 전 과정이 실행되는 키트로 구성했으며, 화장품은 HS 6단위까지 근거 수준과 함께 판정함.</p>
+    <p class="lead en">Shippers type company names and product descriptions as free text. This system links them to public company registries and customs classification rules, turning about 20 million bill-of-lading rows a year into analysis-ready data. It ships as a kit that runs end to end from a single raw file, and for cosmetics it assigns HS 6-digit codes with an explicit evidence level.</p>
+    <div class="meta-row">
+      <span><span class="ko">기간</span><span class="en">Period</span> <b>2026.09 – 2026.12</b></span>
+      <span><span class="ko">데이터</span><span class="en">Data</span> <b class="ko">상용 미국 수입 B/L 5개년 (2021–2025)</b><b class="en">5 years of commercial U.S. import B/L data (2021–2025)</b></span>
+      <span><span class="ko">도구</span><span class="en">Stack</span> <b>Python · Polars</b></span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v"><span class="ko">2,052<small>만 행</small></span><span class="en">20.5<small>M rows</small></span></div><div class="l ko">2025년 B/L 원본 행 수. 동일 키트로 5개년 처리</div><div class="l en">Raw B/L rows in the 2025 file alone; the same kit processes all five years</div></div>
+      <div class="kpi"><div class="v">9,953<small class="ko">개사</small></div><div class="l ko">B/L 회사명에 연결된 상장사 (2025). 상장 계열 당사자 포함 B/L 행 14.1%</div><div class="l en">Listed companies linked to B/L party names (2025); 14.1% of rows involve at least one listed-group party</div></div>
+      <div class="kpi"><div class="v">82–84<small>%</small></div><div class="l ko">한국발 화장품 B/L 중 단일 HS6 부여 비율 (2023–2025)</div><div class="l en">Korean cosmetics B/Ls assigned a single HS6 code (2023–2025)</div></div>
+      <div class="kpi"><div class="v">93–97<small>%</small></div><div class="l ko">품명 근거 HS6 판정 정확도 (규칙 개발 미사용 연도 기준)</div><div class="l en">Accuracy of description-based HS6 calls, measured on a year the rules were not built on</div></div>
+    </div>
   </div>
 </section>
-<section class="quote-wall">
-  <h2><span class="ko">설계 원칙</span><span class="en">Principles behind it</span></h2>
-  <div class="q"><div class="n">01</div><h3><span class="ko">기준 문서 우선</span><span class="en">Standards first</span></h3><p><span class="ko">근거 문서의 번호·일자·효력을 기록하고 후속 문서에 의한 변경 여부를 확인함. 운영 결정은 변경기록에 일자와 함께 관리함(58차).</span><span class="en">Log each source's number, date and status, and check for later overrides. Decisions are dated in a change log (58 revisions).</span></p></div>
-  <div class="q"><div class="n">02</div><h3><span class="ko">하드코딩 배제, 사전 기반 처리</span><span class="en">Dictionary, not hardcoding</span></h3><p><span class="ko">특정 B/L을 수작업으로 수정하지 않음. 회사 항목도 일반 규칙으로 생성하고 근거 건수를 함께 기록함.</span><span class="en">No hand-patching of B/Ls. Company entries come from general rules with evidence counts.</span></p></div>
-  <div class="q"><div class="n">03</div><h3><span class="ko">동일 입력, 동일 결과</span><span class="en">Same input, same output</span></h3><p><span class="ko">2025 원본 앞 6만 줄 표본으로 키트 사본 2개를 각각 실행한 결과, 결과 파일 92개가 모두 일치함. 화장품 키트 재실행 결과 58,491건 일치함.</span><span class="en">Two fresh kit copies on a 60,000-line sample of the 2025 file: all 92 output files match. Cosmetics rerun: 58,491 rows identical.</span></p></div>
-</section>
-<section class="end">
-  <h2><span class="ko">배포 구성: zip 파일 1개와 원본 파일 1개</span><span class="en">All you need is one zip and one raw file</span></h2>
-  <div class="grid">
-    <div>
-      <div class="kit"><h3><span class="ko">B/L 표준화 통합 키트</span><span class="en">Integrated kit</span></h3><p><span class="ko">드래그 앤 드롭으로 패키지 설치부터 5단계 처리, 회사별 품목 표 산출까지 수행함. 여러 연도를 단일 기준표로 처리함.</span><span class="en">Drag and drop: package install, five stages, per-company product tables. Many years, one reference.</span></p></div>
-      <div class="kit"><h3><span class="ko">화장품 HS6 상세 키트</span><span class="en">Cosmetics HS6 kit</span></h3><p><span class="ko">입력 형식·연도를 자동 판별하고 연도 순서대로 처리함. 요약표와 차년도 회사 사전까지 산출함.</span><span class="en">Detects format and years, runs in order, writes the summary and next year's company dictionary.</span></p></div>
-      <div class="kit"><h3><span class="ko">통합 키트 구성 (5단계)</span><span class="en">Five stages inside the integrated kit</span></h3></div><div class="pipe">
-<div><b>KIT 1/5</b><span><span class="ko">회사명 표준화·중개인 판별</span><span class="en">Name normalization, intermediary flag</span></span></div>
-<div><b>KIT 2/5</b><span><span class="ko">상장사·모회사·공시 자회사 연결 (GLEIF·SEC·DART·OpenFIGI)</span><span class="en">Listing match via GLEIF · SEC · DART · OpenFIGI</span></span></div>
-<div><b>KIT 3/5</b><span><span class="ko">상장 계열 B/L 추출</span><span class="en">Listed-group rows</span></span></div>
-<div><b>KIT 4/5</b><span><span class="ko">표준화본·종목 코드·panel_id</span><span class="en">Standardized file, symbols, panel_id</span></span></div>
-<div><b>KIT 5/5</b><span><span class="ko">품목 HS6 판정 + 경로별 등급</span><span class="en">HS6 call with per-path grade</span></span></div>
-<div class="x"><b>＋</b><span><span class="ko">화장품 HS6 상세 키트 (전체 화장품 B/L)</span><span class="en">Cosmetics HS6 kit (all cosmetics B/Ls)</span></span></div>
-<div class="x"><b>＋</b><span><span class="ko">Census 비교 범위 표시·국가 보정</span><span class="en">Census scope flags and country correction</span></span></div>
-</div>
-      <p class="small muted" data-contact></p>
+
+<!-- ============ PROBLEM ============ -->
+<section id="problem">
+  <div class="wrap">
+    <p class="eyebrow">01 · Problem</p>
+    <h2 class="ko">B/L 원본은 그대로 분석 불가</h2>
+    <h2 class="en">Raw B/L data cannot be analyzed as it is</h2>
+    <p class="lead ko">미국 세관에 신고된 해상 화물 B/L에는 거래 당사자·품목·물량 정보가 포함되나, 회사명·품명이 자유 텍스트로 기재되어 회사·품목 단위 집계가 불가능함.</p>
+    <p class="lead en">Ocean B/Ls filed with U.S. Customs record who shipped what to whom and how much. But company names and product descriptions are free text, so the rows do not roll up by company or by product.</p>
+    <div class="grid2" style="margin-top:28px">
+      <div class="card issue"><span class="n">A</span><div><h3 class="ko">회사명 표기 불일치 및 공란</h3><h3 class="en">Company names are inconsistent or missing</h3>
+        <p class="ko">동일 회사가 철자·법인 접미어·약칭에 따라 수십 가지로 표기됨. 2025년 B/L 행의 47.7%는 수출자 이름 칸이 공란임. 운송·통관 중개인이 실제 거래 당사자 칸에 기재되기도 함.</p>
+        <p class="en">One company appears under dozens of spellings, legal suffixes and abbreviations. In 2025, 47.7% of B/L rows have an empty shipper name, and forwarders or customs brokers often sit where the real trading party should be.</p></div></div>
+      <div class="card issue"><span class="n">B</span><div><h3 class="ko">품명은 자유 서술이며 HS 칸의 신뢰도가 낮음</h3><h3 class="en">Descriptions are prose; the HS field is unreliable</h3>
+        <p class="ko">"MASK PACK", "MASKPACK", "SKINKARE"와 같이 표기가 분산되고, TONER(피부용/프린터용)·WINE(주류/립 색상)과 같이 한 단어가 복수의 의미를 가짐. HS 번호는 공란인 경우가 많고, 기재되어 있어도 4자리이거나 오기재된 경우가 많음.</p>
+        <p class="en">Spellings vary ("MASK PACK", "MASKPACK", "SKINKARE") and words are ambiguous: TONER can be skincare or printer toner, WINE a drink or a lip shade. The HS field is often empty, and when filled it may be 4-digit only or simply wrong.</p></div></div>
+      <div class="card issue"><span class="n">C</span><div><h3 class="ko">공식 통계와 범위 상이</h3><h3 class="en">Scope differs from official statistics</h3>
+        <p class="ko">원본에 중복 블록(중량 기준 연 1~14%), 미국 경유 화물, 컨테이너 1개에 1만 톤과 같은 중량 오류가 포함됨. 그대로 집계하면 미국 Census 수입 통계와 일치하지 않음.</p>
+        <p class="en">The raw files contain duplicate blocks (1–14% of weight per year), cargo that only transits the U.S., and weight errors such as 10,000 tonnes in one container. Aggregated naively, the totals do not match U.S. Census import statistics.</p></div></div>
+      <div class="card issue"><span class="n">D</span><div><h3 class="ko">연도 간 결과 일관성 필요</h3><h3 class="en">Results must not drift year to year</h3>
+        <p class="ko">연도별로 개별 판정하면 동일 이름이 연도마다 다른 회사에 연결되고, 동일 파일을 재실행해도 동점 후보 선택이 달라질 수 있음. 시계열 분석을 위해서는 동일 입력에 대해 동일 결과가 산출되어야 함.</p>
+        <p class="en">Judged year by year, the same name can attach to different companies in different years, and tie-breaking can change between two runs on the same file. Time-series use requires identical output for identical input.</p></div></div>
     </div>
-    <div id="docs"><p class="small muted"><span class="ko">작업 과정에서 작성한 원문 문서임. 회사·고객 정보는 일반화함.</span><span class="en">The original working documents, translated into English. Company and client details are generalized.</span></p>
-<details class="doc"><summary><span><span class="ko">화장품 HS6 분류 사전 구축 — 보고서 전문</span><span class="en">Full report — building the cosmetics HS6 dictionary</span></span></summary><div class="docbody"><div class="ko"><h1>미국 수입 B/L 화장품 HS6 분류 사전 구축</h1>
+  </div>
+</section>
+
+<!-- ============ SYSTEM ============ -->
+<section id="system">
+  <div class="wrap">
+    <p class="eyebrow">02 · System</p>
+    <h2 class="ko">원본 파일 1개 → 5단계 처리 → 표준화본</h2>
+    <h2 class="en">One raw file → five stages → standardized dataset</h2>
+    <p class="lead ko">사용자는 원본 B/L 파일을 실행 파일에 드래그 앤 드롭하는 것으로 전 과정을 실행함. 기준 목록(상장사 마스터)과 판정 사전이 키트에 포함되어 있어 판정 시 인터넷이나 LLM을 사용하지 않음 (최초 실행 시 패키지 설치에만 인터넷 사용).</p>
+    <p class="lead en">The user only drags a raw B/L file onto the launcher. The reference master (listed companies) and the classification dictionaries ship inside the kit, so classification makes no internet or LLM calls (only the first-run package install goes online).</p>
+    <div class="flow">
+      <div class="step"><span class="k">KIT 1/5</span><b class="ko">회사명 표준화</b><b class="en">Name normalization</b><span class="d ko">법인 접미어·기호 정리, 중개인 판별, 기준 법인 후보 추출</span><span class="d en">Strip legal suffixes and symbols, flag intermediaries, find candidate legal entities</span></div>
+      <div class="step"><span class="k">KIT 2/5</span><b class="ko">상장 판정·연결</b><b class="en">Listing match</b><span class="d ko">GLEIF·SEC·DART·OpenFIGI 마스터 기반 상장사·모회사·공시 자회사 연결, 다년 고정 연결표</span><span class="d en">Link to listed firms, parents and disclosed subsidiaries via a GLEIF/SEC/DART/OpenFIGI master; multi-year fixed links</span></div>
+      <div class="step"><span class="k">KIT 3/5</span><b class="ko">상장 계열 B/L 추출</b><b class="en">Listed-group rows</b><span class="d ko">수출자·수입자 중 1곳 이상이 상장 계열인 행 추출</span><span class="d en">Keep rows where either shipper or consignee belongs to a listed group</span></div>
+      <div class="step"><span class="k">KIT 4/5</span><b class="ko">표준화본·종목 연결</b><b class="en">Standardized file</b><span class="d ko">티커·ISIN·거래소, 증권사 종목 코드, panel_id, 매칭 통계</span><span class="d en">Ticker, ISIN, exchange, brokerage symbol, panel_id, match statistics</span></div>
+      <div class="step"><span class="k">KIT 5/5</span><b class="ko">품목 HS 표준화</b><b class="en">HS standardization</b><span class="d ko">품명 정제 → HS6 판정(경로별 등급) → 회사별 품목 구성 산출·본업 비교</span><span class="d en">Clean descriptions → HS6 call with per-path grade → product mix per company vs. core business</span></div>
+    </div>
+    <div class="side-mods">
+      <div class="mod hl"><b class="ko">＋ 3단계 · 화장품 HS6 상세 키트</b><b class="en">＋ Step 3 · Cosmetics HS6 kit</b><span class="ko">상장 여부와 무관하게 한국발 화장품 B/L 전체에 HS6와 근거 수준(A~G)을 부여하는 별도 키트. 통합 키트의 품명 정제 함수를 공유함</span><span class="en">A separate kit that assigns HS6 plus an evidence level (A–G) to every Korean cosmetics B/L, listed or not; reuses the main kit's description cleaner</span></div>
+      <div class="mod"><b class="ko">＋ 4단계 · Census 물량 검증</b><b class="en">＋ Step 4 · Census volume check</b><span class="ko">B/L 행마다 비교 범위 표시(컨테이너·경유·FROB·중복)와 국가 보정 칸을 부여하여 미국 Census 컨테이너 해상 수입과 동일 범위로 정렬함</span><span class="en">Flags every row (container, transit, FROB, duplicate) and adds a corrected-country field so totals line up with Census containerized-vessel imports</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULES ============ -->
+<section id="modules">
+  <div class="wrap">
+    <p class="eyebrow">03 · Steps 1–2</p>
+    <h2 class="ko">1·2단계: 상장사 매칭 및 HS 표준화</h2>
+    <h2 class="en">Steps 1–2: from listed-firm matching to HS standardization</h2>
+    <p class="lead ko">B/L 회사명을 상장사에 연결하여 물량의 귀속 회사를 확정한 후, 상장 계열 B/L 전 품목의 HS를 재판정함.</p>
+    <p class="lead en">First, B/L company names are linked to listed firms to establish whose volume it is; then HS is re-judged for every item on those listed-group B/Ls.</p>
+
+    <!-- STEP 1 -->
+    <div class="modrow">
+      <div><div class="num">STEP 1 · kit stages 1–4</div><h3 class="ko">회사명 → 상장사 연결</h3><h3 class="en">Company names → listed companies</h3>
+        <div><span class="tag">GLEIF</span><span class="tag">SEC EDGAR</span><span class="tag">DART</span><span class="tag">OpenFIGI</span></div>
+        <div class="facts" style="flex-direction:column">
+          <div class="fact"><div class="v">20,524,578</div><div class="l ko">2025 B/L 행</div><div class="l en">B/L rows, 2025</div></div>
+          <div class="fact"><div class="v">9,953</div><div class="l ko">연결된 상장사</div><div class="l en">listed firms linked</div></div>
+          <div class="fact"><div class="v">14.1%</div><div class="l ko">상장 계열 당사자 포함 행</div><div class="l en">rows with a listed-group party</div></div>
+          <div class="fact"><div class="v">2,768</div><div class="l ko">국내 증권사 종목 연결 상장사</div><div class="l en">linked to a domestic brokerage symbol</div></div>
+        </div></div>
+      <div>
+        <h4 class="ko">① 기준 목록 구축 (2026-09-30 기준)</h4><h4 class="en">① Reference master (as of 2026-09-30)</h4>
+        <p class="ko">상업적 이용이 가능한 공개 기업 데이터만 사용함. 약관상 비상업 열람만 허용되는 전 세계 상장사 목록은 검토 후 제외함.</p>
+        <p class="en">Only commercially usable public data. A global listings site whose terms allow personal viewing only was reviewed and left out.</p>
+        <div class="tbl"><table class="t">
+          <thead><tr><th><span class="ko">출처</span><span class="en">Source</span></th><th><span class="ko">규모</span><span class="en">Size</span></th><th><span class="ko">용도</span><span class="en">Use</span></th></tr></thead>
+          <tbody>
+          <tr><td>GLEIF</td><td><span class="ko">약 298만 법인 (별칭·음역 포함)</span><span class="en">≈2.98M entities incl. other and transliterated names</span></td><td><span class="ko">법인 이름 사전, 모회사 관계(직계 → 최상위)</span><span class="en">Entity-name dictionary; parent chains</span></td></tr>
+          <tr><td>DART</td><td><span class="ko">종목코드 보유 3,994개사 (현재 상장 2,756)</span><span class="en">3,994 firms with stock codes (2,756 currently listed)</span></td><td><span class="ko">한국 상장사 기준, 사업자·법인번호로 LEI와 연결</span><span class="en">Korean listings; linked to LEI by business/corporate numbers</span></td></tr>
+          <tr><td>SEC</td><td><span class="ko">미국 종목 10,431개 (8,006개사)</span><span class="en">10,431 U.S. symbols (8,006 firms)</span></td><td><span class="ko">미국 상장사·거래소 이름</span><span class="en">U.S. listings and exchange names</span></td></tr>
+          <tr><td>OpenFIGI · Wikidata</td><td><span class="ko">ISIN 15,106건 조회 (캐시 저장)</span><span class="en">15,106 ISINs looked up (cached)</span></td><td><span class="ko">ISIN → 거래소 상장 보통주 확인</span><span class="en">ISIN → listed common stock on an exchange</span></td></tr>
+          </tbody></table></div>
+
+        <h4 class="ko">② 회사명 정규화 및 연결</h4><h4 class="en">② Name normalization and linking</h4>
+        <p class="ko">5단계 정규화(대소문자·공백 → HTML·악센트 → 기호 정리 및 분리 문자 결합 → 국가별 법인형태 제거 → 공백 제거) 후 기준 목록과 대조함. 아래는 예시 이름을 키트 함수에 입력한 실제 출력임.</p>
+        <p class="en">Five normalization steps (case/space → HTML/accents → symbols and joined letters → legal forms → spaces), then matching against the master. Below is the actual output of the kit function on example names.</p>
+        <div class="tbl"><table class="t">
+          <thead><tr><th><span class="ko">B/L 기재 이름</span><span class="en">Name on the B/L</span></th><th><span class="ko">③ 기호 정리</span><span class="en">③ Symbols</span></th><th><span class="ko">⑤ 최종 키</span><span class="en">⑤ Final key</span></th></tr></thead>
+          <tbody>
+          <tr><td>Abc Trading Co., Ltd.</td><td>ABC TRADING CO LTD</td><td class="mono">ABCTRADING</td></tr>
+          <tr><td>ABC TRADING INC.,</td><td>ABC TRADING INC</td><td class="mono">ABCTRADING</td></tr>
+          <tr><td>A B C TRADING CORP</td><td>ABC TRADING CORP</td><td class="mono">ABCTRADING</td></tr>
+          <tr><td>ABC TRADNG CO</td><td>ABC TRADNG CO</td><td class="mono warn">ABCTRADNG</td></tr>
+          </tbody></table></div>
+        <p class="small muted ko">상위 3개 이름은 동일 키로 통합됨. 오타(TRADNG)는 별도 키로 남음: 최종 키트가 퍼지 매칭을 사용하지 않기 때문이며, 재현율 제약 요인 중 하나임. 예시 이름은 설명용임.</p>
+        <p class="small muted en">The first three collapse to one key; the typo (TRADNG) stays separate because the final kit uses no fuzzy matching — one reason recall is limited. Names are illustrative.</p>
+        <ul class="ko muted small">
+          <li>후보가 복수이면 국가 정보로 선별함 (수출자 = 선적국, 수입자 = 미국). 이후에도 복수이면 '후보 복수'로 분류함</li>
+          <li>포워더·통관·물류·선사는 '중개인'으로 분류하여, 상장 물류사에 연결되더라도 유효 행에서 제외함</li>
+          <li>ID 근거가 없는 경우에만 '상장사 이름 규칙'을 적용함: B/L 이름이 상장사 전체 이름으로 시작하거나, 앞 두 단어가 단일 상장사와만 일치할 때 연결 (예: 일본 상장사의 미국 법인 → 일본 본사)</li>
+          <li>이름 규칙은 동일 개발 표본(5,352행)에서 복수 안을 비교하여 선정함: '첫 단어 일치'(정밀도 77.2%)는 폐기, '전체 이름 시작 + 앞 두 단어 일치'(92.7%) 채택. 문자열 유사도 30여 종과 학습 모델도 비교했으며, 최종 키트는 규칙 기반으로만 구성함</li>
+        </ul>
+        <ul class="en muted small">
+          <li>Multiple candidates are narrowed by country (shipper = loading country, consignee = U.S.); if still several, the name is marked 'multiple candidates'</li>
+          <li>Forwarders, brokers, logistics firms and carriers are classed as intermediaries and excluded, even when they lead to a listed logistics company</li>
+          <li>A 'listed-name rule' applies only without ID evidence: link when the B/L name starts with a listed firm's full name, or its first two words match exactly one listed firm (e.g., a Japanese listed firm's U.S. subsidiary → the parent)</li>
+          <li>The rule was chosen on one 5,352-row development sample: 'first word only' (77.2% precision) was dropped; 'starts with full name + first two words' (92.7%) was adopted. About 30 string-similarity methods and learned models were also compared; the final kit uses rules only</li>
+        </ul>
+
+        <h4 class="ko">③ 상장 판정: ID 체인 연결 시에만 확정</h4><h4 class="en">③ Listing: confirmed only through ID chains</h4>
+        <div class="tbl"><table class="t">
+          <thead><tr><th><span class="ko">근거</span><span class="en">Evidence</span></th><th><span class="ko">방법</span><span class="en">How</span></th><th><span class="ko">2025 법인 수</span><span class="en">Entities (2025)</span></th></tr></thead>
+          <tbody>
+          <tr><td><span class="ko">확정 · DART</span><span class="en">Confirmed · DART</span></td><td><span class="ko">DART 시장구분 유가·코스닥·코넥스</span><span class="en">DART market class (KOSPI/KOSDAQ/KONEX)</span></td><td class="num">1,165</td></tr>
+          <tr><td><span class="ko">확정 · ISIN·GLEIF</span><span class="en">Confirmed · ISIN·GLEIF</span></td><td><span class="ko">LEI → ISIN → OpenFIGI 국가 거래소 보통주·예탁증서</span><span class="en">LEI → ISIN → OpenFIGI common stock or DR on a national exchange</span></td><td class="num">2,204</td></tr>
+          <tr><td><span class="ko">확정 · ISIN·Wikidata</span><span class="en">Confirmed · ISIN·Wikidata</span></td><td><span class="ko">동일 방식 + 종목명·법인명 일치 시에만 인정</span><span class="en">Same, only when security and entity names agree</span></td><td class="num">151</td></tr>
+          <tr><td><span class="ko">추정 (상장 집계 제외)</span><span class="en">Estimate (not counted as listed)</span></td><td><span class="ko">이름만 일치 (SEC·DART 목록)</span><span class="en">Name match only (SEC, DART lists)</span></td><td class="num">320</td></tr>
+          <tr><td><span class="ko">장외만 · 상장폐지</span><span class="en">OTC only · delisted</span></td><td><span class="ko">장외 시세만 존재하거나 DART 상장폐지</span><span class="en">OTC quotes only, or delisted per DART</span></td><td class="num">686</td></tr>
+          </tbody></table></div>
+        <p class="small muted ko">비상장 해외 법인은 GLEIF 모회사 관계를 따라 상장 모회사 종목에 연결함. 종목 선택 우선순위는 본국 보통주 &gt; 해외 보통주 &gt; 예탁증서임. 출처: 2025 상장 기준표 요약 (기준일 2026-11-11).</p>
+        <p class="small muted en">Unlisted foreign subsidiaries are linked up GLEIF parent chains to the listed parent; home-market common stock is preferred over foreign listings and DRs. Source: 2025 listing summary (as of 2026-11-11).</p>
+
+        <h4 class="ko">④ 검증 및 여러 해 일관성</h4><h4 class="en">④ Validation and multi-year consistency</h4>
+        <div class="tbl"><table class="t">
+          <thead><tr><th><span class="ko">항목</span><span class="en">Item</span></th><th><span class="ko">결과</span><span class="en">Result</span></th><th><span class="ko">기준</span><span class="en">Basis</span></th></tr></thead>
+          <tbody>
+          <tr><td><span class="ko">정밀도 / 재현율</span><span class="en">Precision / recall</span></td><td class="num">95.0% / 46.0%</td><td><span class="ko">2024년 1월 무작위 1,000행 × 5개 (개발 표본 제외, seed 고정). ID 근거만 사용 시 97.6% / 29.8%</span><span class="en">5 × 1,000 random rows, Jan 2024 (development sample excluded, fixed seed). ID evidence alone: 97.6% / 29.8%</span></td></tr>
+          <tr><td><span class="ko">5개년 모두 등장한 회사의 B/L 비중</span><span class="en">B/L share of firms present all 5 years</span></td><td class="num">96.8% → 98.4%</td><td rowspan="3"><span class="ko">연도별 개별 실행 → 단일 기준표로 재실행 (2021~2025, 2026-11-11 점검)</span><span class="en">Separate yearly runs → re-run on one reference (2021–2025, checked 2026-11-11)</span></td></tr>
+          <tr><td><span class="ko">연결 누락</span><span class="en">Missing links</span></td><td class="num"><span class="ko">0.78% → 0.09%</span><span class="en">0.78% → 0.09%</span></td></tr>
+          <tr><td><span class="ko">연도별 연결 충돌 이름</span><span class="en">Names split across firms by year</span></td><td class="num">288 → 8</td></tr>
+          </tbody></table></div>
+        <p class="small muted ko">정답 기준은 이름 5,822개를 상장사 / 계열 / 비상장으로 분류한 1차 판정(Claude 지식 기반)임. 재현율이 낮은 주된 원인은 모회사와 명칭이 다른 자회사·브랜드명이 기준 사전에 없기 때문으로, 개발 표본 미탐지 이름의 약 77%가 이에 해당함. 재현율은 최종 키트 기준으로 재측정하지 않았음. 다년 처리 시 연결이 갈린 이름은 1위 회사 비중 60% 이상·2개 연도 이상·단어 일치도 0.2 이상 우위 조건 충족 시에만 고정하고, 나머지는 사람 검토표로 분리함. 서로 다른 ID(LEI·SEC·FIGI·DART)는 panel_id로 동일 회사로 통합함.</p>
+        <p class="small muted en">The key is a first-pass classification of 5,822 names into listed / affiliate / unlisted (Claude's knowledge). Recall is low mainly because subsidiary and brand names unlike the parent's are absent from the reference — about 77% of misses on the development sample; it has not been re-measured on the final kit. In multi-year runs, split names are fixed only when the top firm has ≥60% share, ≥2 years and a ≥0.2 higher word overlap; the rest go to a human review sheet. panel_id ties a firm together across differing IDs (LEI, SEC, FIGI, DART).</p>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="modrow">
+      <div><div class="num">STEP 2 · kit stage 5</div><h3 class="ko">품목 HS 표준화 (전 품목)</h3><h3 class="en">Product HS standardization (all products)</h3>
+        <div><span class="tag">HS 2022</span><span class="tag">path grade</span><span class="tag">cached LLM</span></div>
+        <div class="facts" style="flex-direction:column">
+          <div class="fact"><div class="v">2,844,946</div><div class="l ko">2025 상장 계열 품목 행</div><div class="l en">listed-group item rows, 2025</div></div>
+          <div class="fact"><div class="v">80.6%</div><div class="l ko">유효 HS 판정 (A·B·후보)</div><div class="l en">usable HS calls (A, B, candidate)</div></div>
+          <div class="fact"><div class="v">57.1%</div><div class="l ko">6자리 확정 (4자리 67.8%)</div><div class="l en">to six digits (67.8% to four)</div></div>
+          <div class="fact"><div class="v">0</div><div class="l ko">실행 시 LLM 호출</div><div class="l en">live LLM calls at run time</div></div>
+        </div></div>
+      <div>
+        <h4 class="ko">① 원본 HS 칸 점검</h4><h4 class="en">① Auditing the raw HS field</h4>
+        <p class="ko">회사별 거래 품목과 규모를 파악하려면 품목 단위 HS가 필요함. B/L에는 HS 칸이 있으나 수출자 기재값이므로, 형식이 유효하더라도 품명과 불일치하는 경우가 많음. 2025년 상장 계열 B/L 전 품목 2,844,946행의 원본 HS 칸 상태는 다음과 같음.</p>
+        <p class="en">Seeing what each firm trades needs an HS code per item. B/Ls carry an HS field, but shippers fill it in, and even well-formed codes often disagree with the description. Raw HS status across all 2,844,946 listed-group item rows (2025):</p>
+        <div class="tbl"><table class="t">
+          <thead><tr><th><span class="ko">원본 HS 칸</span><span class="en">Raw HS field</span></th><th><span class="ko">비중</span><span class="en">Share</span></th><th><span class="ko">처리</span><span class="en">Handling</span></th></tr></thead>
+          <tbody>
+          <tr><td><span class="ko">HS 2022 6자리로 유효</span><span class="en">Valid HS 2022 six digits</span></td><td class="num">85.8%</td><td><span class="ko">출발값으로 사용하되 근거와 대조</span><span class="en">Starting point, checked against evidence</span></td></tr>
+          <tr><td><span class="ko">구버전 번호</span><span class="en">Older HS edition</span></td><td class="num">10.2%</td><td><span class="ko">변환표로 HS 2022에 매핑 (1:1 대응 시에만 6자리)</span><span class="en">Converted to HS 2022 (six digits only when 1:1)</span></td></tr>
+          <tr><td><span class="ko">공란 · 무효 · 4자리만 기재</span><span class="en">Empty · invalid · 4-digit only</span></td><td class="num">4.0%</td><td><span class="ko">품명 근거로 신규 부여</span><span class="en">Assigned from the description</span></td></tr>
+          </tbody></table></div>
+        <div class="segwrap">
+          <div class="segt ko">원본 6자리 채택 경로 표본 40건 vs 품명 기반 독립 분류 (1차 블라인드, 2026-10-29, 참고용)</div>
+          <div class="segt en">40 rows where raw six digits were adopted vs an independent classification from the description (first blind check, 2026-10-29; reference only)</div>
+          <div class="sbar"><span style="flex:2" class="s1">2</span><span style="flex:24" class="s2">24</span><span style="flex:11" class="s3">11</span><span style="flex:3" class="s4">3</span></div>
+          <div class="lg"><span><i class="s1"></i><span class="ko">6자리 일치</span><span class="en">6-digit match</span></span><span><i class="s2"></i><span class="ko">상위 단위만 일치</span><span class="en">higher level only</span></span><span><i class="s3"></i><span class="ko">불일치</span><span class="en">disagree</span></span><span><i class="s4"></i><span class="ko">판단 불가</span><span class="en">can't judge</span></span></div>
+        </div>
+
+        <h4 class="ko">② 판정 근거 및 흐름</h4><h4 class="en">② Evidence and decision flow</h4>
+        <div class="tbl"><table class="t">
+          <thead><tr><th><span class="ko">판정 근거</span><span class="en">Evidence</span></th><th><span class="ko">품목 행 비중</span><span class="en">Share of rows</span></th><th><span class="ko">내용</span><span class="en">What it is</span></th></tr></thead>
+          <tbody>
+          <tr><td><span class="ko">앵커 사전</span><span class="en">Anchor dictionary</span></td><td class="num">48.2%</td><td><span class="ko">1~2단어가 포함된 라벨 행의 95% 이상이 단일 코드이고 서로 다른 설명이 10개 이상일 때만 등록함 (HS2 28,766 · HS4 22,672 · HS6 17,519개)</span><span class="en">A 1–2 word term is registered only if ≥95% of labeled rows share one code across ≥10 distinct descriptions (28,766 HS2 · 22,672 HS4 · 17,519 HS6)</span></td></tr>
+          <tr><td><span class="ko">화주 HS</span><span class="en">Shipper HS</span></td><td class="num">17.9%</td><td><span class="ko">품명 내 화주 기재 번호. 다른 근거가 다른 류(HS2)를 가리켜도 덮어쓰지 않음 (표본 점검 결과 다른 류로의 변경은 대부분 오류였음)</span><span class="en">Codes written inside the description; never overridden toward a different chapter (in samples, such overrides were mostly wrong)</span></td></tr>
+          <tr><td><span class="ko">LLM 판정</span><span class="en">LLM judgments</span></td><td class="num">12.1%</td><td><span class="ko">사전 산출 판정: 1차 5,000건, 2차 137,500건. 회사 정보 활용 판정은 회사별 대표 행에만 적용함</span><span class="en">Pre-computed: 5,000 first-pass and 137,500 second-pass; company-aware calls only on representative rows</span></td></tr>
+          <tr><td><span class="ko">근거 없음</span><span class="en">No evidence</span></td><td class="num">21.9%</td><td><span class="ko">회사 이력으로 원본 HS를 유지한 일부(B)를 제외하면 판정하지 않음 → 등급 '근거 없음' 19.4%. 원본 6자리는 '후보 6자리' 칸에만 보존함</span><span class="en">Apart from rows where company history keeps the raw HS (grade B), no call is made → grade 'no evidence' 19.4%; raw six digits kept only in an HS6-candidate field</span></td></tr>
+          </tbody></table></div>
+        <ol class="ko muted small">
+          <li>품목 표: B/L × HS칸 × 품명 단위로 중복을 제거하고 수출자·수입자 정보를 결합함</li>
+          <li>품명 정제: 표기 차이·결합 단어·오타 정리 (3단계 화장품 키트와 동일 함수 사용)</li>
+          <li>근거 수집: 화주 기재 HS, 앵커 사전, 사전 산출 LLM 판정을 원본 HS 칸과 대조함</li>
+          <li>회사 이력: 해당 회사의 기존 HS 사용 이력에 따라 판정을 유지 또는 취소하고, HS4 일치 시 6자리만 재선정함</li>
+          <li>판정 경로와 등급을 기록함. 실행 시에는 LLM을 호출하지 않고 캐시만 사용함</li>
+        </ol>
+        <ol class="en muted small">
+          <li>Item table: de-duplicate by B/L × HS field × description and attach shipper/consignee</li>
+          <li>Clean descriptions: spelling, run-together words, typos (the same function is reused by the step-3 cosmetics kit)</li>
+          <li>Gather evidence: shipper-written HS, the anchor dictionary and pre-computed LLM judgments, compared with the raw HS field</li>
+          <li>Company history: keep or cancel a call based on the firm's usual HS; when HS4 agrees, re-pick only the last two digits</li>
+          <li>Record the path and grade; runs use only the cache, with no live LLM calls</li>
+        </ol>
+
+        <h4 class="ko">③ 등급과 결과</h4><h4 class="en">③ Grades and result</h4>
+        <div class="chart" id="chart-hsgrade"></div>
+        <p class="small muted ko">등급 = 경로별 표본 정밀도 구간. A 95% 이상(표본 100건), B 90% 이상. 후보는 1차 블라인드 표본 310건(경로 8종에서 30~40건씩) 기준 경로별 86~94%로 측정됨. 등급은 품질 순위가 아닌 판정 경로를 나타내며, <b>A·B·후보 모두 분석에 사용하는 유효 데이터</b>(80.6%)임. 판정 깊이는 6자리 57.1%, 4자리 67.8%, 2자리 80.6%임. B 중 회사 이력 경로 2종은 1차 점검에서 낮게 측정되어 규칙을 수정했으며 재측정 예정임.</p>
+        <p class="small muted en">Grade = precision band measured per path. A ≥95% (sample of 100), B ≥90%. Candidate paths scored 86–94% on a first blind sample of 310 (30–40 per path across eight paths). Grades describe the decision path, not a quality ranking: <b>A, B and candidate are all usable data</b> (80.6%), at different depths: 6 digits 57.1%, ≥4 digits 67.8%, ≥2 digits 80.6%. Two company-history paths in B scored low on the first check; rules were changed and re-measurement is pending.</p>
+        <ul class="ko muted small">
+          <li>회사 단위 품목 구성: 상장사 × 방향(수출/수입) × 월·분기별 HS4 비중을 B/L 건수와 중량 기준으로 각각 산출함</li>
+          <li>동일 업종(SIC·KSIC 2자리) 타사 평균이 1% 미만이나 해당 회사에서 10% 이상인 품목은 '본업 외 품목'으로 표시함 (동일 업종 5개사 미만이면 판단하지 않음)</li>
+        </ul>
+        <ul class="en muted small">
+          <li>Company product mix: HS4 shares by listed firm × direction × month/quarter, by B/L count and by weight</li>
+          <li>Items under 1% on average for same-industry peers (SIC/KSIC 2-digit) but ≥10% for this firm are flagged 'outside core business' (not judged with fewer than 5 peers)</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CASE STUDY ============ -->
+<section id="case">
+  <div class="wrap">
+    <p class="eyebrow">04 · Step 3</p>
+    <h2 class="ko">3단계: 화장품 B/L 전체의 HS 6단위 세분화</h2>
+    <h2 class="en">Step 3: refining all cosmetics B/Ls down to HS6</h2>
+    <p class="lead ko">2단계는 상장사 B/L만 대상으로 하여 한국발 화장품 B/L의 약 32%(2024)만 포괄했고, 'COSMETICS'와 같은 일반어 품명은 6단위까지 분류되지 않았음. 바이어 발굴·시장 분석에는 "화장품" 수준이 아닌 립·아이·스킨케어·헤어 등 6단위 품목 물량이 필요하므로, 화장품 전체를 대상으로 하는 사전과 키트를 별도로 구축함.</p>
+    <p class="lead en">Step 2 covers only listed-company B/Ls, about 32% of Korean cosmetics B/Ls (2024), and generic descriptions like 'COSMETICS' cannot reach six digits. Buyer discovery and market analysis need volumes at the 6-digit level (lip, eye, skincare, hair), not just "cosmetics", so a dedicated dictionary and kit were built for all cosmetics B/Ls.</p>
+
+    <div class="grid3" style="margin-top:26px">
+      <div class="card"><div class="eyebrow" style="margin:0 0 4px">Layer 1</div><h3 class="ko">기준표</h3><h3 class="en">Reference table</h3>
+        <p class="ko">한국 관세청 사례 170건(87개 유형)을 미국 CBP 결정문과 대조하여 유형별 미국 HS6를 확정함. 결정문별 일자·사유·후속 문서에 의한 변경 여부를 기록함.</p>
+        <p class="en">170 Korea Customs cases (87 product types) checked against U.S. CBP rulings to fix the U.S. HS6 per type. Each ruling's date, reasoning and whether a later ruling overrides it are recorded.</p></div>
+      <div class="card"><div class="eyebrow" style="margin:0 0 4px">Layer 2</div><h3 class="ko">품명 사전</h3><h3 class="en">Description dictionary</h3>
+        <p class="ko">제외 26·제품 44·보류 13종 규칙. 다의어는 문맥 단어가 있을 때만 화장품으로 분류함. 복합 명사(HAIR CREAM)·결합 단어·오타를 처리함.</p>
+        <p class="en">26 exclusion, 44 product and 13 hold rules. Ambiguous words count as cosmetics only with context words. Handles compounds (HAIR CREAM), run-together words and typos.</p></div>
+      <div class="card"><div class="eyebrow" style="margin:0 0 4px">Layer 3</div><h3 class="ko">회사 사전</h3><h3 class="en">Company dictionary</h3>
+        <p class="ko">품명이 "COSMETICS"만 기재된 경우 해당 수출자의 과거 신고 번호·품명 이력으로 추정함(254개사). 전년도까지의 근거만 사용하며, 복수 품목 회사는 보류함.</p>
+        <p class="en">When the description is just "COSMETICS", infer from that shipper's past declared codes and description history (254 firms), using prior years only. Multi-category firms stay on hold.</p></div>
+    </div>
+
+    <h3 style="margin-top:34px" class="ko">전 결과에 근거 수준 부여</h3>
+    <h3 style="margin-top:34px" class="en">Every result carries an evidence level</h3>
+    <div class="tiers">
+      <span class="tier y">A <span class="ko">품명 근거</span><span class="en">description</span></span>
+      <span class="tier y">B <span class="ko">품명 내 수출자 기재 번호</span><span class="en">code in description</span></span>
+      <span class="tier y">C <span class="ko">검증된 추정</span><span class="en">validated estimate</span></span>
+      <span class="tier y">D <span class="ko">약한 추정</span><span class="en">weak estimate</span></span>
+      <span class="tier n">E <span class="ko">복수 품목</span><span class="en">multiple items</span></span>
+      <span class="tier n">F <span class="ko">4단위 한정</span><span class="en">4-digit only</span></span>
+      <span class="tier n">G <span class="ko">보류</span><span class="en">on hold</span></span>
+      <span class="tier n">Y <span class="ko">집계 전용</span><span class="en">totals only</span></span>
+      <span class="tier n">X <span class="ko">비화장품</span><span class="en">not cosmetics</span></span>
+    </div>
+    <p class="muted small ko">사용 목적에 따라 확정(A·B)만 사용할지, 추정(C·D)까지 포함할지 선택 가능함.</p>
+    <p class="muted small en">Users choose whether to use confirmed calls only (A, B) or include estimates (C, D).</p>
+
+    <div class="chart" id="chart-tiers"></div>
+    <div class="chart" id="chart-valid"></div>
+
+    <div class="callout">
+      <p class="ko"><b>분별력 없는 지표의 폐기 사례.</b> 수출자 이력 추정을 초기에는 '품명이 구체적인 B/L'에서 1건씩 제외하고 예측하는 방식으로 측정하여 93~99%를 얻었음. 실제 대상인 일반어 B/L로 재측정한 결과 동일 설정이 64~86%로 하락했고, 다수 설정이 '전부 330499 일괄 부여'(75.2%)보다 낮았음. 이후 모든 검증은 실제 대상과 동일한 성격의 B/L로만 수행하고, 항상 단순 기준선과 병행 비교함.</p>
+      <p class="en"><b>Catching a metric with no discriminating power.</b> The shipper-history estimate first scored 93–99% when measured by leaving out B/Ls with specific descriptions. Re-measured on the real target, generic-description B/Ls, the same settings fell to 64–86%, and several did worse than "always guess 330499" (75.2%). Since then every check uses B/Ls of the same kind as the target and is compared against a naive baseline.</p>
+    </div>
+
+    <h3 style="margin-top:30px" class="ko">주요 과제 및 해결</h3>
+    <h3 style="margin-top:30px" class="en">Hard problems and how they were solved</h3>
+    <div class="tbl">
+      <table class="t ko">
+        <thead><tr><th>문제</th><th>확인 내용</th><th>해결</th></tr></thead>
+        <tbody>
+          <tr><td>물티슈 HS가 성분에 따라 상이함</td><td>CBP 결정문 5건 본문 비교. 본부 결정(2020)은 세제 함유 인체용 물티슈를 3401.11로 통일, 향료·알코올만 함침한 경우 3307.90(1989), 물만 함침한 경우 5603(2019). 후속 지방 결정(2022)은 본부 결정과 상이함</td><td>품명 내 신고 번호 → 세제 표기 → 향료 표기 → 기본값 3401.11 순으로 적용. 상충 문서는 위계(본부 &gt; 지방)와 함께 기록함</td></tr>
+          <tr><td>품명이 'COSMETICS'만 기재됨</td><td>동일 문구도 회사별로 립·아이·스킨케어 등으로 상이함</td><td>회사 사전 254개사, 연도 순서 검증 90.8% (기준선 83.9%)</td></tr>
+          <tr><td>수출자 정보가 없는 B/L</td><td>이름·주소·원문 이름 칸이 모두 공란이고 '실제 공급자 표시'가 N임. 비공개 신청 건으로 추정됨</td><td>보류가 아닌 '집계 전용'으로 분리하여 품목 분석에서 제외함</td></tr>
+          <tr><td>중량 오류</td><td>컨테이너 1개에 1만~2만 톤으로 기재된 B/L 1건이 해당 연도 특정 HS6 중량을 16배 과대 산출함</td><td>컨테이너당 40t 초과 건을 '중량 의심'으로 표시하고 중량 집계에서 제외함</td></tr>
+          <tr><td>실행마다 결과가 상이함</td><td>재현 비교에서 9건 차이 발생. 수출자가 복수인 B/L의 대표값 선택이 비결정적임</td><td>정렬 후 첫 값으로 고정 → 58,491건 전부 일치</td></tr>
+        </tbody>
+      </table>
+      <table class="t en">
+        <thead><tr><th>Problem</th><th>What was checked</th><th>Resolution</th></tr></thead>
+        <tbody>
+          <tr><td>Wet-wipe HS depends on the lotion</td><td>Read 5 CBP rulings in full. HQ (2020) put detergent-based personal wipes in 3401.11; fragrance/alcohol-only wipes are 3307.90 (1989); water-only wipes 5603 (2019). A later port ruling (2022) conflicts with HQ</td><td>Order: code in description → detergent wording → fragrance wording → default 3401.11. Conflicts recorded with document hierarchy (HQ &gt; port)</td></tr>
+          <tr><td>Description is only "COSMETICS"</td><td>The same phrase maps to lip, eye or skincare depending on the firm</td><td>Company dictionary of 254 firms; 90.8% in forward-in-time validation (baseline 83.9%)</td></tr>
+          <tr><td>B/Ls with no shipper data</td><td>Name, address and raw-name fields all empty; "true supplier" flag N, consistent with a confidentiality request</td><td>Separated as "totals only" rather than "on hold"; excluded from product analysis</td></tr>
+          <tr><td>Weight errors</td><td>One B/L with 10–20 thousand tonnes in a single container inflated a year's HS6 weight 16-fold</td><td>Flag &gt;40 t per container as suspect and drop it from weight totals</td></tr>
+          <tr><td>Output changed between runs</td><td>9 differences on rerun; the representative shipper for multi-shipper B/Ls was picked non-deterministically</td><td>Sort, then take the first value → all 58,491 rows identical</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:30px" class="ko">한계</h3>
+    <h3 style="margin-top:30px" class="en">Limitations</h3>
+    <ul class="ko muted">
+      <li>잔여 보류 9~11%(2023~2025)는 대부분 품명에 품목 정보가 없는 B/L로, 규칙 추가로는 감소하지 않음</li>
+      <li>복수 품목 B/L(연 3~5%)은 원본에 품목별 중량이 없어 배분 불가함</li>
+      <li>정답으로 사용한 수출자 신고 번호에도 오류 가능성이 있음. 최종 수정분은 2026년 데이터로 독립 재검증 예정임</li>
+    </ul>
+    <ul class="en muted">
+      <li>The remaining 9–11% on hold (2023–2025) is mostly B/Ls whose descriptions carry no product information; more rules will not reduce it</li>
+      <li>Multi-item B/Ls (3–5% a year) cannot be split because the source has no per-item weight</li>
+      <li>Declared codes used as the answer key can themselves be wrong; the latest rule changes will be re-validated independently on 2026 data</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section id="check">
+  <div class="wrap">
+    <p class="eyebrow">05 · Step 4</p>
+    <h2 class="ko">4단계: 산출 물량과 공식 통계의 대조</h2>
+    <h2 class="en">Step 4: checking the volumes against official statistics</h2>
+    <p class="lead ko">회사·품목이 확정된 물량과 실제 수입량의 정합성을 미국 Census 컨테이너 해상 수입 통계와 범위를 일치시켜 확인함.</p>
+    <p class="lead en">With companies and products settled, the volumes are checked against U.S. Census containerized vessel imports on a matched scope.</p>
+    <div class="modrow">
+      <div><div class="num">STEP 4 · Census</div><h3 class="ko">공식 통계와의 범위 정렬</h3><h3 class="en">Aligning with official statistics</h3>
+        <div><span class="tag">U.S. Census</span><span class="tag">TVD</span></div></div>
+      <div>
+        <p class="ko">행을 삭제하지 않고 비교 범위 표시만 부여함: 컨테이너 존재 + 행당 1,000t 이하 + 비중복 + 비경유 + 비FROB(미국 항구 경유 후 제3국행 화물). 국가 칸 오기재(KP→KR, 2025-03 이후 CN 오기재 등)는 선적항 국가로 보정함.</p>
+        <p class="en">No rows are deleted; each gets scope flags: containerized, ≤1,000 t per row, not a duplicate, not transit, not FROB (cargo passing through U.S. ports to a third country). Mis-coded countries (KP→KR, CN mis-codes from March 2025, etc.) are corrected to the loading port's country.</p>
+        <div class="chart" id="chart-census"></div>
+        <p class="small muted ko">국가 구성 차이(TVD)는 0.10~0.12로 목표치 0.05에 미달함. 오차의 절반 이상이 Census 상위 20개국 외 소규모 국가에 분산되어 있음. 항구 구성 차이는 0.048~0.057임.</p>
+        <p class="small muted en">Country-mix distance (TVD) is 0.10–0.12, short of the 0.05 target; over half the gap is spread across small countries outside Census's top 20. Port-mix distance is 0.048–0.057.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section id="principles">
+  <div class="wrap">
+    <p class="eyebrow">06 · How I work</p>
+    <h2 class="ko">작업 원칙</h2>
+    <h2 class="en">Working principles</h2>
+    <div class="principles" style="margin-top:22px">
+      <div class="card pr"><span class="k">01</span><h3 class="ko">기준 문서 우선 확정</h3><h3 class="en">Fix the standard first</h3><p class="ko">규칙의 근거 문서는 번호·작성일·내용·효력을 기록하고, 후속 문서에 의한 변경 여부를 확인함. 운영 결정은 일자와 함께 변경기록으로 관리함(58차).</p><p class="en">Every source document behind a rule is logged with its number, date, content and status, and checked for later overrides. Operating decisions are dated in a change log (58 revisions).</p></div>
+      <div class="card pr"><span class="k">02</span><h3 class="ko">하드코딩과 사전의 구분</h3><h3 class="en">Dictionary, not hardcoding</h3><p class="ko">특정 B/L을 수작업으로 수정하지 않음. 회사 단위 항목도 일반 규칙으로 생성하고, 전 항목에 근거 건수를 기록함.</p><p class="en">No hand-patching of individual B/Ls. Company-level entries come from general rules, and every entry carries its evidence counts.</p></div>
+      <div class="card pr"><span class="k">03</span><h3 class="ko">미사용 연도 기준 검증</h3><h3 class="en">Validate on unseen years</h3><p class="ko">규칙 개발에 사용하지 않은 연도로 측정하고, 결과 확인 후 수정한 연도는 독립 표본에서 제외함. 소표본은 Wilson 하한으로 비교함.</p><p class="en">Measure on a year the rules were not built on, and retire a year from independent testing once it has informed a fix. Small samples are compared by Wilson lower bound.</p></div>
+      <div class="card pr"><span class="k">04</span><h3 class="ko">분별력 있는 지표만 사용</h3><h3 class="en">Only discriminating metrics</h3><p class="ko">정확도는 항상 동일 표본에서 단순 기준선과 비교함. 실제 대상과 성격이 다른 표본에서 산출된 높은 수치는 폐기함.</p><p class="en">Accuracy is always reported next to a naive baseline on the same sample. High numbers from samples unlike the real target are discarded.</p></div>
+      <div class="card pr"><span class="k">05</span><h3 class="ko">라벨링 최소화</h3><h3 class="en">Minimal labeling</h3><p class="ko">데이터 내 기존 근거(수출자 신고 번호)를 정답지로 활용하고, 사람 확인은 무작위 표본 150건 수준으로 제한함.</p><p class="en">Evidence already in the data (shipper-declared codes) serves as the answer key; human checks are limited to random samples of about 150.</p></div>
+      <div class="card pr"><span class="k">06</span><h3 class="ko">한계의 명시</h3><h3 class="en">State what does not work</h3><p class="ko">목표 미달 지표(국가 TVD 0.10~0.12 vs 목표 0.05)와 재검증 전 수정 사항은 한계로 기록함.</p><p class="en">Metrics that miss their target (country TVD 0.10–0.12 vs. 0.05) and changes not yet re-validated are reported as limitations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DELIVERABLES ============ -->
+<section id="deliverables">
+  <div class="wrap">
+    <p class="eyebrow">07 · Wrap-up</p>
+    <h2 class="ko">마무리: 키트화 및 재현성</h2>
+    <h2 class="en">Wrap-up: kits and reproducibility</h2>
+    <p class="lead ko">zip 파일 1개와 원본 파일 1개로 실행 가능하도록 구성하고, 재실행 시 동일 결과가 산출되도록 함.</p>
+    <p class="lead en">The recipient needs one zip and one raw file, and a rerun gives the same result.</p>
+    <div class="deliv" style="margin-top:20px">
+      <div class="card"><h3 class="ko">B/L 표준화 통합 키트</h3><h3 class="en">Integrated B/L standardization kit</h3>
+        <p class="ko">원본 파일을 실행 파일에 드래그 앤 드롭하면 패키지 설치부터 5단계 처리, 회사별 품목 표 산출까지 수행함. 상장사 기준 목록이 키트에 포함되어 오프라인으로 실행됨. 복수 연도 입력 시 단일 기준표로 처리함.</p>
+        <p class="en">Drop a raw file on the launcher: it installs packages, runs all five stages and writes per-company product tables. The listed-company master ships inside, so it runs offline. Multiple years in one run share one reference table.</p>
+<pre>실행.bat  ←  USA_Imports_2025_ALL.csv
+final/
+  표준화본_*.parquet / .csv
+  매칭통계_*.xlsx
+  표준화_결과_*/표준화본_품목.parquet
+  표준화_결과_*/회사단위/</pre></div>
+      <div class="card"><h3 class="ko">화장품 HS6 상세 키트</h3><h3 class="en">Cosmetics HS6 kit</h3>
+        <p class="ko">원본 형식(연도별/합본)과 연도를 열 이름·데이터로 자동 판별하고, 회사 사전이 이전 연도 결과만 사용하도록 연도 순서대로 실행함. 요약표와 차년도 회사 사전까지 자동 산출함.</p>
+        <p class="en">Detects the file format (yearly or combined) and the years from headers and data, runs years in order so the company dictionary only sees prior years, and writes the summary plus next year's company dictionary.</p>
+<pre>실행.bat  ←  원본 파일 (여러 개 가능)
+output/
+  화장품_HS6_결과_&lt;연도&gt;.csv
+  화장품_HS6_결과_요약.xlsx
+  회사사전_데이터근거_&lt;다음해&gt;년용.csv</pre></div>
+    </div>
+    <div style="margin-top:30px"></div>
+    <div class="modrow">
+      <div><div class="num">Wrap-up · reproducibility</div><h3 class="ko">동일 입력 → 동일 결과</h3><h3 class="en">Same input → same output</h3>
+        <div><span class="tag">determinism</span><span class="tag">self-contained kit</span></div></div>
+      <div>
+        <p class="ko">동일 원본(2025년 원본 앞 6만 줄 표본)을 키트 사본 2개로 각각 실행하여 결과 파일 전체를 비교함. 점수가 같은 후보를 선택하는 3개소가 행 순서에 따라 달라지는 문제를 확인하고 정렬 기준을 고정함.</p>
+        <p class="en">Two fresh copies of the kit are run on the same input (a 60,000-line sample of the 2025 file) and every output is compared. Three places where tied candidates were picked by row order were found and given a fixed sort key.</p>
+        <div class="facts">
+          <div class="fact"><div class="v ko">92개 모두 일치</div><div class="v en">92 of 92 match</div><div class="l ko">결과 파일 비교 (2025 원본 앞 6만 줄 표본)</div><div class="l en">output files compared (60,000-line sample of 2025)</div></div>
+          <div class="fact"><div class="v">58,491</div><div class="l ko">화장품 키트 재실행 일치 건수</div><div class="l en">cosmetics rows identical on rerun</div></div>
+          <div class="fact"><div class="v ko">오프라인</div><div class="v en">Offline</div><div class="l ko">판정 중 인터넷·LLM 호출 없음</div><div class="l en">no internet or LLM calls during classification</div></div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ============ INFO ============ -->
+<section id="info">
+  <div class="wrap">
+    <p class="eyebrow">08 · Info</p>
+    <h2 class="ko">정보·문서 전문</h2>
+    <h2 class="en">Info and full documents</h2>
+    <div class="about" style="margin-top:18px">
+      <div>
+        <p id="profile-line" class="muted"></p>
+        <p class="ko muted">데이터 엔지니어링·분석. 대용량 무역 데이터 파이프라인, 엔터티 매칭, 규칙 기반 분류 및 검증 설계.</p>
+        <p class="en muted">Data engineering and analytics: large-scale trade-data pipelines, entity resolution, rule-based classification and validation design.</p>
+        <p id="contact-line" class="small"></p>
+      </div>
+      <div>
+        <p class="small muted ko" style="margin-bottom:6px">사용 기술</p>
+        <p class="small muted en" style="margin-bottom:6px">Tools</p>
+        <div class="stack"><span class="tag">Python</span><span class="tag">Polars</span><span class="tag">Parquet</span><span class="tag">Regex rule engine</span><span class="tag">openpyxl</span><span class="tag">GLEIF API</span><span class="tag">SEC EDGAR</span><span class="tag">DART OpenAPI</span><span class="tag">OpenFIGI</span><span class="tag">U.S. Census trade data</span><span class="tag">CBP CROSS rulings</span></div>
+      </div>
+    </div>
+    <div class="docs" style="margin-top:26px">
+      <p class="small muted en">The original working documents, translated into English. Company and client details are generalized.</p>
+      <p class="small muted ko">아래는 작업 과정에서 작성한 원문 문서임. 회사·고객 정보는 일반화함.</p>
+      <details>
+        <summary><span><span class="ko">화장품 HS6 분류 사전 구축 — 보고서 전문</span><span class="en">Full report — building the cosmetics HS6 dictionary</span></span></summary>
+        <div class="docbody"><div class="ko"><h1>미국 수입 B/L 화장품 HS6 분류 사전 구축</h1>
 <h2>개요</h2>
 <p>미국 수입 B/L의 자유 텍스트 품명만으로 한국발 화장품 B/L의 82~84%(2023~2025)에 HS 6단위를 붙이는 규칙 사전과 실행 키트를 만듦. 독립 연도 검증에서 품명 근거 판정 정확도는 93~97%임.</p>
 <ul>
@@ -705,8 +1088,11 @@ footer{padding:30px 8vw 50px;color:var(--ink-3);font-size:13px}
 <ul>
 <li>Reproducibility: the 2025 raw extraction (498,299 rows) matches the earlier extract, and all 58,491 five-year results match in evidence level and HS6 (58,667 after applying the main-kit fallback to every year)</li>
 <li>Run time (reference): about 2 minutes to extract a 12 GB raw file, about 2 minutes per year to clean, classify and assemble</li>
-</ul></div></div></details>
-<details class="doc"><summary><span><span class="ko">화장품 HS6 상세 키트 — README 전문</span><span class="en">Cosmetics HS6 kit — full README</span></span></summary><div class="docbody"><div class="ko"><h1>화장품 HS6 상세 키트 (v1, 2026-12-01)</h1>
+</ul></div></div>
+      </details>
+      <details>
+        <summary><span><span class="ko">화장품 HS6 상세 키트 — README 전문</span><span class="en">Cosmetics HS6 kit — full README</span></span></summary>
+        <div class="docbody"><div class="ko"><h1>화장품 HS6 상세 키트 (v1, 2026-12-01)</h1>
 <h2>1. 목적</h2>
 <ul>
 <li>미국 수입 B/L(상용 데이터, 선적국 한국) 중 화장품 B/L에 HS 6단위를 붙임</li>
@@ -1176,8 +1562,11 @@ footer{padding:30px 8vw 50px;color:var(--ink-3);font-size:13px}
 <h2>13. Change log</h2>
 <ul>
 <li>v1 (2026-12-01): working code packaged as a kit. Line-based extraction (saves memory), deterministic choice of a B/L's representative shipper, summary and validate tools added</li>
-</ul></div></div></details>
-<details class="doc"><summary><span><span class="ko">B/L 표준화 통합 키트 — 사용법 전문</span><span class="en">Integrated B/L kit — full manual</span></span></summary><div class="docbody"><div class="ko"><pre class="plain">B/L 표준화 통합 키트 사용법
+</ul></div></div>
+      </details>
+      <details>
+        <summary><span><span class="ko">B/L 표준화 통합 키트 — 사용법 전문</span><span class="en">Integrated B/L kit — full manual</span></span></summary>
+        <div class="docbody"><div class="ko"><pre class="plain">B/L 표준화 통합 키트 사용법
 ==================================
 
 준비물: 원본 B/L 파일 1개 (예: USA_Imports_2024_ALL.csv)
@@ -1369,32 +1758,22 @@ Notes
   · B/Ls that no cosmetics rule catches use this kit&#x27;s final\표준화_결과_&lt;that year&gt;\표준화본_품목.parquet value as weak evidence (grade D) (automatic when present, skipped otherwise)
 - Run: drag the raw file onto 화장품_HS_키트\실행.bat (unzipped in the same parent folder as this kit). To use the fallback, run this kit first
 - Scope: Korea-origin, mainly HS chapter 33. HS6 is decided from U.S. CBP rulings and shipper-declared codes, with an evidence grade (A–G). See that kit&#x27;s README.md for details
-</pre></div></div></details></div>
+</pre></div></div>
+      </details>
+    </div>
   </div>
 </section>
-<footer><span class="ko">수치는 2026-12-01 실행 결과 기준임.</span><span class="en">Figures from the 2026-12-01 run.</span></footer>
+</main>
+<footer><div class="wrap"><span class="ko">수치는 2026-12-01 실행 결과 기준임.</span><span class="en">Figures reflect the run of 2026-12-01.</span> <span id="foot-name"></span></div></footer>
 
 <script>
-
-const root = document.documentElement;
-function lang(){ return root.getAttribute('data-lang'); }
-const PROFILE = { name_ko: "최재원", name_en: "Ryan Choi", email: "", github: "", linkedin: "" };
-function profileName(){ return lang() === 'ko' ? PROFILE.name_ko : PROFILE.name_en; }
-function contactHTML(sep){ const l = []; if (PROFILE.email) l.push(`<a href="mailto:${PROFILE.email}">${PROFILE.email}</a>`); if (PROFILE.github) l.push(`<a href="${PROFILE.github}" rel="noopener">GitHub</a>`); if (PROFILE.linkedin) l.push(`<a href="${PROFILE.linkedin}" rel="noopener">LinkedIn</a>`); return l.join(sep || ' · '); }
-function setLang(l){
-  root.setAttribute('data-lang', l); root.setAttribute('lang', l);
-  document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
-  try { localStorage.setItem('pf-lang', l); } catch(e) {}
-  document.querySelectorAll('[data-name]').forEach(e => e.textContent = profileName());
-  document.querySelectorAll('[data-contact]').forEach(e => e.innerHTML = contactHTML(e.dataset.contact));
-  if (window.PAGE && PAGE.render) PAGE.render();
-}
-function initLang(){
-  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
-  let saved = null; try { saved = localStorage.getItem('pf-lang'); } catch(e) {}
-  const qs = new URLSearchParams(location.search).get('lang');
-  setLang(qs === 'en' || qs === 'ko' ? qs : (saved || 'ko'));
-}
+/* ---------- 프로필: 여기만 채우면 됨 (빈 칸은 표시 안 함) ---------- */
+const PROFILE = {
+  name_ko: "최재원", name_en: "Ryan Choi",
+  email: "",        // 예: "you@example.com"
+  github: "",       // 예: "https://github.com/yourid"
+  linkedin: ""      // 예: "https://www.linkedin.com/in/yourid"
+};
 
 /* ---------- 데이터 (화장품 키트·통합 키트 2026-12-01 결과) ---------- */
 const TIER_ROWS = [
@@ -1411,6 +1790,18 @@ const VALID = [
 const HS_GRADE = [{k:'A',n:825230},{k:'B',n:264894},{k:'C',n:1203403},{k:'N',n:551419}];
 const CENSUS = [{y:'2021',r:1.015,t:.120},{y:'2022',r:.966,t:.121},{y:'2023',r:1.021,t:.111},{y:'2024',r:.948,t:.101},{y:'2025',r:1.031,t:.122}];
 
+/* ---------- 언어 ---------- */
+const root = document.documentElement;
+function lang(){ return root.getAttribute('data-lang'); }
+function setLang(l){
+  root.setAttribute('data-lang', l); root.setAttribute('lang', l);
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
+  document.title = l === 'ko' ? 'B/L 표준화 시스템 포트폴리오' : 'B/L Standardization System — Portfolio';
+  try { localStorage.setItem('pf-lang', l); } catch(e) {}
+  renderAll();
+}
+document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
 /* ---------- 차트 공통 ---------- */
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent, text){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
@@ -1421,7 +1812,7 @@ function cap(box, t){ const p = document.createElement('p'); p.className = 'cap'
 const C = { ink:'var(--ink)', ink2:'var(--ink-2)', ink3:'var(--ink-3)', acc:'var(--accent)', line:'var(--line)', g1:'var(--grey-1)', g2:'var(--grey-2)', g3:'var(--grey-3)' };
 const fmt = n => n.toLocaleString('en-US');
 
-function chartTiers(id){
+function chartTiers(){
   const K = lang() === 'ko';
   const tiers = [
     {k:'A', ko:'A 품명 근거', en:'A Description', fill:C.acc, op:1},
@@ -1431,7 +1822,7 @@ function chartTiers(id){
     {k:'E', ko:'E 복수 품목', en:'E Multiple items', fill:C.g1, op:1},
     {k:'F', ko:'F 4단위 한정', en:'F 4-digit only', fill:C.g2, op:1},
     {k:'G', ko:'G 보류', en:'G On hold', fill:C.g3, op:1}];
-  const {box, svg} = svgIn(id, 760, 372, K ? '2023년 이후 화장품 B/L의 82~84%에 단일 HS6 부여' : 'Since 2023, 82–84% of cosmetics B/Ls get a single HS6');
+  const {box, svg} = svgIn('chart-tiers', 760, 372, K ? '2023년 이후 화장품 B/L의 82~84%에 단일 HS6 부여' : 'Since 2023, 82–84% of cosmetics B/Ls get a single HS6');
   head(box, K ? '2023년 이후 화장품 B/L의 82~84%에 단일 HS6 부여' : 'Since 2023, 82–84% of cosmetics B/Ls get a single HS6',
        K ? '연도별 근거 수준 비중 (분석 대상 B/L 기준, 집계 전용·비화장품 제외). 강조색 = 단일 HS6 부여' : 'Share by evidence level per year (excluding totals-only and non-cosmetics). Accent color = single HS6 assigned');
   box.appendChild(wrapS(svg));
@@ -1456,9 +1847,9 @@ function chartTiers(id){
   cap(box, K ? '출처: 화장품 HS6 키트 2021~2025 결과 (2026-12-01 실행)' : 'Source: cosmetics HS6 kit output 2021–2025 (run of 2026-12-01)');
 }
 
-function chartValid(id){
+function chartValid(){
   const K = lang() === 'ko';
-  const {box, svg} = svgIn(id, 760, 330, '');
+  const {box, svg} = svgIn('chart-valid', 760, 330, '');
   const title = K ? '전 검증 항목 정확도 89% 이상, 회사 사전은 일괄 추정 대비 7%p 높음' : 'Every check scores ≥89%; the company dictionary beats the blanket guess by 7 pts';
   svg.setAttribute('aria-label', title);
   head(box, title, K ? '점 = 중앙값, 선 = 범위 (표본: 판단 보류를 오답~정답으로 처리 / SKIN CARE: 연도별 최저~최고 / 회사 사전: 95% 신뢰구간)' : 'Dot = midpoint, line = range (samples: ambiguous counted wrong→right / SKIN CARE: min–max by year / company dictionary: 95% CI)');
@@ -1478,14 +1869,14 @@ function chartValid(id){
   cap(box, K ? '출처: 사람 판정 표본(2026-11-26), 키트 validate.py(2026-12-01). 표본 외 정답 = 수출자가 품명 내에 기재한 HS 번호' : 'Source: human-judged samples (2026-11-26) and kit validate.py (2026-12-01). Outside the samples, the answer key is the HS code shippers wrote in the description');
 }
 
-function chartHS(ID){
+function chartHS(){
   const K = lang() === 'ko';
   const tot = HS_GRADE.reduce((s, r) => s + r.n, 0);
   const lab = {A:K?'A (정밀도 95% 이상)':'A (≥95% precision)', B:K?'B (90% 이상)':'B (≥90%)', C:K?'후보 (1차 측정 86~94%)':'Candidate (86–94%, first pass)', N:K?'근거 없음':'No evidence'};
   const fill = {A:[C.acc,1], B:[C.acc,.6], C:[C.acc,.3], N:[C.g2,1]};
   const valid = (HS_GRADE[0].n + HS_GRADE[1].n + HS_GRADE[2].n) / tot * 100;
   const title = K ? `상장 계열 B/L 품목 ${(tot/1e4).toFixed(0)}만 건 중 ${valid.toFixed(1)}%에 유효한 HS 판정 (A·B·후보)` : `${valid.toFixed(1)}% of ${(tot/1e6).toFixed(2)}M listed-group items carry a usable HS call (A, B or candidate)`;
-  const {box, svg} = svgIn(ID, 760, 130, title);
+  const {box, svg} = svgIn('chart-hsgrade', 760, 130, title);
   head(box, title, K ? '2025년 표준화본_품목, 등급별 품목 행 비중. 등급은 품질 순위가 아닌 판정 경로별 정밀도 구간이며 후보까지 유효 데이터임. 판정 깊이: 6자리 57.1% · 4자리 67.8% · 2자리 80.6%' : '2025 standardized items, share of item rows by grade. Grades are per-path precision bands, not a quality ranking; everything up to candidate is usable. Depth reached: 6 digits 57.1% · ≥4 digits 67.8% · ≥2 digits 80.6%');
   box.appendChild(wrapS(svg));
   const W = 760, y = 40, h = 40; let x = 0; const vx = valid / 100 * W;
@@ -1503,10 +1894,10 @@ function chartHS(ID){
   cap(box, K ? '출처: 통합 키트 2025 결과 (품목 행 2,844,946건). 후보 정밀도는 1차 블라인드 표본 310건 기준이며 사람 확정 전임. B 중 회사 이력 경로 2종은 1차에서 낮게 측정되어 규칙 수정 후 재측정 예정' : 'Source: integrated kit 2025 output (2,844,946 item rows). Candidate precision is from a first blind sample of 310, not yet human-confirmed. Two company-history paths in B scored low on that check; rules were changed and re-measurement is pending');
 }
 
-function chartCensus(id){
+function chartCensus(){
   const K = lang() === 'ko';
   const title = K ? '보정 후 B/L 총량은 5개년 모두 Census 대비 ±5.2% 이내' : 'After scoping, B/L totals stay within ±5.2% of Census in all five years';
-  const {box, svg} = svgIn(id, 760, 230, title);
+  const {box, svg} = svgIn('chart-census', 760, 230, title);
   head(box, title, K ? '비교 범위 B/L 중량 ÷ Census 컨테이너 해상 수입 중량 (1.0 = 일치)' : 'In-scope B/L weight ÷ Census containerized vessel import weight (1.0 = match)');
   box.appendChild(wrapS(svg));
   const xL = 70, xR = 740, a = .9, b = 1.1, X = v => xL + (v - a) / (b - a) * (xR - xL), y0 = 22, st = 34;
@@ -1521,19 +1912,24 @@ function chartCensus(id){
   cap(box, K ? '출처: 통합 키트 census_scope 변경 로그 (2026-11-18 확인값)' : 'Source: integrated kit census_scope change log (values checked 2026-11-18)');
 }
 
+function renderAll(){ chartTiers(); chartValid(); chartHS(); chartCensus(); renderProfile(); }
 
+function renderProfile(){
+  const K = lang() === 'ko';
+  const nm = K ? PROFILE.name_ko : PROFILE.name_en;
+  document.getElementById('pname').textContent = nm || 'B/L Standardization';
+  document.getElementById('profile-line').innerHTML = nm ? `<b style="color:var(--ink);font-size:18px">${nm}</b>` : '';
+  const links = [];
+  if (PROFILE.email) links.push(`<a href="mailto:${PROFILE.email}">${PROFILE.email}</a>`);
+  if (PROFILE.github) links.push(`<a href="${PROFILE.github}" rel="noopener">GitHub</a>`);
+  if (PROFILE.linkedin) links.push(`<a href="${PROFILE.linkedin}" rel="noopener">LinkedIn</a>`);
+  document.getElementById('contact-line').innerHTML = links.join(' · ');
+  document.getElementById('foot-name').textContent = nm ? '© ' + nm : '';
+}
 
-window.PAGE = { render(){
-  chartHS('s-hs'); chartCensus('s-census'); chartTiers('s-tiers'); chartValid('s-valid');
-  chartHS('m-hs'); chartCensus('m-census'); chartTiers('m-tiers'); chartValid('m-valid');
-}};
-const steps = [...document.querySelectorAll('.step')], vis = [...document.querySelectorAll('.vis')];
-function activate(i){ steps.forEach(s => s.classList.toggle('on', s.dataset.v == i)); vis.forEach(v => v.classList.toggle('on', v.dataset.v == i)); }
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(e.target.dataset.v); }), {rootMargin:'-45% 0px -45% 0px'});
-steps.forEach(s => io.observe(s)); activate(0);
-addEventListener('scroll', () => { const h = document.documentElement; document.getElementById('prog').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; }, {passive:true});
-
-initLang();
+let saved = null; try { saved = localStorage.getItem('pf-lang'); } catch(e) {}
+const qs = new URLSearchParams(location.search).get('lang');
+setLang(qs === 'en' || qs === 'ko' ? qs : (saved || 'ko'));
 </script>
 </body>
 </html>
