@@ -235,7 +235,7 @@ td.mono{font-family:var(--mono);font-size:13px}
     <div class="kpis">
       <div class="kpi"><div class="v"><span class="ko">2,052<small>만 행</small></span><span class="en">20.5<small>M rows</small></span></div><div class="l ko">2025년 B/L 원본 행 수. 동일 키트로 5개년 처리</div><div class="l en">Raw B/L rows in 2025; the same kit processes all five years</div></div>
       <div class="kpi"><div class="v">9,953<small class="ko">개사</small></div><div class="l ko">B/L 회사명에 연결된 상장사 (2025), 정밀도 95%</div><div class="l en">Listed firms linked to B/L names (2025), 95% precision</div></div>
-      <div class="kpi"><div class="v">82–84<small>%</small></div><div class="l ko">한국발 화장품 B/L 중 단일 HS6 부여 비율 (2023–2025)</div><div class="l en">Korean cosmetics B/Ls assigned a single HS6 (2023–2025)</div></div>
+      <div class="kpi"><div class="v">84–86<small>%</small></div><div class="l ko">한국발 화장품 B/L 중 단일 HS6 부여 비율 (2023–2025)</div><div class="l en">Korean cosmetics B/Ls assigned a single HS6 (2023–2025)</div></div>
       <div class="kpi"><div class="v">90<small>% 이상</small></div><div class="l ko">규칙 개발에 사용하지 않은 연도 기준 HS6 판정 정확도</div><div class="l en">HS6 accuracy on years the rules were not built on (≥90%)</div></div>
     </div>
   </div>
@@ -251,7 +251,7 @@ td.mono{font-family:var(--mono);font-size:13px}
       <div class="pn src"><span class="k ko">원본</span><span class="k en">Raw</span><b class="ko">미국 수입 B/L</b><b class="en">U.S. import B/Ls</b><span class="m ko">연 2,052만 행</span><span class="m en">20.5M rows/yr</span></div>
       <div class="pn"><span class="k">STEP 1</span><b class="ko">상장사 매칭</b><b class="en">Listed-firm matching</b><span class="m ko">9,953개사 연결</span><span class="m en">9,953 firms linked</span></div>
       <div class="pn"><span class="k">STEP 2</span><b class="ko">HS 재판정</b><b class="en">HS re-judgment</b><span class="m ko">유효 판정 80.6%</span><span class="m en">80.6% usable</span></div>
-      <div class="pn"><span class="k">STEP 3</span><b class="ko">화장품 HS6</b><b class="en">Cosmetics HS6</b><span class="m ko">단일 HS6 82–84%</span><span class="m en">single HS6 82–84%</span></div>
+      <div class="pn"><span class="k">STEP 3</span><b class="ko">화장품 HS6</b><b class="en">Cosmetics HS6</b><span class="m ko">단일 HS6 84–86%</span><span class="m en">single HS6 84–86%</span></div>
       <div class="pn"><span class="k">STEP 4</span><b class="ko">Census 검증</b><b class="en">Census check</b><span class="m ko">총량 ±5.2%</span><span class="m en">totals ±5.2%</span></div>
     </div>
     <div class="ex">
@@ -303,7 +303,9 @@ td.mono{font-family:var(--mono);font-size:13px}
       <div class="card st"><span class="k">STEP 3 · 2026.11 – 12 <span class="ko">(약 2주)</span><span class="en">(~2 weeks)</span></span><h3 class="ko">화장품 세분화</h3><h3 class="en">Cosmetics HS6</h3>
         <p class="ko">관세청 사례 170건과 미국 CBP 결정문으로 기준표·품명 사전·회사 사전을 구축하고, 결과마다 근거 수준을 부여함.</p>
         <p class="en">Built a reference table, description dictionary and company dictionary from 170 Korea Customs cases and U.S. CBP rulings; every result carries an evidence level.</p>
-        <div class="res"><b>82–84%</b><span class="ko">단일 HS6 부여 · 독립 연도 정확도 90% 이상</span><span class="en">single HS6 · ≥90% on unseen years</span></div></div>
+        <div class="res"><b>84–86%</b><span class="ko">단일 HS6 부여 · 독립 연도 정확도 90% 이상</span><span class="en">single HS6 · ≥90% on unseen years</span></div>
+        <p class="note ko">사전이 못 잡은 보류 B/L은 이력이 뚜렷한 395개 회사의 회사→HS6 지정표로 보완함(검증 정확도 90.3%). 여러 품목 B/L까지 HS6별로 분해해 포함하면 HS6 정보가 있는 B/L 88~89%. 품목별 중량은 원본에 없어 나누지 않음.</p>
+        <p class="note en">B/Ls the dictionaries left on hold are filled from a company→HS6 table of 395 firms with clear history (validated at 90.3%). Including multi-item B/Ls split per HS6, 88–89% of B/Ls carry HS6 information. Weights are not split, since the source has no per-item weight.</p></div>
       <div class="card st"><span class="k">STEP 4 · 2026.11</span><h3 class="ko">Census 물량 검증</h3><h3 class="en">Census volume check</h3>
         <p class="ko">중복·경유 화물·국가 오기재를 10단계로 표시·보정하고 단계별 변경 로그를 남겨, 미국 공식 수입 통계(Census)와 동일 범위로 대조함.</p>
         <p class="en">Flagged and corrected duplicates, transit cargo and mis-coded countries in 10 logged steps to compare with official U.S. import statistics (Census) on the same scope.</p>
@@ -950,6 +952,14 @@ td.mono{font-family:var(--mono);font-size:13px}
 <li><code>shipper</code>·<code>consignee</code>: 원본 <code>Shipper Name</code>·<code>Consignee Name</code> (한 B/L에 여러 개면 정렬 후 첫 값)</li>
 <li><code>desc_clean</code>: prod_clean 정제 품명 (앞 300자)</li>
 </ul>
+<h3>6-1. 여러 품목 분해 파일 (<code>output/화장품_HS6_E분해_&lt;연도&gt;.csv</code>, 2026-12-02 추가)</h3>
+<ul>
+<li>E 여러 품목 B/L을 후보 HS(<code>hs_candidates</code>)별로 한 행씩 나눈 파일. 기존 결과 파일은 바뀌지 않음</li>
+<li><code>hs</code>: 후보 HS / <code>hs_level</code>: 6 또는 4(4단위만 확인) / <code>n_items</code>: 그 B/L의 후보 수</li>
+<li><code>kg_bl</code>: B/L 총중량 / <code>kg_split</code>: 항상 '미분할' → 원본에 품목별 중량이 없어 나누지 않음. HS6별 중량 합계에 넣지 말고 따로 표시</li>
+<li><code>e_split</code>: 항상 true (E 분해 행 표시) / <code>kg_flag</code>·<code>rule</code>·<code>shipper</code>·<code>consignee</code>·<code>desc_clean</code>: 결과 파일과 같음</li>
+<li>한 B/L이 여러 HS에 잡히므로 HS별 건수를 더하면 전체 B/L 수보다 큼 (합계용 아님)</li>
+</ul>
 <h2>7. 근거 수준과 적용 순서</h2>
 <ul>
 <li><strong>A 확정(품명 근거)</strong>: 품명에 제품 유형이 적혀 있고 사전 규칙이 HS6 하나로 정함</li>
@@ -1085,6 +1095,7 @@ td.mono{font-family:var(--mono);font-size:13px}
 </table>
 <ul>
 <li>2021은 이전 연도 근거가 없어 회사 사전(데이터 근거) 미적용 → 보류가 많음</li>
+<li>여러 품목 분해 포함 (2026-12-02): HS6 정보가 있는 B/L(A~D + E) 2021 78.0% / 2022 82.4% / 2023 85.3% / 2024 87.3% / 2025 87.4%. E 분해 행 641 / 537 / 513 / 726 / 1,294, E 미분할 중량은 분석 대상 중량의 3.8~7.4%</li>
 <li>키트 재현 확인 (2026-12-01): 이 키트 코드로 2021~2025를 다시 돌려 작업 중 결과와 58,491건 전부 근거 수준·HS6 일치. 2025 원본 추출도 기존 추출본과 498,299행 동일</li>
 <li>자동 실행 전환 (2026-12-01): 통합 키트 보완을 2024만이 아니라 결과 파일이 있는 모든 연도에 적용하도록 바꿔 다시 돌림</li>
 <li>바뀐 것: 2021 +20, 2022 +41, 2023 +69, 2025 +46건 (전부 D 약한 추정(키트 보완)으로 새로 들어온 B/L). 2024 변화 없음</li>
@@ -1109,6 +1120,7 @@ td.mono{font-family:var(--mono);font-size:13px}
 </ol>
 <h2>13. 변경기록</h2>
 <ul>
+<li>v1.1 (2026-12-02): 여러 품목(E) 분해 파일 추가(run.py 6단계, cos_kit.e_split), 요약에 'E 분해' 시트와 'HS6 정보 있음 (A~D + E)' 행 추가. 기존 결과 파일(58,667건)은 그대로</li>
 <li>v1 (2026-12-01): 작업 코드를 키트로 정리. 줄 단위 추출(메모리 절약), 한 B/L 대표 수출자 선택을 결정적으로 고정, summary·validate 도구 추가</li>
 </ul></div><div class="en"><h1>Cosmetics HS6 Detail Kit (v1, 2026-12-01)</h1>
 <p><em>File and folder names in the kits are in Korean; they are shown here in English translation.</em></p>
@@ -1185,6 +1197,14 @@ td.mono{font-family:var(--mono);font-size:13px}
 <li><code>kg_flag</code>: weight suspect (over 40 t per container; over 100 t per B/L when there is no container information)</li>
 <li><code>shipper</code>·<code>consignee</code>: source <code>Shipper Name</code>·<code>Consignee Name</code> (first value after sorting when a B/L has several)</li>
 <li><code>desc_clean</code>: prod_clean-cleaned description (first 300 characters)</li>
+</ul>
+<h3>6-1. Multi-item split file (<code>output/cosmetics_HS6_E_split_&lt;year&gt;.csv</code>, added 2026-12-02)</h3>
+<ul>
+<li>Each E (multiple items) B/L split into one row per candidate HS (<code>hs_candidates</code>). The main result file is unchanged</li>
+<li><code>hs</code>: candidate HS / <code>hs_level</code>: 6, or 4 when only four digits are known / <code>n_items</code>: number of candidates on that B/L</li>
+<li><code>kg_bl</code>: B/L total weight / <code>kg_split</code>: always 'unsplit' — the source has no per-item weight, so weight is not divided; keep it out of per-HS6 weight totals and show it separately</li>
+<li><code>e_split</code>: always true (marks split rows) / <code>kg_flag</code>, <code>rule</code>, <code>shipper</code>, <code>consignee</code>, <code>desc_clean</code>: as in the result file</li>
+<li>One B/L appears under several HS codes, so per-HS counts add up to more than the number of B/Ls (not for totals)</li>
 </ul>
 <h2>7. Evidence levels and order of application</h2>
 <ul>
@@ -1321,6 +1341,7 @@ td.mono{font-family:var(--mono);font-size:13px}
 </table>
 <ul>
 <li>2021 has no earlier year, so the data-based company dictionary is not applied → more holds</li>
+<li>Including the multi-item split (2026-12-02): B/Ls with HS6 information (A–D + E) 2021 78.0% / 2022 82.4% / 2023 85.3% / 2024 87.3% / 2025 87.4%. Split rows 641 / 537 / 513 / 726 / 1,294; unsplit E weight is 3.8–7.4% of analyzable weight</li>
 <li>Kit reproducibility (2026-12-01): re-ran 2021–2025 with this kit's code; all 58,491 results match the working results in evidence level and HS6. The 2025 raw extraction also matches the earlier extract (498,299 rows)</li>
 <li>Switch to automatic runs (2026-12-01): the integrated-kit fallback is now applied to every year with a result file, not only 2024, and everything was re-run</li>
 <li>Changes: 2021 +20, 2022 +41, 2023 +69, 2025 +46 B/Ls (all new entries as D weak estimate, kit fallback). No change in 2024</li>
@@ -1345,6 +1366,7 @@ td.mono{font-family:var(--mono);font-size:13px}
 </ol>
 <h2>13. Change log</h2>
 <ul>
+<li>v1.1 (2026-12-02): multi-item (E) split file added (run.py step 6, cos_kit.e_split); summary gains an 'E split' sheet and an 'HS6 information (A–D + E)' row. Existing result files (58,667 rows) unchanged</li>
 <li>v1 (2026-12-01): working code packaged as a kit. Line-based extraction (saves memory), deterministic choice of a B/L's representative shipper, summary and validate tools added</li>
 </ul></div></div>
       </details>
@@ -1562,11 +1584,11 @@ const PROFILE = {
 
 /* ---------- 데이터 (화장품 키트·통합 키트 2026-12-01 결과) ---------- */
 const TIER_ROWS = [
- {year:'2021',A:3874,B:816,C:1975,D:26,E:286,F:374,G:1591},
- {year:'2022',A:3419,B:809,C:2099,D:99,E:237,F:278,G:1148},
- {year:'2023',A:3466,B:1054,C:2350,D:132,E:228,F:345,G:900},
- {year:'2024',A:3946,B:1262,C:2902,D:311,E:310,F:253,G:1014},
- {year:'2025',A:5261,B:886,C:3485,D:361,E:559,F:400,G:1125}];
+ {year:'2021',A:3874,B:816,C:1975,D:26,H:518,E:286,F:374,G:1073},
+ {year:'2022',A:3419,B:809,C:2099,D:99,H:360,E:237,F:278,G:788},
+ {year:'2023',A:3466,B:1054,C:2350,D:132,H:267,E:228,F:345,G:633},
+ {year:'2024',A:3946,B:1262,C:2902,D:311,H:201,E:310,F:253,G:813},
+ {year:'2025',A:5261,B:886,C:3485,D:361,H:157,E:559,F:400,G:968}];
 const VALID = [
  {ko:'품명 근거 판정 · 2023 독립', en:'Description calls · 2023 holdout', nko:'규칙 고정 후 미사용 연도, 표본 150건', nen:'first unseen year after freezing rules, n=150', lo:93.3, hi:96.7},
  {ko:'품명 근거 판정 · 2025 차년도', en:'Description calls · 2025 next year', nko:'2024 규칙 고정, 표본 150건', nen:'2024 rules frozen, n=150', lo:91.3, hi:95.3},
@@ -1603,12 +1625,13 @@ function chartTiers(){
     {k:'A', ko:'A 품명 근거', en:'A Description', fill:C.acc, op:1},
     {k:'B', ko:'B 품명 내 수출자 기재 번호', en:'B Code in description', fill:C.acc, op:.72},
     {k:'C', ko:'C 검증된 추정', en:'C Validated estimate', fill:C.acc, op:.48},
-    {k:'D', ko:'D 약한 추정', en:'D Weak estimate', fill:C.acc, op:.26},
+    {k:'D', ko:'D 약한 추정', en:'D Weak estimate', fill:C.acc, op:.3},
+    {k:'H', ko:'H 회사 지정표', en:'H Company table', fill:C.acc, op:.15},
     {k:'E', ko:'E 복수 품목', en:'E Multiple items', fill:C.g1, op:1},
     {k:'F', ko:'F 4단위 한정', en:'F 4-digit only', fill:C.g2, op:1},
     {k:'G', ko:'G 보류', en:'G On hold', fill:C.g3, op:1}];
-  const {box, svg} = svgIn('chart-tiers', 760, 372, K ? '2023년 이후 화장품 B/L의 82~84%에 단일 HS6 부여' : 'Since 2023, 82–84% of cosmetics B/Ls get a single HS6');
-  head(box, K ? '2023년 이후 화장품 B/L의 82~84%에 단일 HS6 부여' : 'Since 2023, 82–84% of cosmetics B/Ls get a single HS6',
+  const {box, svg} = svgIn('chart-tiers', 760, 372, K ? '2023년 이후 화장품 B/L의 84~86%에 단일 HS6 부여' : 'Since 2023, 84–86% of cosmetics B/Ls get a single HS6');
+  head(box, K ? '2023년 이후 화장품 B/L의 84~86%에 단일 HS6 부여' : 'Since 2023, 84–86% of cosmetics B/Ls get a single HS6',
        K ? '연도별 근거 수준 비중 (분석 대상 B/L 기준, 집계 전용·비화장품 제외). 강조색 = 단일 HS6 부여' : 'Share by evidence level per year (excluding totals-only and non-cosmetics). Accent color = single HS6 assigned');
   box.appendChild(wrapS(svg));
   const x0 = 40, bw = 66, gap = 30, y0 = 40, H = 300;
@@ -1621,15 +1644,15 @@ function chartTiers(){
       if (sh >= .05) el('text', {x:x + bw/2, y:y + h/2 + 4, 'text-anchor':'middle', 'font-size':12, fill:(t.fill === C.acc && t.op > .6) ? 'var(--on-accent)' : C.ink}, svg, `${(sh*100).toFixed(0)}%`);
       acc += sh;
     });
-    const hs = ['A','B','C','D'].reduce((s, k) => s + r[k], 0) / tot;
+    const hs = ['A','B','C','D','H'].reduce((s, k) => s + r[k], 0) / tot;
     el('text', {x:x + bw/2, y:y0 - 12, 'text-anchor':'middle', 'font-size':13, 'font-weight':700, fill:C.ink}, svg, `${(hs*100).toFixed(1)}%`);
     el('text', {x:x + bw/2, y:y0 + H + 22, 'text-anchor':'middle', 'font-size':13, fill:C.ink2}, svg, r.year);
   });
   tiers.forEach((t, k) => { const y = y0 + 8 + k * 27; el('rect', {x:540, y, width:14, height:14, rx:3, fill:t.fill, 'fill-opacity':t.op}, svg); el('text', {x:562, y:y + 12, 'font-size':13, fill:C.ink}, svg, K ? t.ko : t.en); });
-  el('text', {x:540, y:y0 + 218, 'font-size':12, fill:C.ink2}, svg, K ? '막대 위 수치 = 단일 HS6(A~D) 합계' : 'Number above bar = single HS6 (A–D)');
-  el('text', {x:540, y:y0 + 238, 'font-size':12, fill:C.ink2}, svg, K ? '2021은 전년도 근거가 없어' : '2021: no prior year, so the');
-  el('text', {x:540, y:y0 + 256, 'font-size':12, fill:C.ink2}, svg, K ? '회사 사전 미적용' : 'company dictionary is not used');
-  cap(box, K ? '출처: 화장품 HS6 키트 2021~2025 결과 (2026-12-01 실행)' : 'Source: cosmetics HS6 kit output 2021–2025 (run of 2026-12-01)');
+  el('text', {x:540, y:y0 + 238, 'font-size':12, fill:C.ink2}, svg, K ? '막대 위 수치 = 단일 HS6(A~D, H) 합계' : 'Number above bar = single HS6 (A–D, H)');
+  el('text', {x:540, y:y0 + 256, 'font-size':12, fill:C.ink2}, svg, K ? 'H: 이력이 뚜렷한 395개 회사 지정표' : 'H: table of 395 firms with clear history');
+  el('text', {x:540, y:y0 + 274, 'font-size':12, fill:C.ink2}, svg, K ? '(검증 정확도 90.3%)' : '(validated at 90.3%)');
+  cap(box, K ? '출처: 화장품 HS6 키트 2021~2025 결과 (2026-12-02 실행)' : 'Source: cosmetics HS6 kit output 2021–2025 (run of 2026-12-02)');
 }
 
 function chartValid(){
