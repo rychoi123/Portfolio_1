@@ -232,8 +232,8 @@ pre.code{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var
     <p class="eyebrow">Trade data · Entity resolution · HS classification</p>
     <h1 class="ko">미국 수입 B/L 표준화 시스템</h1>
     <h1 class="en">U.S. Import B/L Standardization System</h1>
-    <p class="lead ko">미국 수입 B/L은 회사명과 HS 코드가 제각각이어서 상장사별 수입 품목을 볼 수 없었음. 회사명을 상장사에, 품명을 HS 6단위에 연결하여 연 2천만 행 규모의 수입 기록을 회사·품목 단위로 분석 가능하게 구축함.</p>
-    <p class="lead en">Company names and HS codes on U.S. import B/Ls were too inconsistent to see what each listed company imports. This project links names to listed firms and descriptions to HS 6-digit codes, making about 20 million import records a year analyzable by company and product.</p>
+    <p class="lead ko">제각각인 미국 수입 B/L의 회사명·품명을 상장사와 HS 6단위에 연결해, 연 2천만 행을 회사·품목 단위로 분석 가능하게 만듦.</p>
+    <p class="lead en">Linked inconsistent company names and descriptions on U.S. import B/Ls to listed firms and HS 6-digit codes, making 20 million rows a year analyzable by company and product.</p>
     <div class="meta-row">
       <span><b class="ko">래딩랩스 데이터 인턴십</b><b class="en">Lading Labs · Data Intern</b> <span>2026.09 – 2026.12</span></span>
       <span><span class="ko">데이터</span><span class="en">Data</span> <b class="ko">상용 미국 수입 B/L 5개년 (2021–2025)</b><b class="en">5 years of commercial U.S. import B/Ls (2021–2025)</b></span>
@@ -241,10 +241,10 @@ pre.code{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var
       <span id="hero-contact"></span>
     </div>
     <div class="kpis">
-      <div class="kpi"><div class="v"><span class="ko">2,052<small>만 행</small></span><span class="en">20.5<small>M rows</small></span></div><div class="l ko">2025년 B/L 원본 행 수. 동일 키트로 5개년 처리</div><div class="l en">Raw B/L rows in 2025; the same kit processes all five years</div></div>
-      <div class="kpi"><div class="v">9,953<small class="ko">개사</small></div><div class="l ko">B/L 회사명에 연결된 상장사 (2025), 정밀도 95%</div><div class="l en">Listed firms linked to B/L names (2025), 95% precision</div></div>
-      <div class="kpi"><div class="v">84–86<small>%</small></div><div class="l ko">한국발 화장품 B/L 중 단일 HS6 부여 비율 (2023–2025)</div><div class="l en">Korean cosmetics B/Ls assigned a single HS6 (2023–2025)</div></div>
-      <div class="kpi"><div class="v">90<small>% 이상</small></div><div class="l ko">규칙 개발에 사용하지 않은 연도 기준 HS6 판정 정확도</div><div class="l en">HS6 accuracy on years the rules were not built on (≥90%)</div></div>
+      <div class="kpi"><div class="v"><span class="ko">2,052<small>만 행</small></span><span class="en">20.5<small>M rows</small></span></div><div class="l ko">2025년 원본 행 수 (5개년 처리)</div><div class="l en">Raw rows in 2025 (five years processed)</div></div>
+      <div class="kpi"><div class="v">9,953<small class="ko">개사</small></div><div class="l ko">연결된 상장사 · 정밀도 95%</div><div class="l en">Listed firms linked · 95% precision</div></div>
+      <div class="kpi"><div class="v">84–86<small>%</small></div><div class="l ko">화장품 B/L 단일 HS6 (2023–25)</div><div class="l en">Cosmetics B/Ls with one HS6 (2023–25)</div></div>
+      <div class="kpi"><div class="v">90<small>% 이상</small></div><div class="l ko">처음 보는 연도 HS6 정확도</div><div class="l en">HS6 accuracy on unseen years</div></div>
     </div>
   </div>
 </section>
@@ -263,31 +263,18 @@ pre.code{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var
       <div class="pn"><span class="k">STEP 4</span><b class="ko">Census 검증</b><b class="en">Census check</b><span class="m ko">총량 ±5.2%</span><span class="m en">totals ±5.2%</span></div>
     </div>
     <div class="ex">
-      <div class="ext ko">변환 전후 예시 <span>(설명용 가상 레코드)</span></div>
-      <div class="ext en">Before and after <span>(illustrative, not a real B/L)</span></div>
+      <div class="ext ko">변환 전후 예시 <span>(원본 데이터 보호를 위해 새로 만든 가상 레코드)</span></div>
+      <div class="ext en">Before and after <span>(made up to protect the source data; not a real B/L)</span></div>
       <div class="tbl"><table class="t">
         <thead><tr><th><span class="ko">항목</span><span class="en">Field</span></th><th><span class="ko">원본 B/L</span><span class="en">Raw B/L</span></th><th><span class="ko">표준화 후</span><span class="en">Standardized</span></th></tr></thead>
         <tbody>
         <tr><td><span class="ko">수출자</span><span class="en">Shipper</span></td><td class="mono">ABC BEAUTY CO.,LTD</td><td><span class="ko">예시뷰티(주) · 상장사 본인 · 종목코드 연결</span><span class="en">Example Beauty Corp · listed firm · ticker linked</span></td></tr>
         <tr><td><span class="ko">수입자</span><span class="en">Consignee</span></td><td class="mono">ABC BEAUTY USA INC</td><td><span class="ko">같은 상장사의 미국 법인 (계열)</span><span class="en">U.S. subsidiary of the same listed firm</span></td></tr>
-        <tr><td><span class="ko">품명 · HS</span><span class="en">Description · HS</span></td><td class="mono">MASKPACK SKINKARE SET / 3304</td><td><span class="ko">HS 3304.99 · 근거 수준 A (품명 근거)</span><span class="en">HS 3304.99 · evidence level A (description)</span></td></tr>
-        <tr><td><span class="ko">중량</span><span class="en">Weight</span></td><td class="mono">15,381,000 kg / 1 CNTR</td><td><span class="ko">'중량 의심' 표시, 중량 집계에서 제외</span><span class="en">flagged 'weight suspect', excluded from weight totals</span></td></tr>
+        <tr><td><span class="ko">품명 · HS</span><span class="en">Description · HS</span></td><td class="mono">FACECREAM HYDRA SET / 3304</td><td><span class="ko">HS 3304.99 · 근거 수준 A (품명 근거)</span><span class="en">HS 3304.99 · evidence level A (description)</span></td></tr>
+        <tr><td><span class="ko">중량</span><span class="en">Weight</span></td><td class="mono">9,800,000 kg / 1 CNTR</td><td><span class="ko">'중량 의심' 표시, 중량 집계에서 제외</span><span class="en">flagged 'weight suspect', excluded from weight totals</span></td></tr>
         </tbody></table></div>
     </div>
-    <div class="grid2" style="margin-top:22px">
-      <div class="card"><h3 class="ko">왜 필요했나</h3><h3 class="en">Why it was needed</h3>
-        <ul class="ko"><li>B/L 물량을 상장사 주가·실적과 연결하는 지표 개발의 전제 조건</li><li>화장품 바이어 추천에 '화장품' 수준이 아닌 립·아이·스킨케어 등 HS 6단위 물량이 필요</li></ul>
-        <ul class="en"><li>A prerequisite for indicators linking B/L volumes to listed firms' stocks and results</li><li>Cosmetics buyer recommendation needs HS 6-digit volumes (lip, eye, skincare), not just 'cosmetics'</li></ul></div>
-      <div class="card"><h3 class="ko">어디에 쓰였나</h3><h3 class="en">Where it was used</h3>
-        <ul class="ko"><li>통합 표준화 키트를 회사에 전달 (1차 2026-11, 최종 2026-12)</li><li>화장품 HS6 결과를 웨이비즈(화장품 바이어 추천 서비스)의 기존 화장품 데이터 품질 점검에 사용</li></ul>
-        <ul class="en"><li>Integrated standardization kit delivered to the company (first Nov 2026, final Dec 2026)</li><li>Cosmetics HS6 results used to check the quality of existing cosmetics data in Waybeez, a cosmetics buyer-recommendation service</li></ul></div>
-      <div class="card"><h3 class="ko">회사 제공</h3><h3 class="en">Provided by the company</h3>
-        <ul class="ko"><li>미국 수입 B/L 원본 5개년</li><li>주제: B/L 데이터를 주식 투자에 활용</li><li>방향: 계열사로 묶고 상장사만 남기기</li></ul>
-        <ul class="en"><li>Five years of raw U.S. import B/Ls</li><li>Theme: use B/L data for stock investing</li><li>Direction: group affiliates and keep only listed firms</li></ul></div>
-      <div class="card"><h3 class="ko">직접 설계·수행</h3><h3 class="en">Designed and built by me</h3>
-        <ul class="ko"><li>목표 구체화: 상장사 연계 지표용 데이터셋, 화장품 바이어 추천용 HS6</li><li>상장사 기준 목록과 매칭 규칙 (상장사 연결은 AI 판정 없이 공개 기업 데이터와 규칙으로만), HS 재판정 구조와 등급</li><li>검증 방식, 화장품 기준표·사전, Census 비교 범위</li><li>키트화와 재현성 확보</li></ul>
-        <ul class="en"><li>Defined the goals: a dataset for listed-company indicators; HS6 for cosmetics buyer recommendation</li><li>Listed-company master and matching rules (listing links use only public registries and rules, no AI judgment); HS re-judgment structure and grades</li><li>Validation design; cosmetics reference table and dictionaries; Census comparison scope</li><li>Packaging as kits and making runs reproducible</li></ul></div>
-    </div>
+    <div class="callout" style="margin-top:18px"><p class="ko"><b>필요한 이유</b> 상장사별 수입 품목 지표와 화장품 바이어 추천에 회사·HS 6단위 물량이 필요했음<br><b>회사 제공</b> B/L 원본 5개년, 주제(B/L 데이터를 주식 투자에 활용), 방향(계열사로 묶고 상장사만 남기기)<br><b>직접 한 일</b> 목표 구체화, 매칭 규칙·HS 판정 구조·화장품 사전 설계, 검증 방식, 키트화<br><b>활용</b> 통합 키트를 회사에 전달(2026-11, 12), 화장품 HS6 결과로 웨이비즈 화장품 데이터 품질 점검</p><p class="en"><b>Why</b> listed-company import indicators and cosmetics buyer recommendation needed volumes by company and HS 6-digit code<br><b>Company provided</b> 5 years of raw B/Ls, the theme (use B/L data for stock investing) and direction (group affiliates, keep listed firms)<br><b>I did</b> defined the goals; designed matching rules, the HS decision structure and cosmetics dictionaries; validation; kits<br><b>Used for</b> integrated kit delivered to the company (Nov, Dec 2026); cosmetics HS6 used to check Waybeez cosmetics data</p></div>
     <details class="logic">
       <summary><span><span class="ko">핵심 로직 보기 (단순화한 의사코드)</span><span class="en">Core logic (simplified pseudocode)</span></span></summary>
       <div class="lg-in">
@@ -298,7 +285,7 @@ pre.code{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var
     # 앞 단계가 못 잡은 B/L만 다음 단계로 넘김
     for step in [desc_dictionary,      # A 품명 사전 (여러 품목이면 E, 4자리만이면 F)
                  code_in_description,  # B 품명 안 수출자 신고 번호
-                 validated_estimate,   # C &#x27;SKIN CARE&#x27;→330499, 데이터 근거 회사 사전
+                 validated_estimate,   # C 스킨케어 일반어→330499, 데이터 근거 회사 사전
                  weak_estimate,        # D 수출자 이력, 외부 근거 회사 사전
                  company_table]:       # H 회사→HS6 지정표 (하드코딩, 395개사)
         hs6 = step(bl)
@@ -308,7 +295,7 @@ pre.code{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var
     # a B/L moves to the next step only if earlier steps could not decide
     for step in [desc_dictionary,      # A description rules (mixed items -&gt; E, 4-digit only -&gt; F)
                  code_in_description,  # B code the shipper wrote in the description
-                 validated_estimate,   # C &#x27;SKIN CARE&#x27;-&gt;330499, data-based company dictionary
+                 validated_estimate,   # C generic skincare-&gt;330499, data-based company dictionary
                  weak_estimate,        # D shipper history, externally sourced company entries
                  company_table]:       # H company-&gt;HS6 table (hard-coded, 395 firms)
         hs6 = step(bl)
@@ -357,35 +344,19 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
     <h2 class="ko">수행 내용</h2>
     <h2 class="en">What I built</h2>
     <div class="grid2" style="margin-top:22px">
-      <div class="card st"><span class="k">STEP 1 · 2026.09 – 10</span><h3 class="ko">상장사 매칭</h3><h3 class="en">Listed-firm matching</h3>
-        <p class="ko">공개 기업 데이터(GLEIF·DART·SEC·OpenFIGI)로 상장사 기준 목록을 구축하고, 제각각 기재된 회사명을 규칙 기반으로 연결함.</p>
-        <p class="en">Built a listed-company master from public registries (GLEIF, DART, SEC, OpenFIGI) and linked inconsistent B/L names to it by rules.</p>
-        <div class="res"><b>9,953</b><span class="ko">개사 연결 · 정밀도 95% · 재현율 46%</span><span class="en">firms linked · 95% precision · 46% recall</span></div>
-        <p class="note ko">정밀도 우선 설계: 잘못 연결되면 투자 판단이 틀어지므로, 놓치는 쪽을 택함.</p>
-        <p class="note en">Precision first: a wrong link misleads an investment decision, so missing a link is the safer error.</p></div>
-      <div class="card st"><span class="k">STEP 2 · 2026.10 – 11</span><h3 class="ko">HS 재판정</h3><h3 class="en">HS re-judgment</h3>
-        <p class="ko">상장 계열 B/L 전 품목의 원본 HS 칸을 그대로 사용하지 않고, 화주 HS·앵커 사전·LLM 판정과 대조하여 재판정함.</p>
-        <p class="en">Re-judged the raw HS field on every listed-group item against shipper HS, an anchor dictionary and LLM judgments instead of trusting it.</p>
-        <div class="res"><b>80.6%</b><span class="ko">품목 행(284만 행)에 HS 판정, 6자리까지 57.1%</span><span class="en">of 2.84M item rows get an HS call; 57.1% to six digits</span></div></div>
-      <div class="card st"><span class="k">STEP 3 · 2026.11 – 12 <span class="ko">(약 2주)</span><span class="en">(~2 weeks)</span></span><h3 class="ko">화장품 세분화</h3><h3 class="en">Cosmetics HS6</h3>
-        <p class="ko"><b>목적:</b> STEP 2에서 남은 HS2와 HS6 사이의 간극(2025 품목 행 2자리 80.6% vs 6자리 57.1%)과 미판정(근거 없음 19.4%)을 상세 사전·규칙 구성으로 해소할 수 있는지 화장품 한 품목군으로 시험함.</p>
-        <p class="en"><b>Purpose:</b> test, on one product group (cosmetics), whether detailed dictionaries and rules can close what STEP 2 left open: the gap between HS2 and HS6 (2025 item rows: 80.6% at 2 digits vs 57.1% at 6) and the unjudged rows (no evidence, 19.4%).</p>
-        <p class="ko">관세청 사례 170건과 미국 CBP 결정문으로 기준표·품명 사전·회사 사전을 구축하고, 결과마다 근거 수준을 부여함.</p>
-        <p class="en">Built a reference table, description dictionary and company dictionary from 170 Korea Customs cases and U.S. CBP rulings; every result carries an evidence level.</p>
-        <div class="res"><b>84–86%</b><span class="ko">단일 HS6 부여 · 독립 연도 정확도 90% 이상</span><span class="en">single HS6 · ≥90% on unseen years</span></div>
-        <p class="note ko">사전이 못 잡은 보류 B/L은 이력이 뚜렷한 395개 회사의 회사→HS6 지정표로 보완함(검증 정확도 90.3%). 여러 품목 B/L까지 HS6별로 분해해 포함하면 HS6 정보가 있는 B/L 88~89%. 품목별 중량은 원본에 없어 나누지 않음.</p>
-        <p class="note en">B/Ls the dictionaries left on hold are filled from a company→HS6 table of 395 firms with clear history (validated at 90.3%). Including multi-item B/Ls split per HS6, 88–89% of B/Ls carry HS6 information. Weights are not split, since the source has no per-item weight.</p>
-        <p class="note ko"><b>시험 결과:</b> 두 키트가 함께 다룬 화장품 B/L(2023~2025, 연 2,525~3,576건)에서 단일 HS6 비율이 STEP 2 통합 키트 73~76% → 화장품 키트 89~90%. STEP 2가 근거 없음으로 남긴 B/L의 87~97%, HS는 판정했으나 단일 HS6에 이르지 못한 B/L의 72~78%에 단일 HS6를 부여함. 화장품 키트는 상장사 연결 여부와 무관하게 한국발 화장품 B/L 전체를 다룸(STEP 2 범위는 그중 약 30%). 부여율 기준이며 정확도는 위 독립 연도 검증 값임.</p>
-        <p class="note en"><b>Test result:</b> on cosmetics B/Ls covered by both kits (2023–2025, 2,525–3,576 a year), the single-HS6 rate rose from 73–76% (STEP 2 kit) to 89–90% (cosmetics kit). Of B/Ls STEP 2 left with no evidence, 87–97% got a single HS6; of those it judged but not to a single HS6, 72–78%. The cosmetics kit covers all Korean cosmetics B/Ls, not only the ~30% linked to listed firms. These are assignment rates; accuracy is the unseen-year figure above.</p></div>
-      <div class="card st"><span class="k">STEP 4 · 2026.11</span><h3 class="ko">Census 물량 검증</h3><h3 class="en">Census volume check</h3>
-        <p class="ko">중복·경유 화물·국가 오기재를 10단계로 표시·보정하고 단계별 변경 로그를 남겨, 미국 공식 수입 통계(Census)와 동일 범위로 대조함.</p>
-        <p class="en">Flagged and corrected duplicates, transit cargo and mis-coded countries in 10 logged steps to compare with official U.S. import statistics (Census) on the same scope.</p>
-        <div class="res"><b>±5.2%</b><span class="ko">5개년 총량 오차 (원본은 +21~40%)</span><span class="en">5-year total gap (raw: +21–40%)</span></div>
-        <p class="note ko">한계: 국가 구성 차이(TVD)는 원본 0.12~0.17 → 0.10~0.12로 줄었으나 목표 0.05에 미달함. 원인 추정: B/L 국가 칸의 기재 기준이 일정하지 않고(선적항 국가와 일치 68%, 환적 화물은 대체로 원산지로 기재), 남은 오차의 절반 이상이 Census 상위 20개국 밖 소규모 국가에 분산되어 단일 규칙으로 보정되지 않음.</p>
-        <p class="note en">Limit: country-mix distance (TVD) fell from 0.12–0.17 to 0.10–0.12 but misses the 0.05 target. Likely causes: the B/L country field follows no single basis (matches the loading-port country for 68% of weight; transshipped cargo is mostly recorded under origin), and over half the remaining gap is spread across small countries outside Census's top 20, so no single rule fixes it.</p></div>
+      <div class="card st"><span class="k">STEP 1 · 2026.09–10</span><h3 class="ko">상장사 매칭</h3><h3 class="en">Listed-firm matching</h3>
+        <p class="ko">공개 기업 데이터(GLEIF·DART·SEC·OpenFIGI)로 상장사 목록을 만들고, B/L에 제각각 적힌 회사명을 규칙으로 상장사에 연결함</p><p class="en">Built a listed-company list from public registries (GLEIF, DART, SEC, OpenFIGI) and linked the inconsistent company names on B/Ls to it by rules</p>
+        <div class="res"><b>9,953</b><span class="ko">개사 연결 · 정밀도 95% · 재현율 46% (잘못 연결하느니 놓치는 쪽을 택함)</span><span class="en">firms linked · 95% precision · 46% recall (missing a link is safer than a wrong one)</span></div></div>
+      <div class="card st"><span class="k">STEP 2 · 2026.10–11</span><h3 class="ko">HS 재판정</h3><h3 class="en">HS re-judgment</h3>
+        <p class="ko">B/L에 적힌 HS 코드는 틀리거나 4자리뿐인 경우가 많아, 화주 기재 번호·단어 사전·LLM 판정과 대조해 다시 정함</p><p class="en">HS codes written on B/Ls are often wrong or 4-digit only, so they were re-decided against shipper-written codes, a word dictionary and LLM calls</p>
+        <div class="res"><b>80.6%</b><span class="ko">품목 행에 HS 판정 (6자리까지는 57.1%)</span><span class="en">of item rows get an HS call (57.1% down to six digits)</span></div></div>
+      <div class="card st"><span class="k">STEP 3 · 2026.11–12</span><h3 class="ko">화장품 HS6</h3><h3 class="en">Cosmetics HS6</h3>
+        <p class="ko">STEP 2에서 6자리까지 못 간 부분을 품목별 상세 사전으로 메울 수 있는지 화장품으로 시험함. 기준은 관세청 사례 170건과 미국 CBP 결정문으로 세움</p><p class="en">Tested on cosmetics whether a detailed product dictionary can fill what STEP 2 could not take to six digits; the standard comes from 170 Korea Customs cases and U.S. CBP rulings</p>
+        <div class="res"><b>84–86%</b><span class="ko">화장품 B/L에 단일 HS6 부여 · 처음 보는 연도 정확도 90% 이상</span><span class="en">of cosmetics B/Ls get one HS6 · ≥90% accuracy on unseen years</span></div></div>
+      <div class="card st"><span class="k">STEP 4 · 2026.11</span><h3 class="ko">Census 검증</h3><h3 class="en">Census check</h3>
+        <p class="ko">B/L 중복·경유 화물·국가 오기재를 10단계로 보정해 미국 공식 수입 통계(Census)와 비교함. 국가 구성 차이는 목표에 못 미쳐 한계로 남김</p><p class="en">Corrected duplicates, transit cargo and mis-coded countries in 10 steps and compared with official U.S. import statistics (Census); the country-mix gap still misses its target and is reported as a limit</p>
+        <div class="res"><b>±5.2%</b><span class="ko">5개년 총량 오차 (보정 전 +21~40%)</span><span class="en">5-year total gap (before correction +21–40%)</span></div></div>
     </div>
-    <p class="wrapup ko"><b>배포:</b> 원본 파일 1개를 드래그 앤 드롭하면 전 과정이 실행되는 키트 2종으로 정리함.</p>
-    <p class="wrapup en"><b>Delivery:</b> packaged as two kits that run end to end from one dragged-in raw file.</p>
     <div class="chart" id="chart-tiers" style="margin-top:22px"></div>
   </div>
 </section>
@@ -464,26 +435,29 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
       </div>
     </div>
     <div class="docs" style="margin-top:26px">
-      <p class="small muted en">The original working documents, translated into English. Company and client details are generalized.</p>
-      <p class="small muted ko">아래는 작업 과정에서 작성한 원문 문서임. 회사·고객 정보는 일반화함.</p>
+      <p class="small muted en">The original working documents, translated into English. Company and client details are generalized. To protect the privacy of the source B/L data, example descriptions, company names and records are made up, not taken from the actual data.</p>
+      <p class="small muted ko">아래는 작업 과정에서 작성한 원문 문서임. 회사·고객 정보는 일반화함. 원본 B/L 데이터 보호(privacy)를 위해 품명·회사명·레코드 예시는 실제 데이터에서 가져오지 않고 새로 만든 것임.</p>
       <details>
         <summary><span><span class="ko">화장품 HS6 분류 사전 구축 — 보고서 전문</span><span class="en">Full report — building the cosmetics HS6 dictionary</span></span></summary>
         <div class="docbody"><div class="ko"><h1>미국 수입 B/L 화장품 HS6 분류 사전 구축</h1>
+<blockquote>
+<p>원본 B/L 데이터 보호(privacy)를 위해 이 문서의 품명·회사명 예시는 실제 데이터가 아닌 새로 만든 예시임.</p>
+</blockquote>
 <h2>개요</h2>
-<p>미국 수입 B/L의 자유 텍스트 품명만으로 한국발 화장품 B/L의 82~84%(2023~2025)에 HS 6단위를 붙이는 규칙 사전과 실행 키트를 만듦. 독립 연도 검증에서 품명 근거 판정 정확도는 93~97%임.</p>
+<p>미국 수입 B/L의 자유 텍스트 품명만으로 한국발 화장품 B/L의 84~86%(2023~2025)에 HS 6단위를 붙이는 규칙 사전과 실행 키트를 만듦. 독립 연도 검증에서 품명 근거 판정 정확도는 93~97%임.</p>
 <ul>
 <li><strong>역할</strong>: 단독 수행. 기준 수립, 사전 설계, 검증 설계, 실행 키트 정리</li>
 <li><strong>기간</strong>: 2026년 11월 중순~12월 초 (약 2주)</li>
-<li><strong>데이터</strong>: 상용 미국 수입 B/L 데이터 5개년(2021~2025, 연 약 45~50만 건의 한국발 B/L), 미국 CBP 품목분류 결정문, 한국 관세청 품목분류 사례집, 미국 Census 무역통계</li>
+<li><strong>데이터</strong>: 회사 제공 미국 수입 B/L 5개년(2021~2025), 직접 수집한 공개 자료: 미국 CBP 품목분류 결정문, 한국 관세청 품목분류 사례집, 미국 Census 무역통계</li>
 <li><strong>도구</strong>: Python(Polars), 정규식 기반 규칙 엔진, openpyxl</li>
 </ul>
 <h2>문제</h2>
 <p>B/L 품명은 수출자가 자유롭게 적는 문장이라, 같은 화장품도 HS 6단위로 바로 묶이지 않음. 기존 표준화는 상장사와 연결된 B/L만 다뤄 한국발 화장품 B/L의 약 32%(2024)만 커버했음.</p>
 <ul>
-<li><strong>표기가 제각각임</strong>: "MASK PACK", "FACIAL MASK SHEET", "MASKPACK"(붙여 씀), "SKINKARE"(오타)가 모두 같은 제품군</li>
-<li><strong>한 단어가 여러 뜻임</strong>: TONER(피부용 / 프린터 토너), MASK(시트 마스크 / 방진 마스크), WINE(주류 / 립 색상명), BEER(주류 / 샴푸 성분명)</li>
+<li><strong>표기가 제각각임</strong>: "FACE CREAM", "FACECREAM"(붙여 씀), "FACE CRAEM"(오타)처럼 같은 제품이 여러 표기로 적힘 (데이터 보호를 위해 만든 예시)</li>
+<li><strong>한 단어가 여러 뜻임</strong>: POWDER(페이스 파우더 / 공업용 분말), OIL(헤어 오일 / 윤활유), BRUSH(메이크업 브러시 / 공구)처럼 한 단어가 화장품과 비화장품을 함께 가리킴 (데이터 보호를 위해 만든 예시)</li>
 <li><strong>화장품이 아닌 게 섞임</strong>: 빈 용기, 화장품 원료, 미용실 샴푸대, 화장품 이름이 붙은 과자</li>
-<li><strong>품명이 일반어뿐인 B/L이 많음</strong>: "COSMETICS", "MAKE-UP COSMETICS"만 적힌 B/L이 연 1,300~1,600건. 수출자가 같은 번호를 적은 B/L로 확인해 보니 4단위 3304는 97~99%로 맞지만, 6단위로 내려가면 330499 한 번호가 70% 안팎에 그침</li>
+<li><strong>품명이 일반어뿐인 B/L이 많음</strong>: '화장품' 같은 일반어만 적힌 B/L이 연 1,300~1,600건. 수출자가 같은 번호를 적은 B/L로 확인해 보니 4단위 3304는 97~99%로 맞지만, 6단위로 내려가면 330499 한 번호가 70% 안팎에 그침</li>
 <li><strong>기준 자체가 애매한 품목이 있음</strong>: 물티슈는 적신 액의 성분에 따라 3307.90 / 3401.11 / 5603으로 갈리는데, 품명에는 성분이 없음</li>
 </ul>
 <p>바이어 발굴과 시장 분석에는 "화장품"이 아니라 립·아이·스킨케어·헤어처럼 6단위 품목 수준의 물량이 필요해서 이 문제를 풀어야 했음.</p>
@@ -497,14 +471,15 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li><strong>품명 사전 (문장을 기준에 맞추기)</strong>
    - 제외 규칙 26종(용기·원료·식품·주류·기기·의료기기 등), 제품 규칙 44종, 형태를 알아야 하는 보류 규칙 13종
    - 뜻이 여러 개인 단어는 주변 문맥 단어가 있을 때만 화장품으로 봄
-   - 복합 명사(HAIR CREAM은 헤어, TONER PAD는 패드), 붙어 쓴 단어, 오타를 처리함
+   - 복합 명사(예: BODY LOTION은 바디용, LIP BRUSH는 도구로 판정, 데이터 보호를 위해 만든 예시), 붙어 쓴 단어, 오타를 처리함
    - 품명이 수출자가 적은 HS 번호보다 우선함. 단, 성분에 따라 갈리는 물티슈는 수출자 번호가 우선</li>
 <li><strong>회사 사전 (품명이 일반어뿐일 때)</strong>
    - 같은 수출자의 과거 일반어 B/L에 수출자가 적은 번호, 과거 품명 근거 B/L의 HS6 분포를 근거로 씀
    - 외부 검색(회사 홈페이지·기사)으로 주력 품목을 확인한 회사는 따로 기록함
    - OEM·종합사·무역사처럼 여러 품목을 다루는 회사는 부여하지 않고 보류</li>
 <li><strong>근거 수준 표시</strong>
-   - A 품명 근거 / B 품명 안 수출자 번호 / C 검증된 추정 / D 약한 추정 / E 여러 품목 / F 4단위까지만 / G 보류 / Y 집계 전용 / X 화장품 아님
+   - A 품명 근거 / B 품명 안 수출자 번호 / C 검증된 추정 / D 약한 추정 / H 회사 지정표 / E 여러 품목 / F 4단위까지만 / G 보류 / Y 집계 전용 / X 화장품 아님
+   - H는 사전이 모두 못 잡은 보류 B/L에만 적용하는 회사→HS6 지정표(하드코딩, 이력이 뚜렷한 395개사, 연도 순서 검증 90.3%, 기준선 75.9%)
    - 쓰는 사람이 목적에 맞게 확정만 쓸지, 추정까지 쓸지 고를 수 있음</li>
 </ol>
 <p>설계에서 지킨 원칙은 두 가지임. 특정 B/L이나 회사를 손으로 고치는 하드코딩 대신 일반 규칙과 근거 문서를 쓰고, 회사 단위 항목도 모두 근거 건수와 함께 남김.</p>
@@ -519,14 +494,15 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </ul>
 <p><strong>분별력 없는 지표를 걸러낸 사례</strong>: 처음에는 수출자 이력 추정을 '품명이 구체적인 B/L'에서 하나씩 빼고 맞히는 방식으로 재서 93~99%가 나왔음. 실제 대상인 일반어 B/L로 바꿔 재자 같은 설정들이 64~86%로 떨어졌고, 여러 설정이 '전부 330499'(75.2%)보다도 낮았음. 이후 검증은 실제 대상과 같은 성격의 B/L로만 함.</p>
 <h2>결과</h2>
-<p>한국발 화장품 B/L에서 HS6 하나가 붙는 비율이 2021년 74.8%에서 2023~2025년 82~84%로 올랐고, 그중 절반 가까이(전체의 39~44%)는 품명에서 바로 정해진 것임.</p>
+<p>한국발 화장품 B/L에서 HS6 하나가 붙는 비율은 2023~2025년 84~86%이고, 전체의 39~44%는 품명에서 바로 정해진 것임. 회사 지정표(H) 전에는 2021년 74.8%, 2023~2025년 82~84%였음.</p>
 <table>
 <thead>
 <tr>
 <th>연도</th>
 <th>분석 대상 B/L</th>
-<th>HS6 1개 (A~D)</th>
+<th>HS6 1개 (A~D + H)</th>
 <th>그중 A</th>
+<th>그중 H 회사 지정</th>
 <th>E 여러 품목</th>
 <th>F 4단위</th>
 <th>G 보류</th>
@@ -537,56 +513,61 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <tr>
 <td>2021</td>
 <td>8,942</td>
-<td>74.8%</td>
+<td>80.6%</td>
 <td>43.3%</td>
+<td>5.8%</td>
 <td>3.2%</td>
 <td>4.2%</td>
-<td>17.8%</td>
+<td>12.0%</td>
 <td>340</td>
 </tr>
 <tr>
 <td>2022</td>
 <td>8,089</td>
-<td>79.4%</td>
+<td>83.9%</td>
 <td>42.3%</td>
+<td>4.5%</td>
 <td>2.9%</td>
 <td>3.4%</td>
-<td>14.2%</td>
+<td>9.7%</td>
 <td>283</td>
 </tr>
 <tr>
 <td>2023</td>
 <td>8,475</td>
-<td>82.6%</td>
+<td>85.8%</td>
 <td>40.9%</td>
+<td>3.2%</td>
 <td>2.7%</td>
 <td>4.1%</td>
-<td>10.6%</td>
+<td>7.5%</td>
 <td>200</td>
 </tr>
 <tr>
 <td>2024</td>
 <td>9,998</td>
-<td>84.2%</td>
+<td>86.2%</td>
 <td>39.5%</td>
+<td>2.0%</td>
 <td>3.1%</td>
 <td>2.5%</td>
-<td>10.1%</td>
+<td>8.1%</td>
 <td>174</td>
 </tr>
 <tr>
 <td>2025</td>
 <td>12,077</td>
-<td>82.7%</td>
+<td>84.0%</td>
 <td>43.6%</td>
+<td>1.3%</td>
 <td>4.6%</td>
 <td>3.3%</td>
-<td>9.3%</td>
+<td>8.0%</td>
 <td>170</td>
 </tr>
 </tbody>
 </table>
-<p>보류는 회사 사전이 근거를 쌓을수록 줄어 2021년 17.8%에서 2025년 9.3%가 됨. 2021년은 그 전 해 근거가 없어 회사 사전을 쓸 수 없었음.</p>
+<p>보류는 회사 사전이 근거를 쌓을수록 줄어 2025년 8.0%가 됨. 2021년은 그 전 해 근거가 없어 회사 사전을 쓸 수 없었음. H 비율은 2021~2025 이력으로 만든 표를 같은 기간에 적용한 값이며, 전년도 이력만 쓰면 단일 HS6는 2023~2025년 83.7~85.6%임.</p>
 <table>
 <thead>
 <tr>
@@ -604,7 +585,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <td>91.3~95.3%</td>
 </tr>
 <tr>
-<td>SKIN CARE → 330499 추정 (연도별 347~620건, 2021~2025)</td>
+<td>스킨케어 일반어 → 330499 추정 (연도별 347~620건, 2021~2025)</td>
 <td>94.7~99.0%</td>
 </tr>
 <tr>
@@ -631,13 +612,13 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <td>품명 안 수출자 번호 → 세제 표기 → 향료 표기 → 기본 3401.11 순서로 적용. 상충 결정문은 문서 위계(본부 &gt; 지방)와 함께 기록</td>
 </tr>
 <tr>
-<td>품명이 'COSMETICS'뿐인 B/L</td>
+<td>품명이 '화장품' 일반어뿐인 B/L</td>
 <td>같은 문구라도 회사에 따라 립(330410)·아이(330420)·스킨케어(330499)로 갈림</td>
 <td>수출자별 과거 신고 번호·품명 이력으로 회사 사전을 만듦(254개사). 연도 순서 검증 90.8%</td>
 </tr>
 <tr>
 <td>수출자 정보가 없는 B/L</td>
-<td>원본의 수출자 이름·주소·원문 이름 칸이 모두 비어 있고 '실제 공급자 표시'가 N. 비공개 신청으로 보임</td>
+<td>수출자 이름·주소가 모두 비공개 처리된 B/L</td>
 <td>보류가 아닌 '집계 전용'으로 분리. 총량에만 쓰고 품목 분석에서 제외</td>
 </tr>
 <tr>
@@ -647,7 +628,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </tr>
 <tr>
 <td>단어 하나가 두 규칙에 걸림</td>
-<td>HAIR CREAM이 헤어 + 스킨케어 'CREAM'으로 잡혀 '여러 품목'이 됨 (연 130건 안팎)</td>
+<td>복합 명사가 앞 단어 규칙과 뒤 단어 규칙에 동시에 잡혀 '여러 품목'이 됨 (연 130건 안팎. 예: 만든 예시인 BODY LOTION이 바디·로션 규칙에 모두 해당)</td>
 <td>더 구체적인 규칙이 잡은 구절을 지우고 다시 판정</td>
 </tr>
 <tr>
@@ -663,9 +644,9 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </tbody>
 </table>
 <h2>한계와 다음 단계</h2>
-<p>남은 보류 9~11%(2023~2025)는 대부분 품명에 품목 정보가 없는 B/L이라 규칙 추가로는 줄지 않음.</p>
+<p>남은 보류 7.5~8.1%(2023~2025)는 대부분 품명에 품목 정보가 없는 B/L이라 규칙 추가로는 줄지 않음.</p>
 <ul>
-<li><strong>남은 보류</strong>: 여러 품목을 다루는 회사(OEM·종합사·무역사)의 일반어 B/L, 성분을 알 수 없는 'WET TISSUE' 물티슈</li>
+<li><strong>남은 보류</strong>: 여러 품목을 다루는 회사(OEM·종합사·무역사)의 일반어 B/L, '물티슈'라고만 적혀 성분을 알 수 없는 B/L</li>
 <li><strong>여러 품목 B/L</strong>(연 3~5%): 원본에 품목별 무게가 없어 나눌 수 없음</li>
 <li><strong>미검증 수정</strong>: 마지막 수정(복합 명사, 원료 문구, 물티슈 순서)은 수정 전후 비교만 함. 다음 독립 검증은 2026년 데이터</li>
 <li><strong>정답지의 한계</strong>: 수출자 신고 번호를 정답으로 썼기 때문에, 수출자가 틀리게 적은 경우는 검증에서 가려지지 않음</li>
@@ -691,7 +672,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </tr>
 <tr>
 <td>기준 문서</td>
-<td>유형별 HS6 기준표(결정문 근거·날짜·효력, 경계규칙, 운영 결정, 58차 변경기록)</td>
+<td>유형별 HS6 기준표(결정문 근거·날짜·효력, 경계규칙, 운영 결정, 60차 변경기록)</td>
 </tr>
 <tr>
 <td>결과</td>
@@ -704,24 +685,27 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </tbody>
 </table>
 <ul>
-<li>재현 확인: 2025년 원본 추출 498,299행이 기존 추출본과 같고, 5개년 결과 58,491건의 근거 수준·HS6가 모두 일치함 (통합 키트 보완을 모든 연도에 적용한 뒤 58,667건)</li>
-<li>소요 시간(참고): 12GB 원본 추출 약 2분, 정제·분류·조립 연도당 약 2분</li>
+<li>재현 확인: 5개년 결과 58,491건의 근거 수준·HS6가 모두 일치함 (통합 키트 보완을 모든 연도에 적용한 뒤 58,667건)</li>
+<li>소요 시간(참고): 원본 추출 약 2분, 정제·분류·조립 연도당 약 2분</li>
 </ul></div><div class="en"><h1>Building an HS6 Classification Dictionary for Cosmetics in U.S. Import B/Ls</h1>
+<blockquote>
+<p>To protect the privacy of the source B/L data, example descriptions and company names in this document are made up, not taken from the actual data.</p>
+</blockquote>
 <h2>Overview</h2>
-<p>Built a rule dictionary and run kit that assign HS 6-digit codes to 82–84% (2023–2025) of cosmetics B/Ls shipped from Korea, using only the free-text product descriptions on U.S. import bills of lading. On an independent year, description-based calls were 93–97% accurate.</p>
+<p>Built a rule dictionary and run kit that assign HS 6-digit codes to 84–86% (2023–2025) of cosmetics B/Ls shipped from Korea, using only the free-text product descriptions on U.S. import bills of lading. On an independent year, description-based calls were 93–97% accurate.</p>
 <ul>
 <li><strong>Role</strong>: Solo. Set the classification standard, designed the dictionaries and the validation, packaged the run kit</li>
 <li><strong>Period</strong>: Mid-November to early December 2026 (about two weeks)</li>
-<li><strong>Data</strong>: Five years of commercial U.S. import B/L data (2021–2025, roughly 450–500 thousand Korea-origin B/Ls a year), U.S. CBP classification rulings, the Korea Customs Service classification casebook, U.S. Census trade statistics</li>
+<li><strong>Data</strong>: Five years of U.S. import B/Ls provided by the company (2021–2025); public sources I collected: U.S. CBP classification rulings, the Korea Customs Service classification casebook, U.S. Census trade statistics</li>
 <li><strong>Tools</strong>: Python (Polars), a regex-based rule engine, openpyxl</li>
 </ul>
 <h2>Problem</h2>
 <p>B/L product descriptions are free text written by shippers, so the same cosmetic does not map to an HS 6-digit code directly. The existing standardization covered only B/Ls linked to listed companies, about 32% of Korean cosmetics B/Ls (2024).</p>
 <ul>
-<li><strong>Spelling varies</strong>: "MASK PACK", "FACIAL MASK SHEET", "MASKPACK" (run together) and "SKINKARE" (typo) are all the same product group</li>
-<li><strong>One word, several meanings</strong>: TONER (skin / printer toner), MASK (sheet mask / dust mask), WINE (alcohol / lip shade), BEER (alcohol / shampoo ingredient)</li>
+<li><strong>Spelling varies</strong>: "FACE CREAM", "FACECREAM" (run together) and "FACE CRAEM" (typo) are all the same product group</li>
+<li><strong>One word, several meanings</strong>: POWDER (face powder / industrial powder), OIL (hair oil / lubricant), BRUSH (makeup brush / tool) — made-up examples (privacy)</li>
 <li><strong>Non-cosmetics mixed in</strong>: empty containers, cosmetic raw materials, salon shampoo basins, snacks named after cosmetics</li>
-<li><strong>Many B/Ls say only a generic word</strong>: 1,300–1,600 B/Ls a year read only "COSMETICS" or "MAKE-UP COSMETICS". Checked against B/Ls where the shipper also wrote a code, heading 3304 is right 97–99% of the time, but at 6 digits the single code 330499 covers only about 70%</li>
+<li><strong>Many B/Ls say only a generic word</strong>: 1,300–1,600 B/Ls a year carry only a generic word such as "cosmetics". Checked against B/Ls where the shipper also wrote a code, heading 3304 is right 97–99% of the time, but at 6 digits the single code 330499 covers only about 70%</li>
 <li><strong>Some products are ambiguous by rule</strong>: wet wipes split into 3307.90 / 3401.11 / 5603 depending on the lotion, and the description does not state the lotion</li>
 </ul>
 <p>Buyer discovery and market analysis need volumes at the 6-digit level — lip, eye, skincare, hair — not just "cosmetics", so this had to be solved.</p>
@@ -735,14 +719,15 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li><strong>Description dictionary (fitting sentences to the standard)</strong>
    - 26 exclusion rules (containers, raw materials, food, alcohol, devices, medical devices, etc.), 44 product rules, 13 hold rules for types that need the product's form
    - Ambiguous words count as cosmetics only when context words are present
-   - Handles compound nouns (HAIR CREAM is hair, TONER PAD is a pad), run-together words and typos
+   - Handles compound nouns (e.g., BODY LOTION is body care, LIP BRUSH is a tool; made-up example), run-together words and typos
    - The description takes priority over the shipper's HS code, except for wet wipes, where the shipper's code wins because the lotion decides the code</li>
 <li><strong>Company dictionary (when the description is generic)</strong>
    - Uses the codes a shipper wrote on its past generic B/Ls, and the HS6 distribution of its past description-based B/Ls
    - Firms whose main product was confirmed by external search (company site, news) are recorded separately
    - Multi-category firms such as OEMs, conglomerates and trading houses are not assigned; they stay on hold</li>
 <li><strong>Evidence level</strong>
-   - A description / B code in description / C validated estimate / D weak estimate / E multiple items / F 4-digit only / G on hold / Y totals only / X not cosmetics
+   - A description / B code in description / C validated estimate / D weak estimate / H company table / E multiple items / F 4-digit only / G on hold / Y totals only / X not cosmetics
+   - H is a company→HS6 table (hard-coded, 395 firms with clear history, 90.3% in forward-in-time validation vs. a 75.9% baseline) applied only to B/Ls every dictionary left on hold
    - Users can choose confirmed calls only, or include estimates, depending on their purpose</li>
 </ol>
 <p>Two principles held throughout: general rules and source documents instead of hardcoding fixes for specific B/Ls or firms, and every company-level entry kept with its evidence counts.</p>
@@ -757,14 +742,15 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </ul>
 <p><strong>Catching a metric with no discriminating power</strong>: the shipper-history estimate was first measured by leaving out B/Ls with specific descriptions one at a time, which gave 93–99%. Re-measured on the real target, generic-description B/Ls, the same settings fell to 64–86%, and several were below "always 330499" (75.2%). Since then, validation uses only B/Ls of the same kind as the target.</p>
 <h2>Results</h2>
-<p>The share of Korean cosmetics B/Ls with a single HS6 rose from 74.8% in 2021 to 82–84% in 2023–2025, and nearly half of them (39–44% of all) are settled directly by the description.</p>
+<p>The share of Korean cosmetics B/Ls with a single HS6 is 84–86% in 2023–2025, and 39–44% of all are settled directly by the description. Before the company table (H) it was 74.8% in 2021 and 82–84% in 2023–2025.</p>
 <table>
 <thead>
 <tr>
 <th>Year</th>
 <th>Analyzable B/Ls</th>
-<th>Single HS6 (A–D)</th>
+<th>Single HS6 (A–D + H)</th>
 <th>of which A</th>
+<th>of which H company table</th>
 <th>E multiple</th>
 <th>F 4-digit</th>
 <th>G on hold</th>
@@ -775,56 +761,61 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <tr>
 <td>2021</td>
 <td>8,942</td>
-<td>74.8%</td>
+<td>80.6%</td>
 <td>43.3%</td>
+<td>5.8%</td>
 <td>3.2%</td>
 <td>4.2%</td>
-<td>17.8%</td>
+<td>12.0%</td>
 <td>340</td>
 </tr>
 <tr>
 <td>2022</td>
 <td>8,089</td>
-<td>79.4%</td>
+<td>83.9%</td>
 <td>42.3%</td>
+<td>4.5%</td>
 <td>2.9%</td>
 <td>3.4%</td>
-<td>14.2%</td>
+<td>9.7%</td>
 <td>283</td>
 </tr>
 <tr>
 <td>2023</td>
 <td>8,475</td>
-<td>82.6%</td>
+<td>85.8%</td>
 <td>40.9%</td>
+<td>3.2%</td>
 <td>2.7%</td>
 <td>4.1%</td>
-<td>10.6%</td>
+<td>7.5%</td>
 <td>200</td>
 </tr>
 <tr>
 <td>2024</td>
 <td>9,998</td>
-<td>84.2%</td>
+<td>86.2%</td>
 <td>39.5%</td>
+<td>2.0%</td>
 <td>3.1%</td>
 <td>2.5%</td>
-<td>10.1%</td>
+<td>8.1%</td>
 <td>174</td>
 </tr>
 <tr>
 <td>2025</td>
 <td>12,077</td>
-<td>82.7%</td>
+<td>84.0%</td>
 <td>43.6%</td>
+<td>1.3%</td>
 <td>4.6%</td>
 <td>3.3%</td>
-<td>9.3%</td>
+<td>8.0%</td>
 <td>170</td>
 </tr>
 </tbody>
 </table>
-<p>On-hold B/Ls fell from 17.8% in 2021 to 9.3% in 2025 as the company dictionary accumulated evidence. 2021 had no prior year, so the company dictionary could not be used.</p>
+<p>On-hold B/Ls fell to 8.0% in 2025 as the company dictionary accumulated evidence. 2021 had no prior year, so the company dictionary could not be used. The H shares apply a table built from 2021–2025 history to the same period; using prior-year history only, single HS6 is 83.7–85.6% in 2023–2025.</p>
 <table>
 <thead>
 <tr>
@@ -842,7 +833,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <td>91.3–95.3%</td>
 </tr>
 <tr>
-<td>SKIN CARE → 330499 estimate (347–620 B/Ls per year, 2021–2025)</td>
+<td>Generic skincare → 330499 estimate (347–620 B/Ls per year, 2021–2025)</td>
 <td>94.7–99.0%</td>
 </tr>
 <tr>
@@ -869,13 +860,13 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <td>Apply in order: code in description → detergent wording → fragrance wording → default 3401.11. Conflicting rulings recorded with the document hierarchy (HQ &gt; port)</td>
 </tr>
 <tr>
-<td>B/Ls saying only "COSMETICS"</td>
+<td>B/Ls with only a generic "cosmetics" word</td>
 <td>The same phrase splits into lip (330410), eye (330420) and skincare (330499) depending on the firm</td>
 <td>Built a company dictionary (254 firms) from each shipper's past declared codes and description history; 90.8% in forward-in-time validation</td>
 </tr>
 <tr>
 <td>B/Ls with no shipper information</td>
-<td>Shipper name, address and raw-name fields all empty and the "true supplier" flag is N; consistent with a confidentiality request</td>
+<td>Shipper name and address withheld on the B/L</td>
 <td>Separated as "totals only" rather than "on hold"; used for totals, excluded from product analysis</td>
 </tr>
 <tr>
@@ -885,7 +876,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </tr>
 <tr>
 <td>One word caught by two rules</td>
-<td>HAIR CREAM was caught by hair and by the skincare "CREAM", becoming "multiple items" (about 130 a year)</td>
+<td>A compound noun was caught by both its first-word and last-word rules, becoming "multiple items" (about 130 a year)</td>
 <td>Remove the phrase caught by the more specific rule and judge again</td>
 </tr>
 <tr>
@@ -901,9 +892,9 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </tbody>
 </table>
 <h2>Limitations and next steps</h2>
-<p>The remaining 9–11% on hold (2023–2025) is mostly B/Ls whose descriptions carry no product information, so more rules will not reduce it.</p>
+<p>The remaining 7.5–8.1% on hold (2023–2025) is mostly B/Ls whose descriptions carry no product information, so more rules will not reduce it.</p>
 <ul>
-<li><strong>Remaining holds</strong>: generic B/Ls from multi-category firms (OEMs, conglomerates, trading houses), and wet wipes described only as "WET TISSUE" with unknown lotion</li>
+<li><strong>Remaining holds</strong>: generic B/Ls from multi-category firms (OEMs, conglomerates, trading houses), and wet wipes described only as wet wipes, with unknown lotion</li>
 <li><strong>Multi-item B/Ls</strong> (3–5% a year): the source has no per-item weight, so they cannot be split</li>
 <li><strong>Unvalidated changes</strong>: the last fixes (compound nouns, raw-material phrases, wet-wipe order) were checked only by before/after comparison. The next independent check is 2026 data</li>
 <li><strong>Limits of the answer key</strong>: because shipper-declared codes are the answer key, cases where the shipper wrote the wrong code are not caught by validation</li>
@@ -929,7 +920,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </tr>
 <tr>
 <td>Standard</td>
-<td>Reference table by product type (ruling basis, dates, status, boundary rules, operating decisions, 58-revision change log)</td>
+<td>Reference table by product type (ruling basis, dates, status, boundary rules, operating decisions, 60-revision change log)</td>
 </tr>
 <tr>
 <td>Results</td>
@@ -942,16 +933,19 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </tbody>
 </table>
 <ul>
-<li>Reproducibility: the 2025 raw extraction (498,299 rows) matches the earlier extract, and all 58,491 five-year results match in evidence level and HS6 (58,667 after applying the main-kit fallback to every year)</li>
-<li>Run time (reference): about 2 minutes to extract a 12 GB raw file, about 2 minutes per year to clean, classify and assemble</li>
+<li>Reproducibility: all 58,491 five-year results match in evidence level and HS6 (58,667 after applying the main-kit fallback to every year)</li>
+<li>Run time (reference): about 2 minutes to extract the raw file, about 2 minutes per year to clean, classify and assemble</li>
 </ul></div></div>
       </details>
       <details>
         <summary><span><span class="ko">화장품 HS6 상세 키트 — README 전문</span><span class="en">Cosmetics HS6 kit — full README</span></span></summary>
         <div class="docbody"><div class="ko"><h1>화장품 HS6 상세 키트 (v1, 2026-12-01)</h1>
+<blockquote>
+<p>원본 B/L 데이터 보호(privacy)를 위해 이 문서의 품명·회사명 예시는 실제 데이터가 아닌 새로 만든 예시임.</p>
+</blockquote>
 <h2>1. 목적</h2>
 <ul>
-<li>미국 수입 B/L(상용 데이터, 선적국 한국) 중 화장품 B/L에 HS 6단위를 붙임</li>
+<li>미국 수입 B/L(회사 제공 데이터) 중 한국발 화장품 B/L에 HS 6단위를 붙임</li>
 <li>기존 <code>BL표준화_통합키트</code>는 상장사 연결 B/L만 표준화함 → 화장품 B/L의 약 32%만 다룸 (2024 기준)</li>
 <li>이 키트는 상장 여부와 상관없이 한국발 화장품 B/L 전체를 대상으로 함</li>
 <li>HS6를 붙일 때마다 근거 수준(A~G)을 같이 남김 → 확정과 추정을 구분해서 쓸 수 있음</li>
@@ -971,7 +965,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li><code>run_auto.py</code>: <code>실행.bat</code>이 부르는 자동 실행 (형식·연도 판단, 연도 순서, 요약까지)</li>
 <li><code>run.py</code>: 한 해 실행 (추출 → 정제·집계 → 분류 → 결과 조립)</li>
 <li><code>summary.py</code>: 결과 요약 xlsx + 다음 해용 회사 사전(데이터 근거) 내보내기</li>
-<li><code>validate.py</code>: 검증 도구 (무작위 표본 추출, 회사 사전 연도 순서 검증, SKIN CARE 추정 검증)</li>
+<li><code>validate.py</code>: 검증 도구 (무작위 표본 추출, 회사 사전 연도 순서 검증, 스킨케어 일반어 추정 검증)</li>
 <li><code>cos_kit.py</code>: 파이프라인 함수</li>
 <li><code>cos_rules.py</code>: 품명 사전 (제외 26종, 보류 13종, 제품 44종, HS 품목 문구 5종, 붙은 단어 12종)</li>
 <li><code>shipper_norm.py</code>: 수출자 이름 정규화 (대소문자·기호·CO LTD 등 꼬리말 제거, &amp; / AND 통일)</li>
@@ -989,9 +983,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <ul>
 <li>Python 3.10 이상 (패키지 <code>polars</code>·<code>openpyxl</code>은 <code>실행.bat</code>이 처음 한 번 자동 설치)</li>
 <li>같은 상위 폴더에 <code>BL표준화_통합키트</code> (prod_clean 사용). 없으면 <code>실행.bat</code>이 안내 후 멈춤</li>
-<li>원본 CSV 형식 두 가지 (실행 때 첫 줄 열 이름으로 자동 판단, 어느 쪽과도 안 맞으면 멈춤)</li>
-<li>연도별 파일 (예: <code>USA_Imports_2025_ALL.csv</code>, 38열, <code>year</code> 열로 연도 확인)</li>
-<li>2021~2023 합본 (<code>combined_68_columns(2021-2023).csv</code>, 68열, 한국발 행의 도착일 연도를 세서 1,000행 이상인 연도를 각각 실행)</li>
+<li>원본 CSV 형식 두 가지(연도별 파일, 여러 해 합본)를 첫 줄 열 이름으로 자동 판단함. 합본은 한국발 행이 1,000행 이상인 연도를 각각 실행함</li>
 </ul>
 <h2>5. 실행 방법</h2>
 <ul>
@@ -1007,20 +999,20 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li>보완은 품명 규칙이 아무것도 못 잡은 B/L에만 들어가고, 회사 사전 근거로는 쓰지 않음</li>
 <li>새 연도(예: 2026): 2026 원본만 끌어다 놓으면 됨 (2021~2025 분류본이 <code>work/</code>에 있어 회사 사전 근거로 자동 사용)</li>
 <li>직접 지정해 돌릴 때: code 폴더에서 <code>python run.py &lt;연도&gt; "&lt;원본&gt;" &lt;yearly|combined&gt; [--kit &lt;표준화본_품목&gt;] [--skip-extract]</code> 후 <code>python summary.py</code> (<code>실행예시.bat</code> 참고)</li>
-<li>소요 시간 (참고, 작업 VM 기준): 추출 12GB 파일 약 2분, 정제·분류·조립 연도당 약 2분, 합본 연도 세기 몇 분</li>
+<li>소요 시간 (참고, 작업 VM 기준): 추출 약 2분, 정제·분류·조립 연도당 약 2분, 합본 연도 세기 몇 분</li>
 <li>10절 결과에 쓴 통합 키트 표준화본_품목(2021~2025)은 통합 키트 결정성 수정(2026-12-01) 전에 만든 것임. 수정 후 다시 만들면 동점 후보를 고른 일부 행이 다를 수 있음 (화장품 결과 영향은 재확인 안 함)</li>
 </ul>
 <h2>6. 결과 파일 열 (<code>output/화장품_HS6_결과_&lt;연도&gt;.csv</code>)</h2>
 <ul>
-<li><code>year</code>: 연도 / <code>bl</code>: 원본 <code>Bill of Lading</code></li>
+<li><code>year</code>: 연도 / <code>bl</code>: B/L 번호</li>
 <li><code>tier</code>: 근거 수준 (아래 7절)</li>
 <li><code>hs6</code>: 붙인 HS6 (E·F·G·Y·X는 빈칸)</li>
 <li><code>hs_candidates</code>: 후보 HS (여러 품목이면 전부, 4단위만이면 4단위)</li>
 <li><code>rule</code>: 적용된 사전 규칙 이름</li>
-<li><code>kg</code>: 원본 <code>Weight in KG</code> 합계 (중복 행 제거 후)</li>
-<li><code>ncont</code>: 원본 <code>Container Id</code>의 고유 컨테이너 수</li>
+<li><code>kg</code>: 원본 중량 합계 (중복 행 제거 후)</li>
+<li><code>ncont</code>: 고유 컨테이너 수</li>
 <li><code>kg_flag</code>: 무게 의심 (컨테이너당 40t 초과, 컨테이너 정보가 없으면 B/L당 100t 초과)</li>
-<li><code>shipper</code>·<code>consignee</code>: 원본 <code>Shipper Name</code>·<code>Consignee Name</code> (한 B/L에 여러 개면 정렬 후 첫 값)</li>
+<li><code>shipper</code>·<code>consignee</code>: 수출자·수하인 이름 (한 B/L에 여러 개면 정렬 후 첫 값)</li>
 <li><code>desc_clean</code>: prod_clean 정제 품명 (앞 300자)</li>
 </ul>
 <h3>6-1. 여러 품목 분해 파일 (<code>output/화장품_HS6_E분해_&lt;연도&gt;.csv</code>, 2026-12-02 추가)</h3>
@@ -1036,7 +1028,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li><strong>A 확정(품명 근거)</strong>: 품명에 제품 유형이 적혀 있고 사전 규칙이 HS6 하나로 정함</li>
 <li><strong>B 신고 근거</strong>: 품명은 일반어뿐인데 품명 안에 수출자가 33·34류 번호를 적음 → 그 번호 사용</li>
 <li><strong>C 검증된 추정</strong></li>
-<li>SKIN CARE만 있는 품명 → 330499</li>
+<li>스킨케어 일반어만 있는 품명 → 330499</li>
 <li>회사 사전(데이터 근거): 그 회사의 과거 일반어 B/L에 수출자가 적은 번호가 3건 이상·80% 이상이면 그 번호. 신고 번호가 3건 미만인 회사만, 과거 품명 근거 B/L이 12건 이상·최빈 65% 이상인 330499이면 330499</li>
 <li><strong>D 약한 추정</strong>: 외부 근거 회사 사전(2개사), 4단위 문구 + 수출자 이력, 통합 키트 보완</li>
 <li><strong>E 여러 품목</strong>: 한 B/L에 서로 다른 HS6가 섞임 (품목별 무게가 원본에 없어 나누지 않음)</li>
@@ -1049,9 +1041,9 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <h2>8. 주요 운영 결정 (상세 근거와 날짜는 기준표 '안내'·'근거문서' 시트)</h2>
 <ul>
 <li>마스크팩: 재질과 상관없이 330499로 통일 (2026-11-25)</li>
-<li>물티슈: ① 품명 안 수출자 번호(3307.90/3401.11/3401.19) ② 비누·세제 표기 → 340111 ③ 향료·청량 표기 → 330790 ④ 물만 적신 것 → 보류(5603 후보) ⑤ 그 밖의 사람용 → 340111 (HQ H303126, 2020) ⑥ 반려동물·청소·살균용은 제외 ⑦ 'WET TISSUE'만 → 보류 (2026-11-26)</li>
+<li>물티슈: ① 품명 안 수출자 번호(3307.90/3401.11/3401.19) ② 비누·세제 표기 → 340111 ③ 향료·청량 표기 → 330790 ④ 물만 적신 것 → 보류(5603 후보) ⑤ 그 밖의 사람용 → 340111 (HQ H303126, 2020) ⑥ 반려동물·청소·살균용은 제외 ⑦ '물티슈'라고만 적힘 → 보류 (2026-11-26)</li>
 <li>일반어 + 수출자 비공개 → 집계 전용 (2026-11-26)</li>
-<li>품명 근거가 수출자 신고 번호보다 우선 (예: LIP STAIN을 330499로 신고해도 330410)</li>
+<li>품명 근거가 수출자 신고 번호보다 우선 (예: 품명에 립 제품이 적혀 있으면 신고 번호가 달라도 330410)</li>
 </ul>
 <h2>9. 검증</h2>
 <ul>
@@ -1082,8 +1074,8 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <td>95.2~98.8%</td>
 </tr>
 <tr>
-<td>SKIN CARE → 330499</td>
-<td>'SKIN CARE' 일반어 + 신고 번호 B/L의 번호 분포</td>
+<td>스킨케어 일반어 → 330499</td>
+<td>스킨케어 일반어 + 신고 번호 B/L의 번호 분포</td>
 <td>94.7~99.0% (2021~2025, 연도별)</td>
 </tr>
 <tr>
@@ -1176,7 +1168,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li>회사 지정표 적용 (2026-12-02): 보류 → H 2021 518 / 2022 360 / 2023 267 / 2024 201 / 2025 157건, 다른 B/L은 한 건도 안 바뀜. 지정표 전 단일 HS6(A~D)는 74.8 / 79.4 / 82.6 / 84.2 / 82.7%</li>
 <li>위 H 비율은 2021~2025 이력으로 만든 표를 같은 기간에 적용한 값이라 과거 연도일수록 높게 나옴. 전년도까지 이력만 쓰는 조건(실제 운영과 같음)으로 재면 단일 HS6 2023 84.5% / 2024 85.6% / 2025 83.7%</li>
 <li>여러 품목 분해 포함 (2026-12-02): HS6 정보가 있는 B/L(A~D + H + E) 2021 83.8% / 2022 86.8% / 2023 88.5% / 2024 89.3% / 2025 88.7% (회사 지정표 전 A~D + E는 78.0 / 82.4 / 85.3 / 87.3 / 87.4%). E 분해 행 641 / 537 / 513 / 726 / 1,294, E 미분할 중량은 분석 대상 중량의 3.8~7.4%</li>
-<li>키트 재현 확인 (2026-12-01): 이 키트 코드로 2021~2025를 다시 돌려 작업 중 결과와 58,491건 전부 근거 수준·HS6 일치. 2025 원본 추출도 기존 추출본과 498,299행 동일</li>
+<li>키트 재현 확인 (2026-12-01): 이 키트 코드로 2021~2025를 다시 돌려 작업 중 결과와 58,491건 전부 근거 수준·HS6 일치</li>
 <li>자동 실행 전환 (2026-12-01): 통합 키트 보완을 2024만이 아니라 결과 파일이 있는 모든 연도에 적용하도록 바꿔 다시 돌림</li>
 <li>바뀐 것: 2021 +20, 2022 +41, 2023 +69, 2025 +46건 (전부 D 약한 추정(키트 보완)으로 새로 들어온 B/L). 2024 변화 없음</li>
 <li>기존 B/L의 근거 수준·HS6는 한 건도 안 바뀜. 다음 해용 회사 사전(254개사)도 같음 → 보완 B/L은 회사 사전 근거로 안 쓰임</li>
@@ -1184,10 +1176,10 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </ul>
 <h2>11. 알려진 한계</h2>
 <ul>
-<li>남은 보류 대부분: 여러 품목을 다루는 회사(OEM·종합사·무역사)의 일반어 B/L, 'WET TISSUE'만 적힌 물티슈</li>
+<li>남은 보류 대부분: 여러 품목을 다루는 회사(OEM·종합사·무역사)의 일반어 B/L, '물티슈'라고만 적힌 B/L</li>
 <li>무게 오류 B/L 존재 (예: 컨테이너 1개에 1만 톤 이상) → 중량 분석 시 <code>kg_flag</code> 반드시 반영</li>
 <li>한 행에 여러 품목이면 품목별 무게를 알 수 없음</li>
-<li>부정 표현을 읽지 못함 (예: "OTHER THAN FACE MASK"를 마스크로 인식)</li>
+<li>부정 표현을 읽지 못함 (예: '○○ 제외'처럼 적힌 품목을 그 품목으로 인식)</li>
 <li>붙여 쓴 브랜드·제품명 일부(예: 과자 상품명)는 못 잡음</li>
 </ul>
 <h2>12. 규칙을 고칠 때 절차</h2>
@@ -1204,10 +1196,13 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li>v1.1 (2026-12-02): 여러 품목(E) 분해 파일 추가(run.py 6단계, cos_kit.e_split), 요약에 'E 분해' 시트와 'HS6 정보 있음 (A~D + E)' 행 추가. 기존 결과 파일(58,667건)은 그대로</li>
 <li>v1 (2026-12-01): 작업 코드를 키트로 정리. 줄 단위 추출(메모리 절약), 한 B/L 대표 수출자 선택을 결정적으로 고정, summary·validate 도구 추가</li>
 </ul></div><div class="en"><h1>Cosmetics HS6 Detail Kit (v1, 2026-12-01)</h1>
+<blockquote>
+<p>To protect the privacy of the source B/L data, example descriptions and company names in this document are made up, not taken from the actual data.</p>
+</blockquote>
 <p><em>File and folder names in the kits are in Korean; they are shown here in English translation.</em></p>
 <h2>1. Purpose</h2>
 <ul>
-<li>Assigns HS 6-digit codes to cosmetics B/Ls among U.S. import B/Ls (commercial data, shipped from Korea)</li>
+<li>Assigns HS 6-digit codes to cosmetics B/Ls among U.S. import B/Ls provided by the company (shipped from Korea)</li>
 <li>The existing <code>BL_standardization_kit</code> (integrated kit) standardizes only B/Ls linked to listed companies → covers only about 32% of cosmetics B/Ls (2024)</li>
 <li>This kit covers all Korea-origin cosmetics B/Ls, listed or not</li>
 <li>Every HS6 assignment carries an evidence level (A–G) → confirmed calls and estimates can be told apart</li>
@@ -1227,7 +1222,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li><code>run_auto.py</code>: automatic run called by <code>run.bat</code> (detects format and years, orders years, writes the summary)</li>
 <li><code>run.py</code>: one-year run (extract → clean and aggregate → classify → assemble)</li>
 <li><code>summary.py</code>: summary xlsx + export of next year's company dictionary (data-based)</li>
-<li><code>validate.py</code>: validation tools (random sampling, forward-in-time check of the company dictionary, SKIN CARE estimate check)</li>
+<li><code>validate.py</code>: validation tools (random sampling, forward-in-time check of the company dictionary, generic-skincare estimate check)</li>
 <li><code>cos_kit.py</code>: pipeline functions</li>
 <li><code>cos_rules.py</code>: description dictionary (26 exclusion, 13 hold, 44 product, 5 HS-phrase, 12 run-together-word rules)</li>
 <li><code>shipper_norm.py</code>: shipper-name normalization (case, symbols, CO LTD-type suffixes removed, &amp; / AND unified)</li>
@@ -1245,9 +1240,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <ul>
 <li>Python 3.10 or later (<code>polars</code> and <code>openpyxl</code> are installed automatically by <code>run.bat</code> on first run)</li>
 <li><code>BL_standardization_kit</code> in the same parent folder (for prod_clean). If missing, <code>run.bat</code> shows a notice and stops</li>
-<li>Two raw CSV formats (detected automatically from the header row; stops if neither matches)</li>
-<li>Yearly files (e.g., <code>USA_Imports_2025_ALL.csv</code>, 38 columns, year read from the <code>year</code> column)</li>
-<li>2021–2023 combined file (<code>combined_68_columns(2021-2023).csv</code>, 68 columns; counts the arrival-date years of Korea-origin rows and runs each year with at least 1,000 rows)</li>
+<li>Two raw CSV formats (yearly files and a multi-year combined file), detected automatically from the header row. For the combined file, each year with at least 1,000 Korea-origin rows is run separately</li>
 </ul>
 <h2>5. How to run</h2>
 <ul>
@@ -1263,20 +1256,20 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li>The fallback is applied only to B/Ls no description rule caught, and is not used as company-dictionary evidence</li>
 <li>New year (e.g., 2026): just drag the 2026 raw file (the 2021–2025 classifications in <code>work/</code> are used automatically as company-dictionary evidence)</li>
 <li>Running by hand: in the code folder, <code>python run.py &lt;year&gt; "&lt;raw&gt;" &lt;yearly|combined&gt; [--kit &lt;standardized items&gt;] [--skip-extract]</code>, then <code>python summary.py</code> (see <code>run_examples.bat</code>)</li>
-<li>Run time (reference, on the working VM): about 2 minutes to extract a 12 GB file, about 2 minutes per year to clean, classify and assemble, a few minutes to count years in the combined file</li>
+<li>Run time (reference, on the working VM): about 2 minutes to extract, about 2 minutes per year to clean, classify and assemble, a few minutes to count years in the combined file</li>
 <li>The integrated kit's standardized items (2021–2025) used for the section 10 results were produced before the integrated kit's determinism fix (2026-12-01). Rebuilt after the fix, some rows that picked a tied candidate may differ (the effect on cosmetics results has not been rechecked)</li>
 </ul>
 <h2>6. Result columns (<code>output/cosmetics_HS6_results_&lt;year&gt;.csv</code>)</h2>
 <ul>
-<li><code>year</code>: year / <code>bl</code>: source <code>Bill of Lading</code></li>
+<li><code>year</code>: year / <code>bl</code>: B/L number</li>
 <li><code>tier</code>: evidence level (section 7)</li>
 <li><code>hs6</code>: assigned HS6 (blank for E, F, G, Y, X)</li>
 <li><code>hs_candidates</code>: candidate HS codes (all of them for multiple items, 4-digit for 4-digit-only)</li>
 <li><code>rule</code>: name of the dictionary rule applied</li>
-<li><code>kg</code>: sum of source <code>Weight in KG</code> (after removing duplicate rows)</li>
-<li><code>ncont</code>: number of distinct containers in source <code>Container Id</code></li>
+<li><code>kg</code>: sum of source weight (after removing duplicate rows)</li>
+<li><code>ncont</code>: number of distinct containers</li>
 <li><code>kg_flag</code>: weight suspect (over 40 t per container; over 100 t per B/L when there is no container information)</li>
-<li><code>shipper</code>·<code>consignee</code>: source <code>Shipper Name</code>·<code>Consignee Name</code> (first value after sorting when a B/L has several)</li>
+<li><code>shipper</code>·<code>consignee</code>: shipper and consignee names (first value after sorting when a B/L has several)</li>
 <li><code>desc_clean</code>: prod_clean-cleaned description (first 300 characters)</li>
 </ul>
 <h3>6-1. Multi-item split file (<code>output/cosmetics_HS6_E_split_&lt;year&gt;.csv</code>, added 2026-12-02)</h3>
@@ -1292,7 +1285,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li><strong>A Confirmed (description)</strong>: the description names a product type and a dictionary rule settles a single HS6</li>
 <li><strong>B Declared</strong>: the description is generic but the shipper wrote a chapter 33/34 code in it → that code is used</li>
 <li><strong>C Validated estimate</strong></li>
-<li>Description is only SKIN CARE → 330499</li>
+<li>Description is only a generic skincare word → 330499</li>
 <li>Company dictionary (data-based): if the codes a firm wrote on its past generic B/Ls number 3 or more with one code at 80% or more, that code. Only for firms with fewer than 3 declared codes: if they have 12 or more past description-based B/Ls and the mode is 330499 at 65% or more, then 330499</li>
 <li><strong>D Weak estimate</strong>: externally sourced company dictionary (2 firms), 4-digit phrase + shipper history, integrated-kit fallback</li>
 <li><strong>E Multiple items</strong>: different HS6 codes mixed in one B/L (not split, since the source has no per-item weight)</li>
@@ -1305,9 +1298,9 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <h2>8. Key operating decisions (details and dates in the reference table's 'Guide' and 'Source documents' sheets)</h2>
 <ul>
 <li>Mask packs: unified to 330499 regardless of material (2026-11-25)</li>
-<li>Wet wipes: ① code written by the shipper in the description (3307.90/3401.11/3401.19) ② soap or detergent wording → 340111 ③ fragrance or refreshing wording → 330790 ④ water-only → hold (5603 candidate) ⑤ other personal wipes → 340111 (HQ H303126, 2020) ⑥ pet, cleaning and sterilizing wipes excluded ⑦ only 'WET TISSUE' → hold (2026-11-26)</li>
+<li>Wet wipes: ① code written by the shipper in the description (3307.90/3401.11/3401.19) ② soap or detergent wording → 340111 ③ fragrance or refreshing wording → 330790 ④ water-only → hold (5603 candidate) ⑤ other personal wipes → 340111 (HQ H303126, 2020) ⑥ pet, cleaning and sterilizing wipes excluded ⑦ described only as wet wipes → hold (2026-11-26)</li>
 <li>Generic description + shipper withheld → totals only (2026-11-26)</li>
-<li>Description evidence takes priority over the shipper's declared code (e.g., LIP STAIN declared as 330499 is still 330410)</li>
+<li>Description evidence takes priority over the shipper's declared code (e.g., a description naming a lip product is 330410 even if another code was declared)</li>
 </ul>
 <h2>9. Validation</h2>
 <ul>
@@ -1338,8 +1331,8 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <td>95.2–98.8%</td>
 </tr>
 <tr>
-<td>SKIN CARE → 330499</td>
-<td>code distribution on 'SKIN CARE' generic B/Ls with a declared code</td>
+<td>Generic skincare → 330499</td>
+<td>code distribution on generic-skincare B/Ls with a declared code</td>
 <td>94.7–99.0% (2021–2025, by year)</td>
 </tr>
 <tr>
@@ -1432,7 +1425,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 <li>Company table applied (2026-12-02): on hold → H 2021 518 / 2022 360 / 2023 267 / 2024 201 / 2025 157 B/Ls; no other B/L changed. Single HS6 (A–D) before the table: 74.8 / 79.4 / 82.6 / 84.2 / 82.7%</li>
 <li>The H shares above apply a table built from 2021–2025 history to the same period, so earlier years come out higher. Using prior-year history only (as in real operation), single HS6 is 2023 84.5% / 2024 85.6% / 2025 83.7%</li>
 <li>Including the multi-item split (2026-12-02): B/Ls with HS6 information (A–D + H + E) 2021 83.8% / 2022 86.8% / 2023 88.5% / 2024 89.3% / 2025 88.7% (A–D + E before the company table: 78.0 / 82.4 / 85.3 / 87.3 / 87.4%). Split rows 641 / 537 / 513 / 726 / 1,294; unsplit E weight is 3.8–7.4% of analyzable weight</li>
-<li>Kit reproducibility (2026-12-01): re-ran 2021–2025 with this kit's code; all 58,491 results match the working results in evidence level and HS6. The 2025 raw extraction also matches the earlier extract (498,299 rows)</li>
+<li>Kit reproducibility (2026-12-01): re-ran 2021–2025 with this kit's code; all 58,491 results match the working results in evidence level and HS6</li>
 <li>Switch to automatic runs (2026-12-01): the integrated-kit fallback is now applied to every year with a result file, not only 2024, and everything was re-run</li>
 <li>Changes: 2021 +20, 2022 +41, 2023 +69, 2025 +46 B/Ls (all new entries as D weak estimate, kit fallback). No change in 2024</li>
 <li>No existing B/L changed its evidence level or HS6. Next year's company dictionary (254 firms) is identical → fallback B/Ls are not used as company-dictionary evidence</li>
@@ -1440,10 +1433,10 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 </ul>
 <h2>11. Known limitations</h2>
 <ul>
-<li>Most remaining holds: generic B/Ls from multi-category firms (OEMs, conglomerates, trading houses), wet wipes described only as 'WET TISSUE'</li>
+<li>Most remaining holds: generic B/Ls from multi-category firms (OEMs, conglomerates, trading houses), B/Ls described only as wet wipes</li>
 <li>B/Ls with weight errors exist (e.g., over 10,000 t in one container) → always apply <code>kg_flag</code> in weight analysis</li>
 <li>When one row holds several items, per-item weight is unknown</li>
-<li>Negations are not read (e.g., "OTHER THAN FACE MASK" is read as a mask)</li>
+<li>Negations are not read (e.g., an item written as "other than X" is read as X)</li>
 <li>Some run-together brand or product names (e.g., snack product names) are missed</li>
 </ul>
 <h2>12. Procedure for changing rules</h2>
@@ -1466,7 +1459,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
         <div class="docbody"><div class="ko"><pre class="plain">B/L 표준화 통합 키트 사용법
 ==================================
 
-준비물: 원본 B/L 파일 1개 (예: USA_Imports_2024_ALL.csv)
+준비물: 원본 B/L 파일 1개
 하는 일: 회사명 표준화 → 상장사(티커) 연결 → 상장 계열 B/L 추출 → 국내 증권사 종목 연결
         → 품목 HS 표준화 → 상장사별 품목 구성 표
 코딩은 필요 없음.
@@ -1474,7 +1467,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 1. 실행
    - 원본 B/L 파일을 &quot;실행.bat&quot; 위에 끌어다 놓음 (또는 실행.bat 더블클릭 후 파일 고르기)
    - 검은 창에 [1/5] ~ [5/5] 단계가 시간과 함께 찍힘. &quot;전체 완료&quot;가 뜰 때까지 창을 닫지 않음
-   - 1년치(약 1,950만 행)는 몇 시간 걸릴 수 있음. 5년치 돌린다 하면 몇배 더 걸림. 메모리 16GB 이상 PC 권장
+   - 1년치는 몇 시간 걸릴 수 있음. 5년치 돌린다 하면 몇배 더 걸림. 메모리 16GB 이상 PC 권장
 
 2. 결과 (이 폴더의 final 폴더)
    - 표준화본_&lt;파일이름&gt;.parquet / .csv : 상장사 연결 결과 (B/L × 상장사)
@@ -1511,17 +1504,17 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 - 실행: python census_scope.py &lt;원본 B/L 파일&gt; [&lt;파일2&gt; ...]
 - 결과: final/비교범위_&lt;이름&gt;.parquet (B/L 행마다 표시 칸), final/비교범위_집계_&lt;이름&gt;.csv (월·하역항·국가·표시별 무게)
 - 표시 칸 (행은 지우지 않음)
-  · sc_container : 컨테이너 번호가 있음 (비컨테이너 선사 B/L은 컨테이너 칸이 &#x27;NC&#x27; 등으로 비어 있음)
+  · sc_container : 컨테이너 번호가 있음 (비컨테이너 화물은 컨테이너 번호가 없음)
   · sc_transit   : 수하인 주소·이름이 캐나다·멕시코 → 미국 경유 화물로 봄 (Census는 경유 화물을 뺌)
   · sc_weight_ok : 무게 칸 이상 아님 (한 줄 1,000t 이하, 컨테이너 1개당 30t 이하)
   · sc_cmp_port  : 비교에서 빼는 하역항(시애틀·타코마·에버렛) 아님
   · sc_dup       : 파일 안 중복 줄 (같은 B/L·컨테이너·무게·HS). 원본에 중복 블록이 있어 무게 기준 2021 13.5%, 2022 14.0%, 2023 6.4%, 2024 8.0%, 2025 1.3%
   · sc_base      : 기본 비교 범위 = 컨테이너 번호 있음 + 경유 아님 + 중복 아님
 - Census와 비교할 때: sc_base 무게를 Census CNT_WGT_MO(컨테이너 해상 무게)와 비교. 하역항 비교는 sc_cmp_port 도 같이 걸고 Census 쪽에서도 같은 항구를 뺌
-- 운송형태(10/11) 칸은 쓰지 않음: Maersk·ONE·CMA CGM 등은 컨테이너 화물을 전부 10으로 신고하는 등 선사 관행으로 갈림
+- 운송형태 칸은 쓰지 않음: 선사마다 신고 관행이 달라 컨테이너 여부를 가르지 못함
 - 2026-11-17 확인값 (기본 범위 ÷ Census, 중복 제거 후): 출발국 전체 0.98~1.08배(추세 없음), 한국발 1.08~1.25배(해마다 줄어듦, 원인 미확정), 하역항 구성 차이 0.06
   · 국가 칸: 선적항 나라와 같은 경우 무게의 68%. 환적 화물은 대체로 원산지 쪽으로 적힘 (예: 부산 선적 중국 화주 화물의 86%가 CN)
-  · 울산·평택·마산 선적 한국 화물 일부가 국가 칸 &#x27;KP, KOREA, DEMOCRATIC PEOPLES REPUBLIC OF&#x27;(북한)으로 잘못 적힘 → 한국 집계 시 KP 포함 (연 1.4~1.7백만t, 대부분 비컨테이너)
+  · 울산·평택·마산 선적 한국 화물 일부가 국가 칸이 북한(KP)으로 잘못 적힘 → 한국 집계 시 KP 포함 (연 1.4~1.7백만t, 대부분 비컨테이너)
   · 무게 칸: 컨테이너 자체 무게는 포함 안 된 것으로 봄 (컨테이너 1개짜리 B/L의 3.4%가 2t 미만)
 - 기준값은 kit_config.json 의 census_scope 에서 바꿈 (바꾸면 _변경기록에 남김)
 
@@ -1531,9 +1524,9 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
   · 비교 범위(sc_base) = 컨테이너 있음 + 1행 1,000t 이하 + 중복 아님 + 경유 아님 + FROB 아님
   · 경유(sc_transit)에 알림처 주소·이름 캐나다/멕시코 추가함
   · FROB(sc_frob) 새로 추가함: 캐나다·멕시코에서 실렸고 수하인 주소가 미국 밖인 화물 = 미국 항구만 지나 제3국으로 가는 화물. 표본 22건 모두 제3국행 확인함
-  · 30t/컨테이너 기준은 비교 범위에서 뺌 (컨테이너 번호 칸이 12개에서 잘려 판단 불가). sc_nc12로 표시만 함
+  · 30t/컨테이너 기준은 비교 범위에서 뺌 (컨테이너 번호 정보가 일부 잘려 있어 판단 불가). sc_nc12로 표시만 함
   · 국가 보정 칸 c2_fix 추가함: KP→KR / 2025-03부터 CN 오표기 → 선적항 나라 / Census에 없는 코드·빈칸 → 선적항 나라. 이유는 c2_fix_why
-  · 집계 월은 실제 도착월(Actual Arrival Date) 기준임. Census도 도착월 기준이라 연 단위 비교는 이 월로 묶어야 함
+  · 집계 월은 실제 도착월 기준임. Census도 도착월 기준이라 연 단위 비교는 이 월로 묶어야 함
 - 사전: census_dict/ 안 CSV 4개. B/L 2021~2024 무게로 만든 사전임(하드코딩 아님). 데이터 해가 바뀌면 다시 만들어야 함
 - 변경 로그: census_dict/Census비교_변경로그.csv (원본부터 단계별 총량 배수·국가 TVD·항구 TVD와 좋아진·나빠진 국가)
 - 현재 결과(2021~2025, Census 컨테이너 해상 대비): 총량 1.015 / 0.966 / 1.021 / 0.948 / 1.031 (최대 5.2%), 국가 TVD 0.120 / 0.121 / 0.111 / 0.101 / 0.122, 항구 TVD 0.048~0.057
@@ -1563,7 +1556,7 @@ best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], 
 ==================================
 (File and folder names in the kit are in Korean; they are shown here in English translation.)
 
-You need: one raw B/L file (e.g., USA_Imports_2024_ALL.csv)
+You need: one raw B/L file
 What it does: company-name standardization → link to listed companies (tickers) → extract listed-group B/Ls → link to domestic brokerage symbols
         → product HS standardization → product-mix table per listed company
 No coding required.
@@ -1571,7 +1564,7 @@ No coding required.
 1. Run
    - Drag the raw B/L file onto &quot;run.bat&quot; (or double-click run.bat and pick the file)
    - The console prints stages [1/5] to [5/5] with times. Do not close the window until &quot;all done&quot; appears
-   - One year (about 19.5 million rows) can take several hours; five years take several times longer. A PC with 16 GB of memory or more is recommended
+   - One year can take several hours; five years take several times longer. A PC with 16 GB of memory or more is recommended
 
 2. Results (in this folder&#x27;s final folder)
    - standardized_&lt;file name&gt;.parquet / .csv : listed-company linkage result (B/L × listed company)
@@ -1608,17 +1601,17 @@ Notes
 - Run: python census_scope.py &lt;raw B/L file&gt; [&lt;file2&gt; ...]
 - Results: final/comparison_scope_&lt;name&gt;.parquet (flag columns per B/L row), final/comparison_scope_summary_&lt;name&gt;.csv (weight by month, unloading port, country and flag)
 - Flag columns (no rows are deleted)
-  · sc_container : has a container number (non-container carriers leave the container field empty, e.g., &#x27;NC&#x27;)
+  · sc_container : has a container number (non-container cargo has no container number)
   · sc_transit   : consignee address or name in Canada or Mexico → treated as transit through the U.S. (Census excludes transit)
   · sc_weight_ok : weight field not abnormal (≤1,000 t per row, ≤30 t per container)
   · sc_cmp_port  : not an unloading port excluded from comparison (Seattle, Tacoma, Everett)
   · sc_dup       : duplicate line within the file (same B/L, container, weight, HS). The source has duplicate blocks: by weight 2021 13.5%, 2022 14.0%, 2023 6.4%, 2024 8.0%, 2025 1.3%
   · sc_base      : base comparison scope = has container number + not transit + not duplicate
 - When comparing with Census: compare sc_base weight with Census CNT_WGT_MO (containerized vessel weight). For port comparisons also apply sc_cmp_port and drop the same ports on the Census side
-- The mode-of-transport (10/11) field is not used: carriers such as Maersk, ONE and CMA CGM report all container cargo as 10, so it follows carrier practice
+- The mode-of-transport field is not used: reporting practice differs by carrier, so it cannot tell container cargo apart
 - Values checked 2026-11-17 (base scope ÷ Census, after de-duplication): all origins 0.98–1.08× (no trend), Korea-origin 1.08–1.25× (shrinking each year, cause not determined), port-mix difference 0.06
   · Country field: matches the loading port&#x27;s country for 68% of weight. Transshipped cargo is mostly recorded under the origin (e.g., 86% of Chinese-shipper cargo loaded in Busan is CN)
-  · Some Korean cargo loaded at Ulsan, Pyeongtaek and Masan is mis-coded as &#x27;KP, KOREA, DEMOCRATIC PEOPLES REPUBLIC OF&#x27; (North Korea) → include KP when totaling Korea (1.4–1.7 million t a year, mostly non-container)
+  · Some Korean cargo loaded at Ulsan, Pyeongtaek and Masan is mis-coded as North Korea (KP) → include KP when totaling Korea (1.4–1.7 million t a year, mostly non-container)
   · Weight field: assumed not to include the container&#x27;s own weight (3.4% of single-container B/Ls are under 2 t)
 - Thresholds are set in census_scope in kit_config.json (changes are recorded in _change_log)
 
@@ -1628,9 +1621,9 @@ Notes
   · Comparison scope (sc_base) = has container + ≤1,000 t per row + not duplicate + not transit + not FROB
   · Transit (sc_transit) now also covers notify-party addresses and names in Canada/Mexico
   · FROB (sc_frob) added: cargo loaded in Canada or Mexico with a consignee address outside the U.S. = cargo that only passes through U.S. ports to a third country. All 22 sampled cases confirmed bound for a third country
-  · The 30 t/container rule was removed from the comparison scope (the container-number field is cut off at 12, so it cannot be judged). Flagged only, as sc_nc12
+  · The 30 t/container rule was removed from the comparison scope (container-number information is partly cut off, so it cannot be judged). Flagged only, as sc_nc12
   · Country-correction column c2_fix added: KP→KR / CN mis-codes from 2025-03 → loading port&#x27;s country / codes absent from Census or blanks → loading port&#x27;s country. Reason in c2_fix_why
-  · Months are by actual arrival (Actual Arrival Date). Census also uses arrival month, so yearly comparisons must group by this month
+  · Months are by actual arrival. Census also uses arrival month, so yearly comparisons must group by this month
 - Dictionaries: 4 CSVs in census_dict/. Built from 2021–2024 B/L weights (a dictionary, not hardcoding). Must be rebuilt when the data years change
 - Change log: census_dict/census_comparison_change_log.csv (total-volume ratio, country TVD and port TVD at each step from the raw data, with countries that improved or worsened)
 - Current results (2021–2025, vs. Census containerized vessel): totals 1.015 / 0.966 / 1.021 / 0.948 / 1.031 (max 5.2%), country TVD 0.120 / 0.121 / 0.111 / 0.101 / 0.122, port TVD 0.048–0.057
@@ -1662,7 +1655,7 @@ Notes
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span class="ko">수치는 2026-12-01~02 실행 결과 기준임.</span><span class="en">Figures reflect the runs of 2026-12-01–02.</span> <span id="foot-name"></span></div></footer>
+<footer><div class="wrap"><span class="ko">수치는 2026-12-01~02 실행 결과 기준임. 예시 레코드·품명·회사명은 원본 데이터 보호를 위해 새로 만든 것임.</span><span class="en">Figures reflect the runs of 2026-12-01–02. Example records, descriptions and company names are made up to protect the source data.</span> <span id="foot-name"></span></div></footer>
 
 <script>
 /* ---------- 프로필: 여기만 채우면 됨 (빈 칸은 표시 안 함) ---------- */
@@ -1683,7 +1676,7 @@ const TIER_ROWS = [
 const VALID = [
  {ko:'품명 근거 판정 · 2023 독립', en:'Description calls · 2023 holdout', nko:'규칙 고정 후 미사용 연도, 표본 150건', nen:'first unseen year after freezing rules, n=150', lo:93.3, hi:96.7},
  {ko:'품명 근거 판정 · 2025 차년도', en:'Description calls · 2025 next year', nko:'2024 규칙 고정, 표본 150건', nen:'2024 rules frozen, n=150', lo:91.3, hi:95.3},
- {ko:'SKIN CARE → 330499 추정', en:'SKIN CARE → 330499 estimate', nko:'연도별 347~620건, 2021~2025', nen:'347–620 B/Ls per year, 2021–2025', lo:94.7, hi:99.0},
+ {ko:'스킨케어 일반어 → 330499 추정', en:'Generic skincare → 330499 estimate', nko:'연도별 347~620건, 2021~2025', nen:'347–620 B/Ls per year, 2021–2025', lo:94.7, hi:99.0},
  {ko:'회사 사전 (데이터 근거)', en:'Company dictionary (data-based)', nko:'전년도까지의 근거로 차년도 예측, 1,518건', nen:'prior years → next year, n=1,518', lo:89.2, hi:92.2, mid:90.8, base:83.9}];
 const HS_GRADE = [{k:'A',n:825230},{k:'B',n:264894},{k:'C',n:1203403},{k:'N',n:551419}];
 const CENSUS = [{y:'2021',r:1.015,t:.120},{y:'2022',r:.966,t:.121},{y:'2023',r:1.021,t:.111},{y:'2024',r:.948,t:.101},{y:'2025',r:1.031,t:.122}];
@@ -1738,7 +1731,7 @@ function chartValid(){
   const {box, svg} = svgIn('chart-valid', 760, 330, '');
   const title = K ? '전 검증 항목 정확도 89% 이상, 회사 사전은 일괄 추정 대비 7%p 높음' : 'Every check scores ≥89%; the company dictionary beats the blanket guess by 7 pts';
   svg.setAttribute('aria-label', title);
-  head(box, title, K ? '점 = 중앙값, 선 = 범위 (표본: 판단 보류를 오답~정답으로 처리 / SKIN CARE: 연도별 최저~최고 / 회사 사전: 95% 신뢰구간)' : 'Dot = midpoint, line = range (samples: ambiguous counted wrong→right / SKIN CARE: min–max by year / company dictionary: 95% CI)');
+  head(box, title, K ? '점 = 중앙값, 선 = 범위 (표본: 판단 보류를 오답~정답으로 처리 / 스킨케어 일반어: 연도별 최저~최고 / 회사 사전: 95% 신뢰구간)' : 'Dot = midpoint, line = range (samples: ambiguous counted wrong→right / generic skincare: min–max by year / company dictionary: 95% CI)');
   box.appendChild(wrapS(svg));
   const xL = 340, xR = 680, a = 80, b = 100, X = v => xL + (v - a) / (b - a) * (xR - xL), y0 = 40, st = 64;
   [80, 85, 90, 95, 100].forEach(t => { el('line', {x1:X(t), x2:X(t), y1:y0 - 20, y2:y0 + st*3 + 34, stroke:C.line}, svg); el('text', {x:X(t), y:y0 + st*3 + 52, 'text-anchor':'middle', 'font-size':12, fill:C.ink3}, svg, `${t}%`); });
