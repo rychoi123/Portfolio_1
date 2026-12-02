@@ -197,6 +197,14 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px}
 td.mono{font-family:var(--mono);font-size:13px}
 .note{font-size:13px!important;color:var(--ink-3)!important;margin:10px 0 0;line-height:1.6}
 @media (max-width:900px){.pipe{grid-template-columns:1fr}.pn:not(:last-child)::after{right:50%;top:auto;bottom:-10px;transform:translateX(50%) rotate(135deg)}}
+.logic{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:22px 0 0;overflow:hidden}
+.logic summary{cursor:pointer;padding:14px 20px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.logic summary::-webkit-details-marker{display:none}
+.logic summary::after{content:"+";font-family:var(--mono);color:var(--ink-3);font-size:18px}
+.logic[open] summary::after{content:"–"}
+.lg-in{padding:0 20px 18px;border-top:1px solid var(--line)}
+.lg-in h4{font-size:15px;margin:18px 0 8px}
+pre.code{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:0;white-space:pre}
 </style>
 </head>
 <body>
@@ -348,6 +356,65 @@ td.mono{font-family:var(--mono);font-size:13px}
         <dt>Fix</dt><dd>Fixed the sort order</dd>
         <dt>Result</dt><dd>All 92 output files match across two integrated-kit copies; all 58,491 cosmetics results match</dd></dl></div>
     </div>
+    <details class="logic">
+      <summary><span><span class="ko">핵심 로직 보기 (단순화한 의사코드)</span><span class="en">Core logic (simplified pseudocode)</span></span></summary>
+      <div class="lg-in">
+        <p class="small muted ko">실제 키트 코드가 아니라 구조를 보여 주기 위해 단순화한 코드임. 규칙·사전의 세부 내용은 포함하지 않음.</p>
+        <p class="small muted en">Simplified to show the structure; not the kit's actual code, and no rule or dictionary details.</p>
+        <h4 class="ko">1. 판정 순서: 앞 단계가 못 잡은 것만 다음 단계로</h4><h4 class="en">1. Decision order: each step only sees what earlier steps left</h4>
+        <pre class="code ko">def classify(bl):
+    # 앞 단계가 못 잡은 B/L만 다음 단계로 넘김
+    for step in [desc_dictionary,      # A 품명 사전 (여러 품목이면 E, 4자리만이면 F)
+                 code_in_description,  # B 품명 안 수출자 신고 번호
+                 validated_estimate,   # C &#x27;SKIN CARE&#x27;→330499, 데이터 근거 회사 사전
+                 weak_estimate,        # D 수출자 이력, 외부 근거 회사 사전
+                 company_table]:       # H 회사→HS6 지정표 (하드코딩, 395개사)
+        hs6 = step(bl)
+        if hs6:
+            return hs6, step.level     # 판정 경로(근거 수준)를 함께 기록
+    return None, &quot;G&quot;                   # 근거가 없으면 정하지 않고 보류</pre><pre class="code en">def classify(bl):
+    # a B/L moves to the next step only if earlier steps could not decide
+    for step in [desc_dictionary,      # A description rules (mixed items -&gt; E, 4-digit only -&gt; F)
+                 code_in_description,  # B code the shipper wrote in the description
+                 validated_estimate,   # C &#x27;SKIN CARE&#x27;-&gt;330499, data-based company dictionary
+                 weak_estimate,        # D shipper history, externally sourced company entries
+                 company_table]:       # H company-&gt;HS6 table (hard-coded, 395 firms)
+        hs6 = step(bl)
+        if hs6:
+            return hs6, step.level     # keep the decision path (evidence level)
+    return None, &quot;G&quot;                   # no evidence -&gt; leave undecided (on hold)</pre>
+        <h4 class="ko">2. 연도 순서 검증 + 기준선 비교 (시행착오 01 이후 원칙)</h4><h4 class="en">2. Forward-in-time validation with a baseline (rule since trial 01)</h4>
+        <pre class="code ko">hit = base = n = 0
+for year in [2022, 2023, 2024, 2025]:
+    table = build_company_table(history(before=year))  # 그 해 이전 근거만 사용
+    for b in declared_code_bls(year):                  # 정답: 수출자가 품명에 적은 번호
+        if b.shipper in table:
+            n    += 1
+            hit  += table[b.shipper] == b.code
+            base += b.code == &quot;330499&quot;                 # 기준선: 전부 330499로 찍을 때
+adopt = hit / n &gt; base / n   # 기준선보다 확실히 나을 때만 채택 (회사 지정표 90.3% vs 75.9%)</pre><pre class="code en">hit = base = n = 0
+for year in [2022, 2023, 2024, 2025]:
+    table = build_company_table(history(before=year))  # only evidence from earlier years
+    for b in declared_code_bls(year):                  # answer key: code the shipper wrote
+        if b.shipper in table:
+            n    += 1
+            hit  += table[b.shipper] == b.code
+            base += b.code == &quot;330499&quot;                 # baseline: 330499 for everything
+adopt = hit / n &gt; base / n   # adopt only if clearly above baseline (company table 90.3% vs 75.9%)</pre>
+        <h4 class="ko">3. 재현성: 동점 처리 고정 (시행착오 03)</h4><h4 class="en">3. Reproducibility: fixed tie-breaking (trial 03)</h4>
+        <pre class="code ko"># 전: 점수가 같은 후보가 여럿이면 행 순서에 따라 다른 후보가 선택됨
+best = candidates.group_by(&quot;name&quot;).first()
+
+# 후: 정렬 기준을 끝까지 고정한 뒤 첫 값 선택 -&gt; 같은 입력이면 같은 결과
+best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], descending=[False, True, False])
+                  .group_by(&quot;name&quot;, maintain_order=True).first())</pre><pre class="code en"># before: with tied scores, the pick depended on row order
+best = candidates.group_by(&quot;name&quot;).first()
+
+# after: fix the full sort order, then take the first -&gt; same input, same output
+best = (candidates.sort([&quot;name&quot;, &quot;score&quot;, &quot;uid&quot;], descending=[False, True, False])
+                  .group_by(&quot;name&quot;, maintain_order=True).first())</pre>
+      </div>
+    </details>
   </div>
 </section>
 
